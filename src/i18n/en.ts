@@ -101,6 +101,7 @@ const en: typeof zh = {
   footer: {
     products: 'Products',
     resources: 'Resources',
+    friends: 'Friends',
     rights: '© {year} OwO Team. All rights reserved.',
     built: 'Built with Vue 3 + Vite',
   },

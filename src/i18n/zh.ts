@@ -98,6 +98,7 @@ export default {
   footer: {
     products: '产品',
     resources: '资源',
+    friends: '友情链接',
     rights: '© {year} OwO Team. 保留所有权利。',
     built: '使用 Vue 3 + Vite 构建',
   },
