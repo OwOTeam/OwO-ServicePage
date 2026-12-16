@@ -17,7 +17,7 @@ export default {
     eyebrow: '由 OwO Team 打造',
     title: '把关键能力，放回你自己手里。',
     subtitle:
-      '身份认证、离线旅行、课堂录音、开发环境、飞行数据——五个各有所长的产品，共同遵循“自托管 / 本地优先”的做法。',
+      '身份认证、离线旅行、课堂录音、开发环境、飞行数据、宿主机管理——六个各有所长的产品，共同遵循“自托管 / 本地优先”的做法。',
     ctaProducts: '浏览产品',
     ctaBlog: '作者博客',
   },
@@ -49,8 +49,9 @@ export default {
     caption1: 'OIDC · TOTP · Passkey',
     caption2: '一条命令还原环境',
     caption3: 'REST · WebSocket',
+    captionHost: '宿主机 · 虚拟机',
     captionRecorder: 'OIDC 登录 · 课堂录音',
-    note: 'TravelAI 与 Recorder 的账号体系都基于 OwO! Identity；Win Deployer 与 FlightAssistant 可单独使用。',
+    note: 'TravelAI 与 Recorder 的账号体系都基于 OwO! Identity；Win Deployer、FlightAssistant 与 Host 可单独使用。',
   },
   scenarios: {
     title: '从你的场景出发',
@@ -80,7 +81,7 @@ export default {
   about: {
     title: '关于 OwO Team',
     intro:
-      'OwO Team 是一个小而专注的独立开发团队，围绕“自托管、本地优先”做产品：从身份认证、离线旅行、课堂录音到开发环境与飞行数据。',
+      'OwO Team 是一个小而专注的独立开发团队，围绕“自托管、本地优先”做产品：从身份认证、离线旅行、课堂录音到开发环境、飞行数据与宿主机管理。',
     contactTitle: '联系',
     blog: '作者博客',
     email: '邮箱',

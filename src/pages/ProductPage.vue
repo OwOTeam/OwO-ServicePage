@@ -30,6 +30,7 @@ const meta = {
   travelai: { os: 'Android 8.0+', cat: 'TravelApplication', img: '/img/travelai/social.png' },
   deployer: { os: 'Windows', cat: 'DeveloperApplication', img: '/og.png' },
   flight: { os: 'Windows', cat: 'UtilitiesApplication', img: '/og.png' },
+  host: { os: 'Linux, Windows', cat: 'UtilitiesApplication', img: '/og.png' },
 } as const
 
 useSeo({

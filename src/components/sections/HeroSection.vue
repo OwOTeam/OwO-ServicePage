@@ -6,11 +6,12 @@ import ProductMark from '@/components/ui/ProductMark.vue'
 
 const { t } = useI18n()
 const positions = [
-  'left-0 top-4',
-  'right-0 top-0',
-  'left-1/2 top-24 -translate-x-1/2',
-  'left-2 bottom-0',
-  'right-2 bottom-2',
+  'left-0 top-5',
+  'left-1/2 top-0 -translate-x-1/2',
+  'right-0 top-5',
+  'left-0 bottom-0',
+  'left-1/2 bottom-5 -translate-x-1/2',
+  'right-0 bottom-0',
 ]
 </script>
 

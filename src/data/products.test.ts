@@ -23,8 +23,8 @@ function keys(o: unknown, prefix = ''): string[] {
 }
 
 describe('products data', () => {
-  it('has five products with unique ids', () => {
-    expect(products.map((p) => p.id).sort()).toEqual(['deployer', 'flight', 'identity', 'recorder', 'travelai'])
+  it('has six products with unique ids', () => {
+    expect(products.map((p) => p.id).sort()).toEqual(['deployer', 'flight', 'host', 'identity', 'recorder', 'travelai'])
   })
 
   it('every localized string has non-empty zh and en', () => {
@@ -54,6 +54,7 @@ describe('products data', () => {
       recorder: 'closed',
       deployer: 'open',
       flight: 'partial',
+      host: 'open',
     })
   })
 

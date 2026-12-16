@@ -12,7 +12,7 @@ export interface Feature {
 }
 
 export interface Product {
-  id: 'identity' | 'travelai' | 'recorder' | 'deployer' | 'flight'
+  id: 'identity' | 'travelai' | 'recorder' | 'deployer' | 'flight' | 'host'
   name: string
   short: string
   /** 源码是否公开：由作者确认 */
@@ -626,6 +626,128 @@ http://127.0.0.1:18080/api/v1  REST API
     links: [
       { label: { zh: '下载发布版', en: 'Download releases' }, href: 'https://github.com/Tommy131/OwO-FlightAssistant-Middleware/releases', primary: true },
       { label: { zh: '开源前端项目', en: 'Open-source frontend' }, href: 'https://github.com/Tommy131/OwO-FlightAssistant' },
+    ],
+  },
+  {
+    id: 'host',
+    name: 'OwO! Host',
+    short: 'Host',
+    openness: 'open',
+    accent: '#164bb6',
+    logo: asset('img/host/logo.svg'),
+    tagline: {
+      zh: '装在宿主机上的虚拟机与主机管理面板',
+      en: 'A management panel for your host and its virtual machines',
+    },
+    summary: {
+      zh: '用浏览器查看宿主机的 CPU、内存、磁盘、网卡与硬件，管理 VMware Workstation 虚拟机和主机访问，并记录每一次操作。原名 OwO! VM。',
+      en: 'Watch the host’s CPU, memory, disks, network and hardware from a browser, manage VMware Workstation VMs and host access, and keep a record of every operation. Formerly OwO! VM.',
+    },
+    version: 'v0.6.0',
+    released: '2026-12-13',
+    status: { label: { zh: '早期版本 · 持续开发', en: 'Early release · in active development' }, tone: 'early' },
+    platform: { zh: 'Linux / Windows x64 · 单个程序，网页已内嵌', en: 'Linux / Windows x64 · single binary with the web UI embedded' },
+    scenario: { zh: '我要管理宿主机和虚拟机', en: 'Managing a host and its VMs' },
+    stats: [
+      { value: '2', label: { zh: '宿主机系统', en: 'Host platforms' } },
+      { value: '5 min', label: { zh: '实时趋势', en: 'Live trends' } },
+      { value: 'AGPL-3.0', label: { zh: '开源许可', en: 'Open-source licence' } },
+    ],
+    features: [
+      {
+        title: { zh: '宿主机监控', en: 'Host monitoring' },
+        desc: {
+          zh: 'CPU、内存、每块硬盘的容量与读写速度、网卡的实时数字和 5 分钟趋势，以及 USB 与 PCI 设备清单。没有 VMware 也能独立使用。',
+          en: 'Live figures and 5-minute trends for CPU, memory, network and each disk’s capacity and throughput, plus a USB and PCI device list. Works on its own without VMware.',
+        },
+      },
+      {
+        title: { zh: '虚拟机管理', en: 'VM management' },
+        desc: {
+          zh: '新建、克隆、编辑配置、快照与电源操作，支持搜索、筛选、排序和备注；安装 ISO 集中上传与选用。',
+          en: 'Create, clone, reconfigure, snapshot and power VMs, with search, filters, sorting and notes; installation ISOs are uploaded and picked from one place.',
+        },
+      },
+      {
+        title: { zh: '受保护的虚拟机', en: 'Protected VMs' },
+        desc: {
+          zh: '给重要的虚拟机设保护名单，关机、重启、挂起等操作前必须输入名称，由服务端核对。',
+          en: 'Put important VMs on a protected list: shutdown, restart, suspend and similar actions require typing the name, which the server checks.',
+        },
+      },
+      {
+        title: { zh: '主机访问', en: 'Host access' },
+        desc: {
+          zh: '在 Linux 上管理账户、SSH 证书与 WireGuard；在 Linux 和 Windows 上管理防火墙，每次修改先试用 90 秒，确认后才保留。',
+          en: 'Manage accounts, SSH certificates and WireGuard on Linux, and the firewall on Linux and Windows; each firewall change runs on a 90-second trial and is kept only once confirmed.',
+        },
+      },
+      {
+        title: { zh: '端口转发与动态域名', en: 'Port forwarding and dynamic DNS' },
+        desc: {
+          zh: '把宿主机的 TCP / UDP 端口转到局域网里的另一台设备；公网地址变化时自动更新 Cloudflare 的 A / AAAA 记录。',
+          en: 'Forward TCP / UDP ports on the host to another LAN device, and update Cloudflare A / AAAA records when the public address changes.',
+        },
+      },
+      {
+        title: { zh: '告警与操作记录', en: 'Alerts and operation log' },
+        desc: {
+          zh: '查看当前告警与历史，可用邮件等渠道通知；电源操作（包括被拦截的）、登录成败与更新都有记录。',
+          en: 'Current and past alerts with email and other notification channels; power operations (blocked ones included), sign-in attempts and updates are all logged.',
+        },
+      },
+      {
+        title: { zh: '签名更新与命令行', en: 'Signed updates and CLI' },
+        desc: {
+          zh: '从 GitHub 检测并安装新版本，先验证 Ed25519 签名与哈希再替换；命令行工具负责安装、配置、体检与回退。',
+          en: 'Detects and installs new versions from GitHub, verifying the Ed25519 signature and hash before swapping; a CLI handles install, configuration, health checks and rollback.',
+        },
+      },
+    ],
+    stack: ['Go', 'React 19', 'TypeScript', 'Vite', 'VMware vmrest', 'systemd', 'WireGuard', 'nftables'],
+    quickstart: {
+      title: {
+        zh: '在 Linux 上从源码部署（需要 VMware Workstation、Go 1.26+、Node.js 22.12+）',
+        en: 'Deploy from source on Linux (needs VMware Workstation, Go 1.26+ and Node.js 22.12+)',
+      },
+      lang: 'bash',
+      code: `git clone https://github.com/OwOTeam/OwO-Host.git
+cd OwO-Host
+scripts/deploy-linux.sh -vm-dir /srv/vms   # /srv/vms: VM directory
+sudo owohostctl vmrest-setup
+sudo owohostctl url`,
+    },
+    gallery: [
+      { src: asset('img/host/vms.webp'), alt: { zh: '虚拟机清单（演示数据）', en: 'VM list (demo data)' } },
+      { src: asset('img/host/vm-detail.webp'), alt: { zh: '虚拟机详情：资源占用与趋势（演示数据）', en: 'VM details: usage and trends (demo data)' } },
+      { src: asset('img/host/vms-dark.webp'), alt: { zh: '深色外观（演示数据）', en: 'Dark theme (demo data)' } },
+      { src: asset('img/host/cli.webp'), alt: { zh: '命令行手册：可搜索、可复制', en: 'CLI manual: searchable and copyable' } },
+    ],
+    notes: [
+      {
+        zh: '最新发布版 v0.6.0 仍使用旧名 OwO! VM（命令为 owovmctl）。主机账户、SSH 证书、WireGuard、防火墙、端口转发和动态域名目前只在主分支源码中，将随下一版发布。',
+        en: 'The latest release, v0.6.0, still carries the old name OwO! VM (its CLI is owovmctl). Accounts, SSH certificates, WireGuard, firewall, port forwarding and dynamic DNS are currently only in the main-branch source and will ship in the next release.',
+      },
+      {
+        zh: '不要把面板暴露到公网。没设密码时只监听本机；设了密码后默认监听局域网地址，并强制使用 HTTPS（自签证书）。',
+        en: 'Do not expose the panel to the internet. Without a password it listens on localhost only; with one it listens on the LAN address by default and enforces HTTPS with a self-signed certificate.',
+      },
+      {
+        zh: '面板能直接改动宿主机，建议先在测试机上试用。部分功能尚未在真机上验收，详见仓库的更新记录与开发计划。',
+        en: 'The panel changes the host directly, so try it on a test machine first. Some features have not been validated on real hosts yet; see the changelog and plan in the repository.',
+      },
+      {
+        zh: '管理虚拟机需要 VMware Workstation。截图来自主分支的真实界面，虚拟机为模拟数据；界面目前为中文。',
+        en: 'Managing VMs requires VMware Workstation. The screenshots show the real main-branch UI with simulated VMs; the interface is currently in Chinese.',
+      },
+    ],
+    license: {
+      zh: '开源项目，源码公开，采用 AGPL-3.0-only。分发或修改后通过网络提供给他人使用时，须按同一许可提供完整源代码。',
+      en: 'Open source: the source code is public under AGPL-3.0-only. If you distribute it, or offer a modified version to others over a network, you must provide the complete source under the same licence.',
+    },
+    links: [
+      { label: { zh: 'GitHub 仓库', en: 'GitHub repository' }, href: 'https://github.com/OwOTeam/OwO-Host', primary: true },
+      { label: { zh: '下载发布版', en: 'Download releases' }, href: 'https://github.com/OwOTeam/OwO-Host/releases' },
     ],
   },
 ]

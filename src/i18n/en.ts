@@ -19,7 +19,7 @@ const en: typeof zh = {
     eyebrow: 'Built by OwO Team',
     title: 'Put the essentials back in your own hands.',
     subtitle:
-      'Identity, offline travel, lecture recording, dev environments and flight data: five focused products that share one approach, self-hosted and local-first.',
+      'Identity, offline travel, lecture recording, dev environments, flight data and host management: six focused products that share one approach, self-hosted and local-first.',
     ctaProducts: 'Browse products',
     ctaBlog: 'Author blog',
   },
@@ -51,8 +51,9 @@ const en: typeof zh = {
     caption1: 'OIDC · TOTP · Passkey',
     caption2: 'Restore a setup in one command',
     caption3: 'REST · WebSocket',
+    captionHost: 'Host · virtual machines',
     captionRecorder: 'OIDC sign-in · lectures',
-    note: 'TravelAI and Recorder accounts are both built on OwO! Identity; Win Deployer and FlightAssistant work on their own.',
+    note: 'TravelAI and Recorder accounts are both built on OwO! Identity; Win Deployer, FlightAssistant and Host work on their own.',
   },
   scenarios: {
     title: 'Start from your situation',
@@ -82,7 +83,7 @@ const en: typeof zh = {
   about: {
     title: 'About OwO Team',
     intro:
-      'OwO Team is a small, focused independent group building self-hosted, local-first products: from identity, offline travel and lecture recording to dev environments and flight data.',
+      'OwO Team is a small, focused independent group building self-hosted, local-first products: from identity, offline travel and lecture recording to dev environments, flight data and host management.',
     contactTitle: 'Contact',
     blog: 'Author blog',
     email: 'Email',
