@@ -30,48 +30,48 @@
   "node_modules/vue-router/dist/vue-router.mjs": [],
   "src/App.vue?vue&type=script&setup=true&lang.ts": [],
   "src/components/diagram/FlowDiagram.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMVKyGMA.js"
+    "/assets/ProductPage-CzgFjYnr.js"
   ],
   "src/components/diagram/SynergyDiagram.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/sections/HeroSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/sections/PrinciplesSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/sections/ProductMatrix.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/sections/RoadmapSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/sections/ScenariosSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/sections/SynergySection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/components/ui/CodeBlock.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMVKyGMA.js"
+    "/assets/ProductPage-CzgFjYnr.js"
   ],
   "src/components/ui/LangSwitch.vue?vue&type=script&setup=true&lang.ts": [],
   "src/components/ui/OpennessBadge.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-D6LoqifJ.js"
+    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-Dd2MmVmO.js"
   ],
   "src/components/ui/ProductMark.vue?vue&type=script&setup=true&lang.ts": [],
   "src/components/ui/StatusBadge.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-D6LoqifJ.js"
+    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-Dd2MmVmO.js"
   ],
   "src/components/ui/ThemeToggle.vue?vue&type=script&setup=true&lang.ts": [],
   "src/composables/useLocale.ts": [],
   "src/composables/useSeo.ts": [
-    "/assets/useSeo-B-lUq4WM.js"
+    "/assets/useSeo-Cdic-HST.js"
   ],
   "src/composables/useTheme.ts": [],
   "src/data/flows.ts": [
-    "/assets/ProductPage-DMVKyGMA.js"
+    "/assets/ProductPage-CzgFjYnr.js"
   ],
   "src/data/products.ts": [],
   "src/data/site.ts": [],
@@ -81,34 +81,34 @@
   "src/layouts/SiteHeader.vue?vue&type=script&setup=true&lang.ts": [],
   "src/main.ts": [],
   "src/pages/AboutPage.vue": [
-    "/assets/AboutPage-CElt_7su.js"
+    "/assets/AboutPage-DszVACLV.js"
   ],
   "src/pages/AboutPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/AboutPage-CElt_7su.js"
+    "/assets/AboutPage-DszVACLV.js"
   ],
   "src/pages/HomePage.vue": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/pages/HomePage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-BG7_s7QT.js"
+    "/assets/HomePage-CsTNhtAM.js"
   ],
   "src/pages/LegalPage.vue": [
-    "/assets/LegalPage-DqtaU6hQ.js"
+    "/assets/LegalPage-BooM6V6s.js"
   ],
   "src/pages/LegalPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/LegalPage-DqtaU6hQ.js"
+    "/assets/LegalPage-BooM6V6s.js"
   ],
   "src/pages/NotFoundPage.vue": [
-    "/assets/NotFoundPage-MoD8uq65.js"
+    "/assets/NotFoundPage-D5nVaK1A.js"
   ],
   "src/pages/NotFoundPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/NotFoundPage.vue_vue_type_script_setup_true_lang-DwMPOXMZ.js"
+    "/assets/NotFoundPage.vue_vue_type_script_setup_true_lang-CWZ1yY0G.js"
   ],
   "src/pages/ProductPage.vue": [
-    "/assets/ProductPage-DMVKyGMA.js"
+    "/assets/ProductPage-CzgFjYnr.js"
   ],
   "src/pages/ProductPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMVKyGMA.js"
+    "/assets/ProductPage-CzgFjYnr.js"
   ],
   "src/routes.ts": [],
   "src/styles/main.css": []
