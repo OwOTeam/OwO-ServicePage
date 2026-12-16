@@ -58,7 +58,7 @@ const { t } = useI18n()
 
     <!-- Host（独立） -->
     <g>
-      <rect x="-10" y="214" width="180" height="76" rx="18" fill="var(--surface)" stroke="#164bb6" stroke-width="2" />
+      <rect x="-10" y="214" width="180" height="76" rx="18" fill="var(--surface)" stroke="#0d9488" stroke-width="2" />
       <text x="80" y="247" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">OwO! Host</text>
       <text x="80" y="269" text-anchor="middle" font-size="12" fill="var(--muted)">{{ t('synergy.captionHost') }}</text>
     </g>

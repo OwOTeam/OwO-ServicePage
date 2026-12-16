@@ -633,18 +633,18 @@ http://127.0.0.1:18080/api/v1  REST API
     name: 'OwO! Host',
     short: 'Host',
     openness: 'open',
-    accent: '#164bb6',
+    accent: '#0d9488',
     logo: asset('img/host/logo.svg'),
     tagline: {
       zh: '装在宿主机上的虚拟机与主机管理面板',
       en: 'A management panel for your host and its virtual machines',
     },
     summary: {
-      zh: '用浏览器查看宿主机的 CPU、内存、磁盘、网卡与硬件，管理 VMware Workstation 虚拟机和主机访问，并记录每一次操作。原名 OwO! VM。',
-      en: 'Watch the host’s CPU, memory, disks, network and hardware from a browser, manage VMware Workstation VMs and host access, and keep a record of every operation. Formerly OwO! VM.',
+      zh: '用浏览器查看宿主机的 CPU、内存、磁盘、网卡与硬件，管理 VMware Workstation 虚拟机，管理账户、SSH、WireGuard、防火墙等主机访问，并记录每一次操作。',
+      en: 'Watch the host’s CPU, memory, disks, network and hardware from a browser, manage VMware Workstation VMs and host access such as accounts, SSH, WireGuard and the firewall, and keep a record of every operation.',
     },
-    version: 'v0.6.0',
-    released: '2026-12-13',
+    version: 'v0.7.0',
+    released: '2026-12-16',
     status: { label: { zh: '早期版本 · 持续开发', en: 'Early release · in active development' }, tone: 'early' },
     platform: { zh: 'Linux / Windows x64 · 单个程序，网页已内嵌', en: 'Linux / Windows x64 · single binary with the web UI embedded' },
     scenario: { zh: '我要管理宿主机和虚拟机', en: 'Managing a host and its VMs' },
@@ -707,13 +707,14 @@ http://127.0.0.1:18080/api/v1  REST API
     stack: ['Go', 'React 19', 'TypeScript', 'Vite', 'VMware vmrest', 'systemd', 'WireGuard', 'nftables'],
     quickstart: {
       title: {
-        zh: '在 Linux 上从源码部署（需要 VMware Workstation、Go 1.26+、Node.js 22.12+）',
-        en: 'Deploy from source on Linux (needs VMware Workstation, Go 1.26+ and Node.js 22.12+)',
+        zh: '在 Linux 上用发布包安装（需要 VMware Workstation；Windows 见仓库 README）',
+        en: 'Install from the release package on Linux (needs VMware Workstation; for Windows see the README)',
       },
       lang: 'bash',
-      code: `git clone https://github.com/OwOTeam/OwO-Host.git
-cd OwO-Host
-scripts/deploy-linux.sh -vm-dir /srv/vms   # /srv/vms: VM directory
+      code: `sha256sum -c SHA256SUMS.txt --ignore-missing
+tar xzf owo-host-v0.7.0-linux-x64.tar.gz
+cd owo-host-v0.7.0-linux-x64
+sudo ./owohostctl install -vm-user "$USER" -vm-dir /srv/vms
 sudo owohostctl vmrest-setup
 sudo owohostctl url`,
     },
@@ -725,8 +726,8 @@ sudo owohostctl url`,
     ],
     notes: [
       {
-        zh: '最新发布版 v0.6.0 仍使用旧名 OwO! VM（命令为 owovmctl）。主机账户、SSH 证书、WireGuard、防火墙、端口转发和动态域名目前只在主分支源码中，将随下一版发布。',
-        en: 'The latest release, v0.6.0, still carries the old name OwO! VM (its CLI is owovmctl). Accounts, SSH certificates, WireGuard, firewall, port forwarding and dynamic DNS are currently only in the main-branch source and will ship in the next release.',
+        zh: '从 v0.7.0 起项目改名为 OwO! Host（命令为 owohost、owohostctl）。旧版 OwO! VM 不能在网页里直接更新，需要用新版发布包手动升级一次，虚拟机不受影响。',
+        en: 'From v0.7.0 the project is called OwO! Host (commands owohost and owohostctl). Existing OwO! VM installs cannot update from the web page; upgrade once by hand with the new release package, without stopping any VMs.',
       },
       {
         zh: '不要把面板暴露到公网。没设密码时只监听本机；设了密码后默认监听局域网地址，并强制使用 HTTPS（自签证书）。',
@@ -737,8 +738,8 @@ sudo owohostctl url`,
         en: 'The panel changes the host directly, so try it on a test machine first. Some features have not been validated on real hosts yet; see the changelog and plan in the repository.',
       },
       {
-        zh: '管理虚拟机需要 VMware Workstation。截图来自主分支的真实界面，虚拟机为模拟数据；界面目前为中文。',
-        en: 'Managing VMs requires VMware Workstation. The screenshots show the real main-branch UI with simulated VMs; the interface is currently in Chinese.',
+        zh: '管理虚拟机需要 VMware Workstation。截图来自 v0.7.0 的真实界面，虚拟机为模拟数据；界面目前为中文。',
+        en: 'Managing VMs requires VMware Workstation. The screenshots show the real v0.7.0 UI with simulated VMs; the interface is currently in Chinese.',
       },
     ],
     license: {

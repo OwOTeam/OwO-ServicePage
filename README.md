@@ -9,7 +9,7 @@ OwO Team 的产品门户站，集中展示六个产品：
 | OwO! Recorder | 本地优先的课堂录音与学习助手（网页 + 本机算力客户端） |
 | OwO! Win Deployer | 一条命令复刻 Windows 开发环境 |
 | OwO! FlightAssistant | MSFS / X-Plane 飞行数据中间件 |
-| OwO! Host | 宿主机与 VMware Workstation 虚拟机管理面板（原名 OwO! VM） |
+| OwO! Host | 宿主机与 VMware Workstation 虚拟机管理面板 |
 
 站点支持中文 / 英文、浅色 / 深色 / 跟随系统，每个路由在构建时预渲染为静态 HTML。
 
