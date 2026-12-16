@@ -643,7 +643,7 @@ http://127.0.0.1:18080/api/v1  REST API
       zh: '用浏览器查看宿主机的 CPU、内存、磁盘、网卡与硬件，管理 VMware Workstation 虚拟机，管理账户、SSH、WireGuard、防火墙等主机访问，并记录每一次操作。',
       en: 'Watch the host’s CPU, memory, disks, network and hardware from a browser, manage VMware Workstation VMs and host access such as accounts, SSH, WireGuard and the firewall, and keep a record of every operation.',
     },
-    version: 'v0.7.0',
+    version: 'v0.7.1',
     released: '2026-12-16',
     status: { label: { zh: '早期版本 · 持续开发', en: 'Early release · in active development' }, tone: 'early' },
     platform: { zh: 'Linux / Windows x64 · 单个程序，网页已内嵌', en: 'Linux / Windows x64 · single binary with the web UI embedded' },
@@ -712,15 +712,15 @@ http://127.0.0.1:18080/api/v1  REST API
       },
       lang: 'bash',
       code: `sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf owo-host-v0.7.0-linux-x64.tar.gz
-cd owo-host-v0.7.0-linux-x64
+tar xzf owo-host-v0.7.1-linux-x64.tar.gz
+cd owo-host-v0.7.1-linux-x64
 sudo ./owohostctl install -vm-user "$USER" -vm-dir /srv/vms
 sudo owohostctl vmrest-setup
 sudo owohostctl url`,
     },
     gallery: [
       { src: asset('img/host/vms.webp'), alt: { zh: '虚拟机清单（演示数据）', en: 'VM list (demo data)' } },
-      { src: asset('img/host/vm-detail.webp'), alt: { zh: '虚拟机详情：资源占用与趋势（演示数据）', en: 'VM details: usage and trends (demo data)' } },
+      { src: asset('img/host/vm-detail.webp'), alt: { zh: '虚拟机详情：网络、配置与高风险操作（演示数据）', en: 'VM details: network, configuration and risky actions (demo data)' } },
       { src: asset('img/host/vms-dark.webp'), alt: { zh: '深色外观（演示数据）', en: 'Dark theme (demo data)' } },
       { src: asset('img/host/cli.webp'), alt: { zh: '命令行手册：可搜索、可复制', en: 'CLI manual: searchable and copyable' } },
     ],
@@ -738,8 +738,8 @@ sudo owohostctl url`,
         en: 'The panel changes the host directly, so try it on a test machine first. Some features have not been validated on real hosts yet; see the changelog and plan in the repository.',
       },
       {
-        zh: '管理虚拟机需要 VMware Workstation。截图来自 v0.7.0 的真实界面，虚拟机为模拟数据；界面目前为中文。',
-        en: 'Managing VMs requires VMware Workstation. The screenshots show the real v0.7.0 UI with simulated VMs; the interface is currently in Chinese.',
+        zh: '管理虚拟机需要 VMware Workstation。截图来自 v0.7.1 的真实界面，虚拟机为模拟数据；界面目前为中文。',
+        en: 'Managing VMs requires VMware Workstation. The screenshots show the real v0.7.1 UI with simulated VMs; the interface is currently in Chinese.',
       },
     ],
     license: {
