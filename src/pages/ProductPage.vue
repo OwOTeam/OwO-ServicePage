@@ -13,6 +13,7 @@ import StatusBadge from '@/components/ui/StatusBadge.vue'
 import OpennessBadge from '@/components/ui/OpennessBadge.vue'
 import CodeBlock from '@/components/ui/CodeBlock.vue'
 import FlowDiagram from '@/components/diagram/FlowDiagram.vue'
+import ReleaseNotes from '@/components/sections/ReleaseNotes.vue'
 import NotFoundPage from './NotFoundPage.vue'
 
 const props = defineProps<{ id: string }>()
@@ -197,6 +198,9 @@ useSeo({
         <CodeBlock :code="product.quickstart.code" :lang="product.quickstart.lang" />
       </div>
     </section>
+
+    <!-- 更新日志：仅有公开仓库的产品 -->
+    <ReleaseNotes v-if="product.releases" :product="product" />
 
     <!-- 技术栈 -->
     <section class="container-x py-8">

@@ -1,0 +1,257 @@
+{
+  "deployer": [
+    {
+      "tag": "v1.6.2",
+      "date": "2026-12-23",
+      "url": "https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.6.2",
+      "summary": "桌宠的小键盘按真实键盘的大致位置显示按键；修复深色主题下快捷方式右键菜单看不清的问题。",
+      "sections": [
+        {
+          "kind": "changed",
+          "items": [
+            "**小键盘**：键帽按大致位置对应。Ctrl、Win、Alt 紧挨着落在同一角，Shift、Caps、Tab、回车、退格、方向键也在各自的边上；字母和数字只对应大概方位，不对应具体按键。空格两侧补上了键帽。",
+            "**桌宠面板**：修复深色主题下，快捷方式的右键菜单文字看不清的问题；修复用 Alt+F4 关闭面板时应用崩溃的问题。"
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v1.6.1",
+      "date": "2026-12-23",
+      "url": "https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.6.1",
+      "summary": "字符串工具界面重做；桌宠不再左右偏移，连续敲同一个键时键帽不再乱闪。",
+      "sections": [
+        {
+          "kind": "changed",
+          "items": [
+            "**字符串工具界面**：与网络工具统一，改为顶部标签页，输入和结果各一张卡片，复制和清空位置一致。还没有结果时会提示怎么用；出错时直接说明原因，不再把错误写进结果里。可按 Ctrl+Enter 执行。",
+            "**JSON 格式化**：中文等非英文字符保持原样，不再变成 `\\uXXXX`。",
+            "**键盘状态组件**：修复大写、数字、滚动锁定切换，或打字速度、按键文字变化时，桌宠左右偏移的问题。",
+            "**小键盘**：连续敲同一个键时，始终是同一个键帽在动，每次只动一个，快速连击也看得清每一下；以前每次都会在区域内随机换位置。"
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v1.6.0",
+      "date": "2026-12-23",
+      "url": "https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.6.0",
+      "summary": "桌宠不再只有猫头鹰：新增虎皮鹦鹉、仓鼠和小橘猫，会跟着音乐跳舞，到点就睡觉；可以自己制作和分享桌宠；右键面板的快捷方式可以自定义。",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "**四只新桌宠**：黄绿和蓝白两只虎皮鹦鹉、小仓鼠、小橘猫，各有自己的性格和全套台词，话多话少、多久犯困、戳几下生气都不一样；小猫和鹦鹉的尾巴、小猫和仓鼠的耳朵会动。只有鸟会飞，小猫和仓鼠出门时跳下去、小跑、再蹦回来。",
+            "**跟着音乐动**（默认关闭）：电脑播放音乐时，桌宠戴上耳机，按节拍点头、拍手、跳舞，并推测歌曲是欢快、激昂、平静、感伤还是悲伤，换上不同的动作、表情和台词；说话声和提示音不会触发。只读取系统输出，不使用麦克风，不保存、不上传声音。",
+            "**纠正歌曲情绪**：桌宠猜错时，在宠物小窝或右键面板点正确的情绪，以后听到这首歌就直接按你说的来。只在本机保存歌曲指纹，不保存歌名。",
+            "**到点就睡**（默认开启）：晚上 23:30 到早上 6:00，桌宠戴上睡帽睡觉，打字、点击和音乐都叫不醒它；你还在用电脑时，它会用梦话催你去睡。可在设置里关闭或改时间。",
+            "**宠物小窝**（工具分组）：挑选、导入、制作桌宠，浏览其他人投稿的作品。",
+            "**自制桌宠**：一只桌宠就是一个文本文件，写着图形、颜色和台词，不含程序代码；保存后立即看到效果。附制作指南。"
+          ],
+          "more": 2
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "“猫头鹰面板”改称“桌宠面板”。",
+            "只适合猫头鹰的台词移到猫头鹰自己的文件里。",
+            "**本地打包脚本**：`scripts/build.ps1` 只打包 Git 跟踪的文件，不再把被忽略的私钥、令牌和个人配置带进 ZIP。GitHub 上发布的安装包由 CI 构建，不受影响。"
+          ],
+          "more": 0
+        }
+      ]
+    }
+  ],
+  "flight": [
+    {
+      "tag": "v1.2.4-beta",
+      "date": "2026-10-05",
+      "url": "https://github.com/Tommy131/OwO-FlightAssistant/releases/tag/v1.2.4-beta",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "模拟器意外断连弹窗：展示 `disconnect_reason` 对应的可读原因（含 SimConnect / 无包 / 会话过期等）。"
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "飞行数据适配器对模拟器链路中断启用 45 秒宽限期，并在 WebSocket 异常关闭后自动退避重连。"
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "**长连接后突然断模且无提示**：短暂链路抖动不再立刻清会话；仅在宽限期结束或 token 失效时收尾，并弹窗标明原因。"
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.2-beta",
+      "date": "2026-09-03",
+      "url": "https://github.com/Tommy131/OwO-FlightAssistant/releases/tag/v1.2.2-beta",
+      "sections": [
+        {
+          "kind": "changed",
+          "items": [
+            "**落地高度展示语义**：飞行日志与自动落地报告统一以地面状态为接地判据，空中阶段仍显示实际无线电高度，接地采样统一显示 `0 ft`。"
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "**落地报告无线电高度**：修复部分 MSFS 机型在 `GND` 状态仍显示数英尺安装偏置的问题；新采样、历史日志反序列化、接地序列和拉平分析 `TD` 行均会正确归零。"
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v1.2.1-beta",
+      "date": "2026-08-28",
+      "url": "https://github.com/Tommy131/OwO-FlightAssistant/releases/tag/v1.2.1-beta",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "**拉平曲线纵轴切换**：飞行日志与落地报告共用的着陆拉平图表增加“基准线 0 置底”开关；默认保持 0 在顶部，开启后负下降率绝对值越大越靠上。"
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "**共享图表视图**：飞行日志详情和落地报告继续复用同一着陆拉平组件，纵轴方向、曲线、刻度、数据点与悬停读数同步切换。"
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "**接地事件标记对齐**：移除接地点与最终接地点图标的水平像素偏移，使图标严格落在对应的时间轴竖线上。",
+            "**更新后重复实例**：配合中间件的进程交接修复，自动更新与手动更新完成后只保留新版本实例，避免重复监听模拟器数据。"
+          ],
+          "more": 0
+        }
+      ]
+    }
+  ],
+  "host": [
+    {
+      "tag": "v0.17.0",
+      "date": "2026-12-23",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.17.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "Nodes: when a paired panel shows a certificate with another key, its card says \"Certificate changed\" and lets you accept the new certificate or unpair. Accepting shows the old and new fingerprints and asks for your password every time; until then the new certificate is not trusted. A separate alert reports it.",
+            "**Settings** name a chosen listen address that cannot be opened yet; the panel keeps trying and moves there by itself.",
+            "A WireGuard interface whose file was changed outside the panel can be taken over again on the WireGuard page. Users who are still in the file keep their private keys, so their configurations can still be downloaded.",
+            "The firewall page says when another program removed the panel's rules and how to load them again, and on Windows when the firewall is turned off for a network.",
+            "Compacting, defragmenting and growing disks now run in the background without a time limit. The VM page shows that they are running, and you can leave it.",
+            "A VM folder on a network share or mapped drive is now offered as a place for new VMs, instead of being ignored."
+          ],
+          "more": 3
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "Nodes: an unreachable node can be unpaired, and pairing again replaces the old record of the same address.",
+            "Nodes: \"This panel\" shows the whole certificate fingerprint, so it can be compared in full.",
+            "`-listen auto` follows the LAN address when it changes, about a minute after the change and without a restart, and prefers a network card to VMware's, Docker's and VPN networks.",
+            "A listen address that is missing at start, for example because the network is not up yet, is tried again until it works instead of being given up.",
+            "A session works only from the address that signed in. After your computer's address changes, sign in again.",
+            "A removed or locked account is signed out within 15 seconds instead of a minute."
+          ],
+          "more": 22
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "Adding a domain name with `config host add`, or another listen address, no longer makes paired panels show each other as unreachable. The new self-signed certificate keeps its key, and nodes recognise each other by the key. A pairing that is already broken needs the new certificate accepted once on each side.",
+            "Nodes left one connection open on both panels with every status check, every 30 seconds.",
+            "Stopping the panel while a request was still open was reported as a failure.",
+            "The Nodes page went blank when a paired panel sent an incomplete status.",
+            "Pairing accepts the address copied from the browser or from `owohostctl url`.",
+            "After a restart, the operation history missed what came after a very long entry, and everything from before the file was rotated."
+          ],
+          "more": 56
+        },
+        {
+          "kind": "security",
+          "items": [
+            "A VM's web page published on the host's address could use the panel's session cookie from elsewhere; the cookie is now useless there.",
+            "Open terminals, consoles and live pages end within seconds when their user signs out or loses the permission.",
+            "Failed logins can no longer be reset by signing in to another account in between, and a flood of refused logins no longer pushes other entries out of the operation history.",
+            "The panel cannot be framed by other pages, and its pages run only its own scripts.",
+            "Calls to paired panels no longer follow redirects, so a paired panel cannot choose what this host contacts.",
+            "Pairing no longer writes the other panel's sign-in entry into the operation history."
+          ],
+          "more": 13
+        }
+      ]
+    },
+    {
+      "tag": "v0.16.0",
+      "date": "2026-12-22",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.16.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "Console: a \"Resolution\" list changes the guest's own resolution, to the size of the window, a common size or your own. Following the window also works in full screen, and the choice is remembered per VM. The guest needs VMware Tools.",
+            "Install Windows 11 from the panel, no desktop needed: choose an ISO, an edition and a user name, and the panel creates the VM, skips the TPM check and installs the system. The wizard first lists what is affected without a TPM, such as feature updates and BitLocker, and goes on only after you accept it."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "New Windows 11 VMs use an NVMe disk and UEFI only."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "\"Install VMware Tools\" says within seconds that the disc is in the drive and what to do next. It used to run until someone had finished the installation in the guest, kept the VM busy meanwhile, and after ten minutes reported a failure although the disc was there.",
+            "Reloading a VM's console page, or opening it from a bookmark, no longer answers \"404 page not found\".",
+            "On a Linux host where Workstation's window was never opened, new VMs could not be created: its list of VMs did not exist yet. The panel now makes an empty one.",
+            "Windows 11 often hung at its logo in VMs made by the panel on a host that runs Hyper-V (14 of 40 starts in a test, none of 40 after the fix): new VMs lacked the HPET timer that Workstation gives its own. For an existing VM, power it off and add `hpet0.present = \"TRUE\"` to its `.vmx`."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v0.15.0",
+      "date": "2026-12-22",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.15.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "Internal DNS: sort names into groups. Make a group from existing names, or type a group when adding, changing or importing them. A group can be folded, searched for, renamed, turned on or off as a whole, and dissolved without losing its names."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "Internal DNS: changing only notes or groups no longer restarts the DNS service."
+          ],
+          "more": 0
+        }
+      ]
+    }
+  ]
+}

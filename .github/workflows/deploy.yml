@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 每小时检查开源产品的 GitHub Release，有变化才重新构建并部署
+  schedule:
+    - cron: '23 * * * *'
 
 # 推送 dist 到 gh-pages 分支需要写权限
 permissions:
@@ -11,7 +14,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # 定时检查不打断正在进行的部署
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   build-and-deploy:
@@ -24,13 +28,29 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+      - name: Sync release data
+        run: node scripts/sync-releases.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 线上的提交与 release 数据都没变时，定时任务到此为止
+      - name: Check whether the live site is current
+        id: check
+        if: github.event_name == 'schedule'
+        run: node scripts/check-live.mjs
+
+      - if: steps.check.outputs.current != 'true'
+        run: npm ci
+      - if: steps.check.outputs.current != 'true'
+        run: npm run lint
+      - if: steps.check.outputs.current != 'true'
+        run: npm test
+      - if: steps.check.outputs.current != 'true'
+        run: npm run build
 
       # public/CNAME 已包含在 dist 中，会随分支一起发布
-      - uses: peaceiris/actions-gh-pages@v4
+      - if: steps.check.outputs.current != 'true'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist

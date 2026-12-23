@@ -38,15 +38,27 @@ npm run preview    # 预览构建结果
 
 更新某个产品时：
 
-1. 修改 `products.ts` 中对应条目的 `version`、`released`、`status` 和功能描述。
+1. 开源与部分开源的产品：版本号、日期和更新日志自动来自 GitHub Release，不用手改（见下方“版本自动更新”）。闭源产品仍在 `products.ts` 中手动修改 `version`、`released`。`status` 和功能描述都在 `products.ts` 中修改。
 2. 每个产品的 `openness`（开源 / 闭源）由作者确认：目前 Win Deployer 与 Host（AGPL-3.0）开源；FlightAssistant 为部分开源（中间件闭源，内置 Web 前端开源）；Identity、TravelAI、Recorder 闭源。授权细节只写已确认的事实，不要编造许可证；闭源项目不放 GitHub 仓库链接。
 3. 没有真实截图的产品用 [`src/data/flows.ts`](src/data/flows.ts) 的示意图，不要伪造界面截图。
+
+## 版本自动更新
+
+[`src/data/repos.json`](src/data/repos.json) 列出要跟随的公开仓库；闭源产品不要加进来（测试会检查）。[`scripts/sync-releases.mjs`](scripts/sync-releases.mjs) 读取它们的 Release，把最近 3 个版本的标签、日期和更新日志写入 `src/data/releases.json`：
+
+- 草稿一律忽略；有正式版时只看正式版，没有才用预览版。
+- 只取 Release 说明中第一条分隔线（`---`）之前的分类列表（新增 / 调整 / 修复 / 删除，或 Added / Changed / Fixed / Removed），写着“无”的分类不显示。每类最多显示 6 条，其余链接到 GitHub。
+- 获取失败时沿用线上或快照中较新的数据，不影响构建。
+
+部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release 有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 只是快照，本地可用 `npm run releases` 刷新。
+
+> 公开仓库连续 60 天没有提交时，GitHub 会停用定时任务，需要到 Actions 页面重新启用。
 
 ## 目录结构
 
 ```
 src/
-  data/         products.ts（内容）、flows.ts（示意图数据）
+  data/         products.ts（内容）、releases.json（自动生成）、flows.ts（示意图数据）
   i18n/         zh.ts、en.ts
   pages/        Home、Product、About、Legal、NotFound
   layouts/      SiteHeader、SiteFooter

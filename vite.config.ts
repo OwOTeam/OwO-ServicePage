@@ -1,6 +1,7 @@
 /// <reference types="vite-ssg" />
 /// <reference types="vitest/config" />
-import { copyFileSync, existsSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -39,6 +40,10 @@ export default defineConfig({
         '',
       ].join('\n')
       writeFileSync('dist/sitemap.xml', xml)
+      // 定时任务用它判断线上是否已是最新：提交与 release 数据都相同就不重新部署
+      copyFileSync('src/data/releases.json', 'dist/releases.json')
+      const releases = createHash('sha256').update(readFileSync('src/data/releases.json')).digest('hex')
+      writeFileSync('dist/build.json', JSON.stringify({ commit: process.env.GITHUB_SHA ?? null, releases }) + '\n')
     },
   },
   test: {

@@ -1,3 +1,6 @@
+import releaseData from './releases.json'
+import repos from './repos.json'
+
 // 产品内容的单一数据源：首页卡片、详情页、法律页、时间线均由此生成。
 // 措辞约束：只写已确认的事实；授权以各仓库实际文件为准，未确认的不做声明。
 
@@ -21,7 +24,7 @@ export interface Product {
   logo?: string
   tagline: L
   summary: L
-  /** 未公开版本号的产品留空，不编造 */
+  /** 未公开版本号的产品留空，不编造。有公开仓库的产品不在此填写，由 releases.json 提供 */
   version?: string
   released?: string
   status: { label: L; tone: Tone }
@@ -37,11 +40,31 @@ export interface Product {
   notes: L[]
   license: L
   links: { label: L; href: string; primary?: boolean }[]
+  /** 公开仓库与最近的 release，由 scripts/sync-releases.mjs 生成 */
+  repo?: string
+  releases?: Release[]
+}
+
+export interface ReleaseSection {
+  kind: 'added' | 'changed' | 'fixed' | 'removed' | 'security' | 'other'
+  /** 仅 other 有：作者写的原标题 */
+  title?: string
+  items: string[]
+  /** 未列出的条目数 */
+  more: number
+}
+
+export interface Release {
+  tag: string
+  date: string
+  url: string
+  summary?: string
+  sections: ReleaseSection[]
 }
 
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 
-export const products: Product[] = [
+const catalog: Product[] = [
   {
     id: 'identity',
     name: 'OwO! Identity',
@@ -408,28 +431,26 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       en: 'Replicate your Windows dev environment with one command',
     },
     summary: {
-      zh: '在新机器上还原全部应用与配置，并内置终端、FTP、Cloudflare DDNS、局域网剪贴板与系统监控等运维工具。',
-      en: 'Restore all apps and dotfiles on a new machine, with a terminal, FTP, Cloudflare DDNS, LAN clipboard sync and monitoring tools built in.',
+      zh: '在新机器上还原全部应用与配置，并内置终端、FTP、Cloudflare DDNS、局域网剪贴板、磁盘清理与系统监控等工具，还有一只陪你打字的桌宠。',
+      en: 'Restore all apps and dotfiles on a new machine, with a terminal, FTP, Cloudflare DDNS, LAN clipboard sync, disk cleanup and monitoring built in, plus a desktop pet that types along.',
     },
-    version: 'v1.3.1.5',
-    released: '2026-10-15',
     status: {
-      label: { zh: '稳定 · 社区版与授权版', en: 'Stable · Community and licensed' },
+      label: { zh: '稳定 · 免费社区版', en: 'Stable · free Community edition' },
       tone: 'stable',
     },
     platform: { zh: 'Windows · .NET 10 · WPF + CLI', en: 'Windows · .NET 10 · WPF + CLI' },
     scenario: { zh: '我要重装电脑', en: 'Setting up a new PC' },
     stats: [
-      { value: '126', label: { zh: '应用 / 15 个分类', en: 'Apps / 15 categories' } },
-      { value: '15', label: { zh: 'CLI 命令', en: 'CLI commands' } },
+      { value: '357', label: { zh: '应用 / 15 个分类', en: 'Apps / 15 categories' } },
+      { value: '16', label: { zh: 'CLI 命令', en: 'CLI commands' } },
       { value: '3', label: { zh: '界面语言', en: 'UI languages' } },
     ],
     features: [
       {
         title: { zh: '软件安装中心', en: 'Software Install Center' },
         desc: {
-          zh: '126 个软件、15 个分类，支持 winget、便携包、git、conda、VS Code 扩展、GitHub Release 等安装方式；幂等，可 dry-run，实时显示速度与剩余时间。',
-          en: '126 packages in 15 categories across winget, portable, git, conda, VS Code extensions and GitHub releases; idempotent, with dry-run and live speed / ETA.',
+          zh: '357 个软件、15 个分类，支持 winget、便携包、git、conda、VS Code 扩展、GitHub Release 等安装方式；幂等，可 dry-run，实时显示速度与剩余时间。',
+          en: '357 packages in 15 categories across winget, portable, git, conda, VS Code extensions and GitHub releases; idempotent, with dry-run and live speed / ETA.',
         },
       },
       {
@@ -468,10 +489,24 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
         },
       },
       {
-        title: { zh: '开发者模式', en: 'Developer Mode' },
+        title: { zh: '开发与批量部署', en: 'Development and rollouts' },
         desc: {
-          zh: 'WSL 管理、可回滚的注册表调整、Cloudflare DDNS，以及 winget configure DSC 导出（可用于 Intune / GPO / SCCM）。',
-          en: 'WSL manager, reversible registry tweaks, Cloudflare DDNS, and winget configure DSC export for Intune / GPO / SCCM.',
+          zh: 'WSL 管理、可回滚的注册表调整、Hosts 管理、Cloudflare DDNS、离线部署包，以及 winget configure DSC 导出（可用于 Intune / GPO / SCCM）。',
+          en: 'WSL manager, reversible registry tweaks, a hosts manager, Cloudflare DDNS, offline packages, and winget configure DSC export for Intune / GPO / SCCM.',
+        },
+      },
+      {
+        title: { zh: '磁盘清理', en: 'Disk cleanup' },
+        desc: {
+          zh: '找出系统与应用缓存、node_modules、虚拟环境、编译产物和 AI 编程工具的残留；先扫描、再勾选、确认后才删除。',
+          en: 'Finds system and app caches, node_modules, virtual environments, build output and leftovers of AI coding tools; scan, tick, and nothing is deleted until you confirm.',
+        },
+      },
+      {
+        title: { zh: '按用途显示功能', en: 'Shows what you need' },
+        desc: {
+          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；另有桌面宠物、打字测速、AI 额度和快速启动等日常工具。',
+          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. Desktop pets, a typing test, AI quotas and quick launch are there for every day.',
         },
       },
     ],
@@ -485,10 +520,10 @@ owodeploy plan       # 预览将要执行的变更
 owodeploy apply      # 执行安装与配置`,
     },
     gallery: [
-      { src: asset('img/deployer/install-center.png'), alt: { zh: '软件安装中心', en: 'Install Center' } },
-      { src: asset('img/deployer/process-manager.png'), alt: { zh: '进程管理', en: 'Process manager' } },
-      { src: asset('img/deployer/export.png'), alt: { zh: '配置导出', en: 'Config export' } },
-      { src: asset('img/deployer/settings.png'), alt: { zh: '设置', en: 'Settings' } },
+      { src: asset('img/deployer/install-center.webp'), alt: { zh: '软件安装中心', en: 'Install Center' } },
+      { src: asset('img/deployer/desktop-pet.webp'), alt: { zh: '打字测速与桌面宠物', en: 'Typing test and desktop pet' } },
+      { src: asset('img/deployer/ftp.webp'), alt: { zh: 'FTP 客户端传输文件', en: 'Sending a file with the FTP client' } },
+      { src: asset('img/deployer/disk-cleanup.webp'), alt: { zh: '磁盘清理', en: 'Disk cleanup' } },
     ],
     video: {
       src: { zh: asset('video/deployer-zh.mp4'), en: asset('video/deployer-en.mp4') },
@@ -503,17 +538,17 @@ owodeploy apply      # 执行安装与配置`,
     },
     notes: [
       {
-        zh: '采用开放核心模式：社区版免费，另有个人授权版与个人商业授权版，部分功能（如 Hosts 管理）为授权版专属。',
-        en: 'Open-core model: the Community edition is free, with paid Personal and Commercial editions; some features (such as hosts-file management) are licensed-edition only.',
+        zh: '目前只有免费的社区版，全部功能都包含在内，没有单独的付费版本。',
+        en: 'There is only the free Community edition for now. It includes every feature, and there is no separate paid version.',
       },
       {
-        zh: '局域网剪贴板在社区版中最多支持 2 台设备。',
-        en: 'LAN clipboard sync is capped at 2 devices in the Community edition.',
+        zh: '局域网剪贴板最多支持 2 台设备。',
+        en: 'LAN clipboard sync is capped at 2 devices.',
       },
     ],
     license: {
-      zh: '开源项目，源码公开。社区版采用 CC BY-NC-SA 4.0，仅限个人学习与研究，禁止商业使用；商业授权请通过作者博客联系。',
-      en: 'Open source: the source code is public. The Community edition is CC BY-NC-SA 4.0, for personal study and research only with no commercial use; for commercial licences, contact the author through the blog.',
+      zh: '开源项目，源码公开。社区版采用 CC BY-NC-SA 4.0，仅限个人学习与研究，禁止商业使用；商业授权或定制需求请通过作者博客联系。',
+      en: 'Open source: the source code is public. The Community edition is CC BY-NC-SA 4.0, for personal study and research only with no commercial use; for commercial licences or custom work, contact the author through the blog.',
     },
     links: [
       { label: { zh: 'GitHub 仓库', en: 'GitHub repository' }, href: 'https://github.com/Tommy131/OwO-WinDeployer', primary: true },
@@ -535,8 +570,6 @@ owodeploy apply      # 执行安装与配置`,
       zh: '把 MSFS 与 X-Plane 的实时遥测、导航数据和 METAR 通过 REST 与 WebSocket 提供给前端，并内置 Web 电子飞行包。',
       en: 'Serves live telemetry, navigation data and METAR from MSFS and X-Plane over REST and WebSocket, with a built-in web Electronic Flight Bag.',
     },
-    version: 'v1.2.4-beta',
-    released: '2026-10-05',
     status: { label: { zh: 'Beta 测试版', en: 'Beta' }, tone: 'beta' },
     platform: { zh: 'Windows · 单文件 EXE（约 24 MB）', en: 'Windows · single EXE (~24 MB)' },
     scenario: { zh: '我在玩模拟飞行', en: 'Flight simulation' },
@@ -656,8 +689,6 @@ http://127.0.0.1:18080/api/v1  REST API
       zh: '用浏览器查看宿主机的 CPU、内存、磁盘、网卡与硬件，管理 VMware Workstation 虚拟机，管理账户、SSH、WireGuard、防火墙等主机访问，并记录每一次操作。',
       en: 'Watch the host’s CPU, memory, disks, network and hardware from a browser, manage VMware Workstation VMs and host access such as accounts, SSH, WireGuard and the firewall, and keep a record of every operation.',
     },
-    version: 'v0.7.1',
-    released: '2026-12-16',
     status: { label: { zh: '早期版本 · 持续开发', en: 'Early release · in active development' }, tone: 'early' },
     platform: { zh: 'Linux / Windows x64 · 单个程序，网页已内嵌', en: 'Linux / Windows x64 · single binary with the web UI embedded' },
     scenario: { zh: '我要管理宿主机和虚拟机', en: 'Managing a host and its VMs' },
@@ -770,6 +801,13 @@ export const siteLinks = {
   blog: 'https://hanskijay.dev',
   email: 'support@owoblog.com',
 }
+
+/** 有公开仓库的产品：版本号、日期与更新日志以 GitHub Release 为准 */
+export const products: Product[] = catalog.map((p) => {
+  const releases = (releaseData as Partial<Record<Product['id'], Release[]>>)[p.id]
+  if (!releases?.length) return p
+  return { ...p, repo: (repos as Partial<Record<Product['id'], string>>)[p.id], releases, version: releases[0].tag, released: releases[0].date }
+})
 
 export const getProduct = (id: string) => products.find((p) => p.id === id)
 

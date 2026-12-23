@@ -3,6 +3,9 @@ import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { products, timeline, type L } from './products'
 import { flows } from './flows'
+import repos from './repos.json'
+import { parseInline } from './inline'
+import { newerOf, parseNotes, pickReleases } from '../../scripts/sync-releases.mjs'
 import zh from '../i18n/zh'
 import en from '../i18n/en'
 
@@ -74,6 +77,69 @@ describe('products data', () => {
   it('timeline is sorted newest first', () => {
     const dates = timeline.map((p) => p.released)
     expect(dates).toEqual([...dates].sort().reverse())
+  })
+})
+
+describe('releases', () => {
+  it('only open or partly open products follow a repository', () => {
+    const open = products.filter((p) => p.openness !== 'closed').map((p) => p.id)
+    expect(Object.keys(repos).sort()).toEqual(open.sort())
+  })
+
+  it('takes version and date from the newest release', () => {
+    for (const p of products) {
+      if (p.openness === 'closed') {
+        expect(p.releases, p.id).toBeUndefined()
+        continue
+      }
+      expect(p.version, p.id).toBe(p.releases![0].tag)
+      expect(p.released, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      for (const r of p.releases!) expect(r.url, r.tag).toContain(`https://github.com/${p.repo}/releases/`)
+    }
+  })
+
+  const release = (tag_name: string, extra = {}) => ({
+    tag_name,
+    draft: false,
+    prerelease: false,
+    published_at: '2026-01-02T03:04:05Z',
+    html_url: `https://github.com/o/r/releases/tag/${tag_name}`,
+    body: '',
+    ...extra,
+  })
+  const tags = (list: ReturnType<typeof release>[]) => pickReleases(list).map((r: { tag: string }) => r.tag)
+
+  it('never shows drafts, and shows pre-releases only without a stable release', () => {
+    expect(tags([release('v2.0.0', { draft: true }), release('v1.9.0-beta', { prerelease: true }), release('v1.0.0')])).toEqual(['v1.0.0'])
+    expect(tags([release('v1.3.0-beta', { draft: true }), release('v1.2.0-beta', { prerelease: true })])).toEqual(['v1.2.0-beta'])
+  })
+
+  it('sorts by version number, not by text or publication date', () => {
+    expect(tags([release('v0.9.0', { published_at: '2026-05-01T00:00:00Z' }), release('v0.17.0'), release('v0.10.1')])).toEqual(['v0.17.0', 'v0.10.1', 'v0.9.0'])
+  })
+
+  it('falls back to the newer of live and snapshot, so an outage never downgrades the site', () => {
+    const [old, recent] = [pickReleases([release('v1.9.0')]), pickReleases([release('v1.10.0')])]
+    expect(newerOf(recent, old)).toBe(recent)
+    expect(newerOf(old, recent)).toBe(recent)
+    expect(newerOf(undefined, old)).toBe(old)
+  })
+
+  it('reads the change list and leaves out empty sections and download notes', () => {
+    const notes = parseNotes('## v1.0.0 — 2026-01-02\n\n> 简介\n\n### 新增\n- 无\n\n### 修复\n- **甲**：第一行\n  第二行\n- 乙\n\n---\n\n## 下载\n- 校验和')
+    expect(notes).toEqual({ summary: '简介', sections: [{ kind: 'fixed', items: ['**甲**：第一行 第二行', '乙'], more: 0 }] })
+  })
+
+  it('renders inline markdown as parts and refuses other link schemes', () => {
+    expect(parseInline('a **b** `c` [d](https://e.f)')).toEqual([
+      { type: 'text', text: 'a ' },
+      { type: 'strong', text: 'b' },
+      { type: 'text', text: ' ' },
+      { type: 'code', text: 'c' },
+      { type: 'text', text: ' ' },
+      { type: 'link', text: 'd', href: 'https://e.f' },
+    ])
+    expect(parseInline('[x](javascript:alert(1)) <img src=x>').every((p) => p.type === 'text')).toBe(true)
   })
 })
 
