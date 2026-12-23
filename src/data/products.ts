@@ -432,8 +432,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       en: 'Replicate your Windows dev environment with one command',
     },
     summary: {
-      zh: '在新机器上还原全部应用与配置，并内置终端、FTP、Cloudflare DDNS、局域网剪贴板、磁盘清理与系统监控等工具，还有一只陪你打字的桌宠。',
-      en: 'Restore all apps and dotfiles on a new machine, with a terminal, FTP, Cloudflare DDNS, LAN clipboard sync, disk cleanup and monitoring built in, plus a desktop pet that types along.',
+      zh: '在新机器上还原全部应用与配置，并内置终端、FTP / SFTP、Cloudflare DDNS、局域网剪贴板、磁盘清理与系统监控等工具，还有可以喂食和抚摸的桌宠。经典与清透两套界面随时切换。',
+      en: 'Restore all apps and dotfiles on a new machine, with a terminal, FTP / SFTP, Cloudflare DDNS, LAN clipboard sync, disk cleanup and monitoring built in, plus desktop pets you can feed and stroke. Switch between two looks, Classic and Clear, at any time.',
     },
     status: {
       label: { zh: '稳定 · 免费社区版', en: 'Stable · free Community edition' },
@@ -476,10 +476,10 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
         },
       },
       {
-        title: { zh: 'FTP / FTPS 与局域网剪贴板', en: 'FTP / FTPS and LAN clipboard' },
+        title: { zh: 'SFTP / FTP 传输与局域网剪贴板', en: 'SFTP / FTP transfers and LAN clipboard' },
         desc: {
-          zh: '自动生成 TLS 证书、TOFU 证书固定的 FTP 服务端与双栏客户端；剪贴板同步使用 6 位 PIN 互证与 AES-256-GCM 加密。',
-          en: 'An FTP / FTPS server with an auto-generated TLS certificate and TOFU pinning, plus a dual-pane client; clipboard sync uses a 6-digit PIN with mutual proof and AES-256-GCM.',
+          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆；内置 FTP / FTPS 服务端；剪贴板同步使用 6 位 PIN 互证与 AES-256-GCM 加密。',
+          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS, with grouped and cloneable connections, plus a built-in FTP / FTPS server; clipboard sync uses a 6-digit PIN with mutual proof and AES-256-GCM.',
         },
       },
       {
@@ -492,8 +492,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '开发与批量部署', en: 'Development and rollouts' },
         desc: {
-          zh: 'WSL 管理、可回滚的注册表调整、Hosts 管理、Cloudflare DDNS、离线部署包，以及 winget configure DSC 导出（可用于 Intune / GPO / SCCM）。',
-          en: 'WSL manager, reversible registry tweaks, a hosts manager, Cloudflare DDNS, offline packages, and winget configure DSC export for Intune / GPO / SCCM.',
+          zh: 'WSL 管理、可回滚的注册表调整、Hosts 映射、Cloudflare DDNS、离线部署包，以及 winget configure DSC 导出（可用于 Intune / GPO / SCCM）。',
+          en: 'WSL manager, reversible registry tweaks, hosts mapping, Cloudflare DDNS, offline packages, and winget configure DSC export for Intune / GPO / SCCM.',
         },
       },
       {
@@ -506,8 +506,29 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '按用途显示功能', en: 'Shows what you need' },
         desc: {
-          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；另有桌面宠物、打字测速、AI 额度和快速启动等日常工具。',
-          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. Desktop pets, a typing test, AI quotas and quick launch are there for every day.',
+          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；另有打字测速、快速启动和 Ctrl+K 全局搜索等日常工具。',
+          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. A typing test, quick launch and Ctrl+K search are there for every day.',
+        },
+      },
+      {
+        title: { zh: '两套界面', en: 'Two looks' },
+        desc: {
+          zh: '经典界面和全新的清透界面（玻璃侧栏、大圆角、胶囊按钮）功能完全相同，在设置里点一下就能切换；都支持浅色与深色。',
+          en: 'The classic look and the new Clear look (glass sidebar, round corners, pill buttons) do exactly the same things; switch in Settings with one click. Both come in light and dark.',
+        },
+      },
+      {
+        title: { zh: '会过日子的桌宠', en: 'Pets with a life of their own' },
+        desc: {
+          zh: '五只内置桌宠，可以拎起来、喂食和抚摸，各有口味、状态、亲密度和日记；会跟着音乐跳舞、到点睡觉（跟随音乐默认关闭），也可以自己制作和分享。',
+          en: 'Five built-in pets you can pick up, feed and stroke, each with its own tastes, mood, friendship and diary. They go to bed on time and can dance to music (off by default), and you can make and share your own.',
+        },
+      },
+      {
+        title: { zh: 'AI 额度', en: 'AI quotas' },
+        desc: {
+          zh: '集中查看 Claude Code、Codex、DeepSeek、Kimi、OpenRouter 的剩余额度；快用完时可以让桌宠提醒你（默认关闭）。不读取 Claude Code 和 Codex 的登录凭据。',
+          en: 'See what is left for Claude Code, Codex, DeepSeek, Kimi and OpenRouter in one place; a pet can warn you when it runs low (off by default). Claude Code and Codex sign-in credentials are never read.',
         },
       },
     ],
@@ -521,18 +542,38 @@ owodeploy plan       # 预览将要执行的变更
 owodeploy apply      # 执行安装与配置`,
     },
     gallery: [
-      { src: asset('img/deployer/install-center.webp'), alt: { zh: '软件安装中心', en: 'Install Center' } },
-      { src: asset('img/deployer/desktop-pet.webp'), alt: { zh: '打字测速与桌面宠物', en: 'Typing test and desktop pet' } },
-      { src: asset('img/deployer/ftp.webp'), alt: { zh: 'FTP 客户端传输文件', en: 'Sending a file with the FTP client' } },
-      { src: asset('img/deployer/disk-cleanup.webp'), alt: { zh: '磁盘清理', en: 'Disk cleanup' } },
+      {
+        src: { zh: asset('img/deployer/install-center-zh.webp'), en: asset('img/deployer/install-center-en.webp') },
+        alt: { zh: '软件安装中心（清透界面，演示数据）', en: 'Install Center (Clear look, demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/pet-house-zh.webp'), en: asset('img/deployer/pet-house-en.webp') },
+        alt: { zh: '宠物小窝：挑选桌宠，查看状态和日记（演示数据）', en: 'Pet House: pick a pet, see how it feels and read its diary (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/sftp-zh.webp'), en: asset('img/deployer/sftp-en.webp') },
+        alt: { zh: '连接服务器：SFTP 与分组管理（演示数据）', en: 'Connecting: SFTP and grouped connections (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/appearance-dark-zh.webp'), en: asset('img/deployer/appearance-dark-en.webp') },
+        alt: { zh: '两套界面随时切换，图为清透界面的深色外观', en: 'Switch between the two looks; shown here: Clear, dark' },
+      },
+      {
+        src: { zh: asset('img/deployer/ftp-zh.webp'), en: asset('img/deployer/ftp-en.webp') },
+        alt: { zh: '左右两栏传文件，下面是传输队列', en: 'Two panes for sending files, with the transfer queue below' },
+      },
+      {
+        src: { zh: asset('img/deployer/disk-cleanup-zh.webp'), en: asset('img/deployer/disk-cleanup-en.webp') },
+        alt: { zh: '磁盘清理：项目构建产物（深色）', en: 'Disk cleanup: project build output (dark)' },
+      },
     ],
     video: {
       src: { zh: asset('video/deployer-zh.mp4'), en: asset('video/deployer-en.mp4') },
       poster: { zh: asset('video/deployer-zh.jpg'), en: asset('video/deployer-en.jpg') },
       title: { zh: 'OwO! Win Deployer v1.6.2 功能演示', en: 'OwO! Win Deployer v1.6.2 walkthrough' },
       desc: {
-        zh: '从普通用户、部署人员和运维人员三个角度，看它能做什么。画面使用演示数据，隐私信息已打码。',
-        en: 'What it does for everyday users, deployment engineers and ops people. Shown with demo data; private details are blurred.',
+        zh: '从普通用户、部署人员和运维人员三个角度，看它能做什么。录制于 v1.6.2，之后换了新图标并新增清透界面，画面与现在略有不同。使用演示数据，隐私信息已打码。',
+        en: 'What it does for everyday users, deployment engineers and ops people. Recorded with v1.6.2, before the new icon and the Clear look, so the screens differ a little today. Demo data; private details are blurred.',
       },
       duration: { zh: 'PT5M39S', en: 'PT4M49S' },
       uploaded: '2026-12-23',
