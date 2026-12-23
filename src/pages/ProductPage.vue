@@ -228,7 +228,7 @@ useSeo({
     <!-- 其他产品 -->
     <section class="container-x py-12">
       <h2 class="h-section">{{ t('product.others') }}</h2>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <RouterLink
           v-for="p in others"
           :key="p.id"
