@@ -50,7 +50,7 @@ npm run preview    # 预览构建结果
 - 只取 Release 说明中第一条分隔线（`---`）之前的分类列表（新增 / 调整 / 修复 / 删除，或 Added / Changed / Fixed / Removed），写着“无”的分类不显示。每类最多显示 6 条，其余链接到 GitHub。
 - 获取失败时沿用线上或快照中较新的数据，不影响构建。
 
-部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release 有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 只是快照，本地可用 `npm run releases` 刷新。
+安装命令里的 `{tag}` 会换成最新 release 的标签。部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release 有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 只是快照，本地可用 `npm run releases` 刷新。
 
 > 公开仓库连续 60 天没有提交时，GitHub 会停用定时任务，需要到 Actions 页面重新启用。
 

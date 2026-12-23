@@ -34,7 +34,8 @@ export interface Product {
   features: Feature[]
   stack: string[]
   quickstart?: { title: L; lang: string; code: string }
-  gallery: { src: string; alt: L; phone?: boolean }[]
+  /** src 可按语言给两张图（界面本身支持多语言时） */
+  gallery: { src: string | L; alt: L; phone?: boolean }[]
   /** 演示视频：每种语言一个文件，界面与配音都是对应语言 */
   video?: { src: L; poster: L; title: L; desc: L; duration: L; uploaded: string }
   notes: L[]
@@ -682,108 +683,147 @@ http://127.0.0.1:18080/api/v1  REST API
     accent: '#0d9488',
     logo: asset('img/host/logo.svg'),
     tagline: {
-      zh: '装在宿主机上的虚拟机与主机管理面板',
-      en: 'A management panel for your host and its virtual machines',
+      zh: '装在宿主机上的主机与虚拟机管理面板',
+      en: 'A management panel for a host and its virtual machines',
     },
     summary: {
-      zh: '用浏览器查看宿主机的 CPU、内存、磁盘、网卡与硬件，管理 VMware Workstation 虚拟机，管理账户、SSH、WireGuard、防火墙等主机访问，并记录每一次操作。',
-      en: 'Watch the host’s CPU, memory, disks, network and hardware from a browser, manage VMware Workstation VMs and host access such as accounts, SSH, WireGuard and the firewall, and keep a record of every operation.',
+      zh: '用浏览器查看宿主机的 CPU、内存、显卡、硬盘与网卡，管理 WireGuard、内网域名、账户、SSH 证书、防火墙和端口转发；装有 VMware Workstation 时还能管理虚拟机。谁做了什么都有记录，并能从 GitHub 更新自己。',
+      en: 'Watch the host’s CPU, memory, GPU, disks and network from a browser, and manage WireGuard, internal DNS, accounts, SSH certificates, the firewall and port forwarding. With VMware Workstation installed it manages VMs too. Every action is recorded, and the panel updates itself from GitHub.',
     },
-    status: { label: { zh: '早期版本 · 持续开发', en: 'Early release · in active development' }, tone: 'early' },
+    status: { label: { zh: '功能完整 · 真机验收中', en: 'Feature complete · hardware checks ongoing' }, tone: 'beta' },
     platform: { zh: 'Linux / Windows x64 · 单个程序，网页已内嵌', en: 'Linux / Windows x64 · single binary with the web UI embedded' },
     scenario: { zh: '我要管理宿主机和虚拟机', en: 'Managing a host and its VMs' },
     stats: [
-      { value: '2', label: { zh: '宿主机系统', en: 'Host platforms' } },
-      { value: '5 min', label: { zh: '实时趋势', en: 'Live trends' } },
+      { value: 'Linux + Windows', label: { zh: '宿主机系统', en: 'Host platforms' } },
+      { value: '中文 + English', label: { zh: '界面语言', en: 'UI languages' } },
       { value: 'AGPL-3.0', label: { zh: '开源许可', en: 'Open-source licence' } },
     ],
     features: [
       {
         title: { zh: '宿主机监控', en: 'Host monitoring' },
         desc: {
-          zh: 'CPU、内存、每块硬盘的容量与读写速度、网卡的实时数字和 5 分钟趋势，以及 USB 与 PCI 设备清单。没有 VMware 也能独立使用。',
-          en: 'Live figures and 5-minute trends for CPU, memory, network and each disk’s capacity and throughput, plus a USB and PCI device list. Works on its own without VMware.',
+          zh: 'CPU、内存、独立显卡、每块硬盘和网卡的实时数字与 5 分钟趋势；硬盘健康、SMART、系统日志、进程与服务，以及 USB 和 PCI 设备。没有 VMware 也能独立使用。',
+          en: 'Live figures and 5-minute trends for CPU, memory, a discrete GPU, every disk and network adapter, plus drive health, SMART, system logs, processes, services, and USB and PCI devices. Works on its own without VMware.',
         },
       },
       {
         title: { zh: '虚拟机管理', en: 'VM management' },
         desc: {
-          zh: '新建、克隆、编辑配置、快照与电源操作，支持搜索、筛选、排序和备注；安装 ISO 集中上传与选用。',
-          en: 'Create, clone, reconfigure, snapshot and power VMs, with search, filters, sorting and notes; installation ISOs are uploaded and picked from one place.',
+          zh: '新建向导、克隆、修改配置、快照与电源操作，没有 TPM 也能装 Windows 11；可查看每台虚拟机的资源占用，按计划开关机，或用网络唤醒局域网里的其他电脑。',
+          en: 'A creation wizard, cloning, settings, snapshots and power control, with Windows 11 even without a TPM. See what each VM uses, power VMs on a schedule, or wake other machines on the LAN.',
         },
       },
       {
-        title: { zh: '受保护的虚拟机', en: 'Protected VMs' },
+        title: { zh: '浏览器里的控制台与终端', en: 'Console and terminal in the browser' },
         desc: {
-          zh: '给重要的虚拟机设保护名单，关机、重启、挂起等操作前必须输入名称，由服务端核对。',
-          en: 'Put important VMs on a protected list: shutdown, restart, suspend and similar actions require typing the name, which the server checks.',
+          zh: '直接查看并操作运行中的虚拟机画面；终端和 SSH 连接默认关闭，只有超级管理员能用。',
+          en: 'See and control a running VM’s screen. The terminal and SSH connections are off by default and for super administrators only.',
         },
       },
       {
-        title: { zh: '主机访问', en: 'Host access' },
+        title: { zh: 'WireGuard 与内网域名', en: 'WireGuard and internal DNS' },
         desc: {
-          zh: '在 Linux 上管理账户、SSH 证书与 WireGuard；在 Linux 和 Windows 上管理防火墙，每次修改先试用 90 秒，确认后才保留。',
-          en: 'Manage accounts, SSH certificates and WireGuard on Linux, and the firewall on Linux and Windows; each firewall change runs on a 90-second trial and is kept only once confirmed.',
+          zh: '新建或接管 WireGuard 接口，随时下载客户端配置和二维码，也能作为客户端连到别处；给内网设备起名字，接入 WireGuard 后直接用名字访问，不用改 hosts。仅限 Linux。',
+          en: 'Create or adopt WireGuard interfaces, download client configurations and QR codes at any time, or connect to a server elsewhere as a client. Give devices names that work over WireGuard without editing hosts files. Linux only.',
+        },
+      },
+      {
+        title: { zh: '防火墙先试用再生效', en: 'Firewall changes on trial' },
+        desc: {
+          zh: 'Linux 和 Windows 都能管理防火墙。每次修改先试用 90 秒，不确认就自动恢复，避免把自己锁在外面。',
+          en: 'Manages the firewall on Linux and Windows. Every change runs on a 90-second trial and is undone unless you confirm, which helps you avoid locking yourself out.',
         },
       },
       {
         title: { zh: '端口转发与动态域名', en: 'Port forwarding and dynamic DNS' },
         desc: {
-          zh: '把宿主机的 TCP / UDP 端口转到局域网里的另一台设备；公网地址变化时自动更新 Cloudflare 的 A / AAAA 记录。',
-          en: 'Forward TCP / UDP ports on the host to another LAN device, and update Cloudflare A / AAAA records when the public address changes.',
+          zh: '把宿主机的 TCP / UDP 端口转到局域网里的另一台设备，可看状态、流量和连接；公网地址变化时自动更新 Cloudflare 的 A / AAAA 记录。',
+          en: 'Forward TCP / UDP ports on the host to another LAN device, with status, traffic and connections, and update Cloudflare A / AAAA records when the public address changes.',
         },
       },
       {
-        title: { zh: '告警与操作记录', en: 'Alerts and operation log' },
+        title: { zh: '账户登录与分级权限', en: 'Sign-in and permissions' },
         desc: {
-          zh: '查看当前告警与历史，可用邮件等渠道通知；电源操作（包括被拦截的）、登录成败与更新都有记录。',
-          en: 'Current and past alerts with email and other notification channels; power operations (blocked ones included), sign-in attempts and updates are all logged.',
+          zh: '直接用宿主机的系统账户登录，面板不保存密码；用权限组决定谁能查看、操作或管理哪些部分，修改主机时要再次输入密码。',
+          en: 'Sign in with an account on the host; the panel stores no passwords. Permission groups decide who may view, operate or manage each area, and changes to the host ask for the password again.',
+        },
+      },
+      {
+        title: { zh: '告警、记录与多面板', en: 'Alerts, history and nodes' },
+        desc: {
+          zh: '主机和虚拟机异常时通过邮件等渠道通知；操作记录写明哪个账户在什么时候做了什么；局域网里的多个面板可以配对，互看状态。',
+          en: 'Alerts for the host and VMs by email and other channels. The history shows which account did what and when, and several panels on the LAN can be paired to see each other’s status.',
         },
       },
       {
         title: { zh: '签名更新与命令行', en: 'Signed updates and CLI' },
         desc: {
-          zh: '从 GitHub 检测并安装新版本，先验证 Ed25519 签名与哈希再替换；命令行工具负责安装、配置、体检与回退。',
-          en: 'Detects and installs new versions from GitHub, verifying the Ed25519 signature and hash before swapping; a CLI handles install, configuration, health checks and rollback.',
+          zh: '从 GitHub 检测并一键安装新版本，先验证签名再替换，可回退；命令行工具负责安装、配置和体检。',
+          en: 'Finds new versions on GitHub and installs them in one click after checking the signature, with rollback. A CLI handles install, configuration and health checks.',
         },
       },
     ],
     stack: ['Go', 'React 19', 'TypeScript', 'Vite', 'VMware vmrest', 'systemd', 'WireGuard', 'nftables'],
     quickstart: {
       title: {
-        zh: '在 Linux 上用发布包安装（需要 VMware Workstation；Windows 见仓库 README）',
-        en: 'Install from the release package on Linux (needs VMware Workstation; for Windows see the README)',
+        zh: '在 Linux 上用发布包安装（Windows 见仓库 README）',
+        en: 'Install from the release package on Linux (for Windows see the README)',
       },
       lang: 'bash',
+      // {tag} 会换成最新 release 的标签
       code: `sha256sum -c SHA256SUMS.txt --ignore-missing
-tar xzf owo-host-v0.7.1-linux-x64.tar.gz
-cd owo-host-v0.7.1-linux-x64
-sudo ./owohostctl install -vm-user "$USER" -vm-dir /srv/vms
-sudo owohostctl vmrest-setup
+tar xzf owo-host-{tag}-linux-x64.tar.gz
+cd owo-host-{tag}-linux-x64
+# 管理虚拟机时再加 / to manage VMs, add: -vm-dir /srv/vms
+sudo ./owohostctl install -vm-user "$USER"
 sudo owohostctl url`,
     },
     gallery: [
-      { src: asset('img/host/vms.webp'), alt: { zh: '虚拟机清单（演示数据）', en: 'VM list (demo data)' } },
-      { src: asset('img/host/vm-detail.webp'), alt: { zh: '虚拟机详情：网络、配置与高风险操作（演示数据）', en: 'VM details: network, configuration and risky actions (demo data)' } },
-      { src: asset('img/host/vms-dark.webp'), alt: { zh: '深色外观（演示数据）', en: 'Dark theme (demo data)' } },
-      { src: asset('img/host/cli.webp'), alt: { zh: '命令行手册：可搜索、可复制', en: 'CLI manual: searchable and copyable' } },
+      {
+        src: { zh: asset('img/host/overview-zh.webp'), en: asset('img/host/overview-en.webp') },
+        alt: { zh: '宿主机概览（示例数据）', en: 'Host overview (sample data)' },
+      },
+      {
+        src: { zh: asset('img/host/vm-detail-zh.webp'), en: asset('img/host/vm-detail-en.webp') },
+        alt: { zh: '虚拟机详情与资源占用（示例数据）', en: 'VM details and resource use (sample data)' },
+      },
+      {
+        src: { zh: asset('img/host/console-zh.webp'), en: asset('img/host/console-en.webp') },
+        alt: { zh: '在浏览器里操作虚拟机（示例数据）', en: 'Controlling a VM in the browser (sample data)' },
+      },
+      {
+        src: { zh: asset('img/host/wireguard-zh.webp'), en: asset('img/host/wireguard-en.webp') },
+        alt: { zh: 'WireGuard 用户与流量（示例数据）', en: 'WireGuard users and traffic (sample data)' },
+      },
+      {
+        src: { zh: asset('img/host/firewall-zh.webp'), en: asset('img/host/firewall-en.webp') },
+        alt: { zh: '防火墙：新规则先试用 90 秒（示例数据）', en: 'Firewall: new rules on a 90-second trial (sample data)' },
+      },
+      {
+        src: { zh: asset('img/host/vms-dark-zh.webp'), en: asset('img/host/vms-dark-en.webp') },
+        alt: { zh: '深色外观（示例数据）', en: 'Dark appearance (sample data)' },
+      },
     ],
     notes: [
       {
-        zh: '从 v0.7.0 起项目改名为 OwO! Host（命令为 owohost、owohostctl）。旧版 OwO! VM 不能在网页里直接更新，需要用新版发布包手动升级一次，虚拟机不受影响。',
-        en: 'From v0.7.0 the project is called OwO! Host (commands owohost and owohostctl). Existing OwO! VM installs cannot update from the web page; upgrade once by hand with the new release package, without stopping any VMs.',
+        zh: '只在局域网里使用。面板不会监听公网地址，在局域网上强制使用 HTTPS（自签证书）；登录前要先打开带随机入口的地址。',
+        en: 'For the LAN only. The panel never listens on a public address and requires HTTPS on the LAN, with a self-signed certificate. You open an address with a random sign-in entry first.',
       },
       {
-        zh: '不要把面板暴露到公网。没设密码时只监听本机；设了密码后默认监听局域网地址，并强制使用 HTTPS（自签证书）。',
-        en: 'Do not expose the panel to the internet. Without a password it listens on localhost only; with one it listens on the LAN address by default and enforces HTTPS with a self-signed certificate.',
+        zh: 'VMware Workstation 是可选的：没有它时只隐藏虚拟机相关页面，其他功能照常使用。',
+        en: 'VMware Workstation is optional: without it only the VM pages are hidden and everything else works.',
       },
       {
-        zh: '面板能直接改动宿主机，建议先在测试机上试用。部分功能尚未在真机上验收，详见仓库的更新记录与开发计划。',
-        en: 'The panel changes the host directly, so try it on a test machine first. Some features have not been validated on real hosts yet; see the changelog and plan in the repository.',
+        zh: '面板能直接改动宿主机，建议先在测试机上试用。USB 存储等较新的功能还没有全部在真机上验收，详见仓库的开发计划。',
+        en: 'The panel changes the host directly, so try it on a test machine first. Newer functions such as USB storage have not all been validated on real hardware yet; see the plan in the repository.',
       },
       {
-        zh: '管理虚拟机需要 VMware Workstation。截图来自 v0.7.1 的真实界面，虚拟机为模拟数据；界面目前为中文。',
-        en: 'Managing VMs requires VMware Workstation. The screenshots show the real v0.7.1 UI with simulated VMs; the interface is currently in Chinese.',
+        zh: '主机账户、SSH 证书、WireGuard 和内网域名仅限 Linux；防火墙支持 Linux 和 Windows。',
+        en: 'Host accounts, SSH certificates, WireGuard and internal DNS are Linux only; the firewall works on Linux and Windows.',
+      },
+      {
+        zh: 'v0.7.0 之前的 OwO! VM 不能在网页里直接更新，需要用新版发布包手动升级一次，运行中的虚拟机不受影响。',
+        en: 'Versions before v0.7.0, called OwO! VM, cannot update from the web page. Upgrade once by hand with the new release package; running VMs are not affected.',
       },
     ],
     license: {
@@ -806,7 +846,8 @@ export const siteLinks = {
 export const products: Product[] = catalog.map((p) => {
   const releases = (releaseData as Partial<Record<Product['id'], Release[]>>)[p.id]
   if (!releases?.length) return p
-  return { ...p, repo: (repos as Partial<Record<Product['id'], string>>)[p.id], releases, version: releases[0].tag, released: releases[0].date }
+  const quickstart = p.quickstart && { ...p.quickstart, code: p.quickstart.code.replace(/\{tag\}/g, releases[0].tag) }
+  return { ...p, quickstart, repo: (repos as Partial<Record<Product['id'], string>>)[p.id], releases, version: releases[0].tag, released: releases[0].date }
 })
 
 export const getProduct = (id: string) => products.find((p) => p.id === id)

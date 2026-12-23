@@ -74,6 +74,20 @@ describe('products data', () => {
     }
   })
 
+  it('every screenshot exists, in both languages where given', () => {
+    for (const p of products) {
+      for (const g of p.gallery) {
+        for (const path of typeof g.src === 'string' ? [g.src] : [g.src.zh, g.src.en]) expect(existsSync(`public${path}`), path).toBe(true)
+      }
+    }
+  })
+
+  it('install commands name the newest release', () => {
+    for (const p of products) expect(p.quickstart?.code ?? '', p.id).not.toContain('{tag}')
+    const host = products.find((p) => p.id === 'host')!
+    expect(host.quickstart!.code).toContain(`owo-host-${host.version}-linux-x64.tar.gz`)
+  })
+
   it('timeline is sorted newest first', () => {
     const dates = timeline.map((p) => p.released)
     expect(dates).toEqual([...dates].sort().reverse())

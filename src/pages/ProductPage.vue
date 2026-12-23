@@ -180,11 +180,11 @@ useSeo({
       >
         <figure
           v-for="g in product.gallery"
-          :key="g.src"
+          :key="g.alt.en"
           class="card shrink-0 snap-start overflow-hidden"
           :class="g.phone ? 'w-56 sm:w-64' : ''"
         >
-          <img :src="g.src" :alt="tr(g.alt)" loading="lazy" class="block w-full" />
+          <img :src="typeof g.src === 'string' ? g.src : tr(g.src)" :alt="tr(g.alt)" loading="lazy" class="block w-full" />
           <figcaption class="border-t border-line px-4 py-2 text-xs text-muted">{{ tr(g.alt) }}</figcaption>
         </figure>
       </div>
