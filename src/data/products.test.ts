@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { products, timeline, type L } from './products'
 import { flows } from './flows'
@@ -56,6 +58,17 @@ describe('products data', () => {
       flight: 'partial',
       host: 'open',
     })
+  })
+
+  it('every demo video ships its file and poster in both languages', () => {
+    for (const p of products) {
+      if (!p.video) continue
+      for (const path of [p.video.src.zh, p.video.src.en, p.video.poster.zh, p.video.poster.en]) {
+        expect(existsSync(`public${path}`), path).toBe(true)
+      }
+      expect(p.video.src.zh, p.id).not.toBe(p.video.src.en)
+      for (const d of [p.video.duration.zh, p.video.duration.en]) expect(d, p.id).toMatch(/^PT(\d+M)?(\d+S)?$/)
+    }
   })
 
   it('timeline is sorted newest first', () => {

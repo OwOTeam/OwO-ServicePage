@@ -56,6 +56,19 @@ useSeo({
         inLanguage: ['zh-CN', 'en'],
         author: { '@type': 'Organization', name: 'OwO Team', url: `${SITE_URL}/` },
       },
+      ...(p.video
+        ? [
+            {
+              '@type': 'VideoObject',
+              name: tr(p.video.title),
+              description: tr(p.video.desc),
+              thumbnailUrl: `${SITE_URL}${tr(p.video.poster)}`,
+              contentUrl: `${SITE_URL}${tr(p.video.src)}`,
+              uploadDate: p.video.uploaded,
+              duration: tr(p.video.duration),
+            },
+          ]
+        : []),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -117,6 +130,26 @@ useSeo({
         <p class="mt-4 text-sm text-muted">
           <span class="font-medium text-ink">{{ t('product.platform') }}:</span> {{ tr(product.platform) }}
         </p>
+      </div>
+    </section>
+
+    <!-- 演示视频：点击后才加载；切换语言时用 key 重建播放器，换成对应语言的文件 -->
+    <section v-if="product.video" class="container-x py-12">
+      <h2 class="h-section">{{ t('product.video') }}</h2>
+      <p class="mt-2 max-w-3xl text-sm text-muted">{{ tr(product.video.desc) }}</p>
+      <div class="card mt-6 overflow-hidden">
+        <video
+          :key="tr(product.video.src)"
+          class="block aspect-video w-full bg-black"
+          controls
+          playsinline
+          preload="none"
+          :poster="tr(product.video.poster)"
+          :aria-label="tr(product.video.title)"
+        >
+          <source :src="tr(product.video.src)" type="video/mp4" />
+          <a :href="tr(product.video.src)">{{ tr(product.video.title) }}</a>
+        </video>
       </div>
     </section>
 

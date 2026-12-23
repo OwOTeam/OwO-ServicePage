@@ -32,6 +32,8 @@ export interface Product {
   stack: string[]
   quickstart?: { title: L; lang: string; code: string }
   gallery: { src: string; alt: L; phone?: boolean }[]
+  /** 演示视频：每种语言一个文件，界面与配音都是对应语言 */
+  video?: { src: L; poster: L; title: L; desc: L; duration: L; uploaded: string }
   notes: L[]
   license: L
   links: { label: L; href: string; primary?: boolean }[]
@@ -488,6 +490,17 @@ owodeploy apply      # 执行安装与配置`,
       { src: asset('img/deployer/export.png'), alt: { zh: '配置导出', en: 'Config export' } },
       { src: asset('img/deployer/settings.png'), alt: { zh: '设置', en: 'Settings' } },
     ],
+    video: {
+      src: { zh: asset('video/deployer-zh.mp4'), en: asset('video/deployer-en.mp4') },
+      poster: { zh: asset('video/deployer-zh.jpg'), en: asset('video/deployer-en.jpg') },
+      title: { zh: 'OwO! Win Deployer v1.6.2 功能演示', en: 'OwO! Win Deployer v1.6.2 walkthrough' },
+      desc: {
+        zh: '从普通用户、部署人员和运维人员三个角度，看它能做什么。画面使用演示数据，隐私信息已打码。',
+        en: 'What it does for everyday users, deployment engineers and ops people. Shown with demo data; private details are blurred.',
+      },
+      duration: { zh: 'PT5M39S', en: 'PT4M49S' },
+      uploaded: '2026-12-23',
+    },
     notes: [
       {
         zh: '采用开放核心模式：社区版免费，另有个人授权版与个人商业授权版，部分功能（如 Hosts 管理）为授权版专属。',

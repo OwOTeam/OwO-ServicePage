@@ -69,6 +69,7 @@ const en: typeof zh = {
     stack: 'Tech stack',
     quickstart: 'Quick start',
     gallery: 'Screenshots',
+    video: 'Demo video',
     notes: 'Good to know',
     license: 'Licence',
     others: 'More products',

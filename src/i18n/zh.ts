@@ -67,6 +67,7 @@ export default {
     stack: '技术栈',
     quickstart: '快速开始',
     gallery: '界面预览',
+    video: '演示视频',
     notes: '使用前请知悉',
     license: '许可与授权',
     others: '其他产品',
