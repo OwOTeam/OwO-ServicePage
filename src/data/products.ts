@@ -583,7 +583,7 @@ owodeploy apply      # 执行安装与配置`,
         zh: '先用半分钟看它解决什么问题，再从普通用户、部署人员和运维人员三个角度看完整功能。画面是 v1.8.0 的清透界面，使用演示数据。',
         en: 'Half a minute on the problem it solves, then the full walkthrough for everyday users, deployment engineers and ops people. Shows the Clear look of v1.8.0 with demo data.',
       },
-      duration: { zh: 'PT6M46S', en: 'PT5M51S' },
+      duration: { zh: 'PT6M48S', en: 'PT5M51S' },
       uploaded: '2026-12-24',
     },
     notes: [
