@@ -578,13 +578,13 @@ owodeploy apply      # 执行安装与配置`,
     video: {
       src: { zh: asset('video/deployer-zh.mp4'), en: asset('video/deployer-en.mp4') },
       poster: { zh: asset('video/deployer-zh.jpg'), en: asset('video/deployer-en.jpg') },
-      title: { zh: 'OwO! Win Deployer v1.6.2 功能演示', en: 'OwO! Win Deployer v1.6.2 walkthrough' },
+      title: { zh: '我，做了个装机神器：OwO! Win Deployer v1.8.0 功能演示', en: 'I built an app that installs 357 apps for you: OwO! Win Deployer v1.8.0' },
       desc: {
-        zh: '从普通用户、部署人员和运维人员三个角度，看它能做什么。录制于 v1.6.2，之后换了新图标、新增清透界面，配置同步和导出也合并成了备份与恢复，画面与现在有所不同。使用演示数据，隐私信息已打码。',
-        en: 'What it does for everyday users, deployment engineers and ops people. Recorded with v1.6.2, before the new icon, the Clear look and the merge of config sync and export into Backup and restore, so the screens differ today. Demo data; private details are blurred.',
+        zh: '先用半分钟看它解决什么问题，再从普通用户、部署人员和运维人员三个角度看完整功能。画面是 v1.8.0 的清透界面，使用演示数据。',
+        en: 'Half a minute on the problem it solves, then the full walkthrough for everyday users, deployment engineers and ops people. Shows the Clear look of v1.8.0 with demo data.',
       },
-      duration: { zh: 'PT5M39S', en: 'PT4M49S' },
-      uploaded: '2026-12-23',
+      duration: { zh: 'PT6M46S', en: 'PT5M51S' },
+      uploaded: '2026-12-24',
     },
     notes: [
       {
