@@ -455,10 +455,10 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
         },
       },
       {
-        title: { zh: '配置同步', en: 'Config sync' },
+        title: { zh: '备份与恢复', en: 'Backup and restore' },
         desc: {
-          zh: '应用与采集 VS Code、Git、SSH、环境变量、Windows Terminal、PowerShell、npm、conda、pip 的配置；导出时自动脱敏，应用前先备份。',
-          en: 'Apply and capture config for VS Code, Git, SSH, env vars, Windows Terminal, PowerShell, npm, conda and pip; secrets are redacted on export and backups precede changes.',
+          zh: '三步把编辑器、终端、开发环境和 AI 编程工具的设置打包，在另一台电脑上先看清改动再还原；默认不带密钥，覆盖前保存原文件，可以撤销。',
+          en: 'Pack the settings of your editors, terminals, dev tools and AI coding agents in three steps, then preview every change before restoring on another PC; secrets are left out by default, and overwritten files are kept so you can undo.',
         },
       },
       {
@@ -478,8 +478,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: 'SFTP / FTP 传输与局域网剪贴板', en: 'SFTP / FTP transfers and LAN clipboard' },
         desc: {
-          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆；内置 FTP / FTPS 服务端；剪贴板同步使用 6 位 PIN 互证与 AES-256-GCM 加密。',
-          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS, with grouped and cloneable connections, plus a built-in FTP / FTPS server; clipboard sync uses a 6-digit PIN with mutual proof and AES-256-GCM.',
+          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆；内置 FTP / FTPS 服务端；剪贴板同步用 6 位 PIN 配对（J-PAKE），内容以 AES-256-GCM 加密。',
+          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS, with grouped and cloneable connections, plus a built-in FTP / FTPS server; clipboard sync pairs with a 6-digit PIN (J-PAKE) and encrypts with AES-256-GCM.',
         },
       },
       {
@@ -492,8 +492,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '开发与批量部署', en: 'Development and rollouts' },
         desc: {
-          zh: 'WSL 管理、可回滚的注册表调整、Hosts 映射、Cloudflare DDNS、离线部署包，以及 winget configure DSC 导出（可用于 Intune / GPO / SCCM）。',
-          en: 'WSL manager, reversible registry tweaks, hosts mapping, Cloudflare DDNS, offline packages, and winget configure DSC export for Intune / GPO / SCCM.',
+          zh: '批量部署（实验性）：把勾选的 winget 软件装到同一网络里的多台电脑。另有 WSL 管理、可回滚的注册表调整、Hosts 映射、Cloudflare DDNS、离线部署包和 winget configure DSC 导出。',
+          en: 'Fleet deploy (experimental): install the winget software you ticked on several computers in your network. Plus a WSL manager, reversible registry tweaks, hosts mapping, Cloudflare DDNS, offline packages and winget configure DSC export.',
         },
       },
       {
@@ -547,6 +547,14 @@ owodeploy apply      # 执行安装与配置`,
         alt: { zh: '软件安装中心（清透界面，演示数据）', en: 'Install Center (Clear look, demo data)' },
       },
       {
+        src: { zh: asset('img/deployer/backup-zh.webp'), en: asset('img/deployer/backup-en.webp') },
+        alt: { zh: '备份与恢复：勾选要带走的设置（演示数据）', en: 'Backup and restore: tick what to take along (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/fleet-zh.webp'), en: asset('img/deployer/fleet-en.webp') },
+        alt: { zh: '批量部署（实验性）：从一台电脑给多台装软件（演示数据）', en: 'Fleet deploy (experimental): install on several PCs from one (demo data)' },
+      },
+      {
         src: { zh: asset('img/deployer/pet-house-zh.webp'), en: asset('img/deployer/pet-house-en.webp') },
         alt: { zh: '宠物小窝：挑选桌宠，查看状态和日记（演示数据）', en: 'Pet House: pick a pet, see how it feels and read its diary (demo data)' },
       },
@@ -572,20 +580,24 @@ owodeploy apply      # 执行安装与配置`,
       poster: { zh: asset('video/deployer-zh.jpg'), en: asset('video/deployer-en.jpg') },
       title: { zh: 'OwO! Win Deployer v1.6.2 功能演示', en: 'OwO! Win Deployer v1.6.2 walkthrough' },
       desc: {
-        zh: '从普通用户、部署人员和运维人员三个角度，看它能做什么。录制于 v1.6.2，之后换了新图标并新增清透界面，画面与现在略有不同。使用演示数据，隐私信息已打码。',
-        en: 'What it does for everyday users, deployment engineers and ops people. Recorded with v1.6.2, before the new icon and the Clear look, so the screens differ a little today. Demo data; private details are blurred.',
+        zh: '从普通用户、部署人员和运维人员三个角度，看它能做什么。录制于 v1.6.2，之后换了新图标、新增清透界面，配置同步和导出也合并成了备份与恢复，画面与现在有所不同。使用演示数据，隐私信息已打码。',
+        en: 'What it does for everyday users, deployment engineers and ops people. Recorded with v1.6.2, before the new icon, the Clear look and the merge of config sync and export into Backup and restore, so the screens differ today. Demo data; private details are blurred.',
       },
       duration: { zh: 'PT5M39S', en: 'PT4M49S' },
       uploaded: '2026-12-23',
     },
     notes: [
       {
+        zh: '批量部署是实验性功能，还没有在多台设备上做过集群测试，请先在不重要的电脑上试用。',
+        en: 'Fleet deploy is experimental and has not been tested on a fleet of real machines yet; try it on computers that do not matter first.',
+      },
+      {
         zh: '目前只有免费的社区版，全部功能都包含在内，没有单独的付费版本。',
         en: 'There is only the free Community edition for now. It includes every feature, and there is no separate paid version.',
       },
       {
-        zh: '局域网剪贴板最多支持 2 台设备。',
-        en: 'LAN clipboard sync is capped at 2 devices.',
+        zh: '局域网剪贴板最多支持 2 台设备。v1.8.0 修复了配对的安全问题，与 v1.7.0 及更早版本不能互相配对，两台都需要升级。',
+        en: 'LAN clipboard sync is capped at 2 devices. v1.8.0 fixes a security issue in pairing and cannot pair with v1.7.0 or earlier, so update both.',
       },
     ],
     license: {
