@@ -173,6 +173,44 @@
   ],
   "host": [
     {
+      "tag": "v0.21.1",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.21.1",
+      "sections": [
+        {
+          "kind": "changed",
+          "items": [
+            "Permission groups, firewall rules and an account's public keys: if someone else changed them while you had the page open, you are asked to make your change again, and theirs stays.",
+            "Creating a user asks first when a home folder of that name is still on the host: old public keys in it could let the earlier person sign in.",
+            "The SSH certificates page marks certificates to check: the account can become root now, through sudo or a group such as docker, and could not when the certificate was issued, or that was not recorded. Every certificate issued for such an account before this update is marked; revoke those you do not recognise.",
+            "The operation history names the server and port that email settings were changed to.",
+            "Port forwarding checks the target before every connection: when the host itself has got that address since, it stops forwarding and says why."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "When the panel's connections are all taken, newcomers can still open it: of the connections nobody has signed in on, the address with the most gives one up. People who are signed in are not affected.",
+            "An SSH terminal that no longer responds does not keep others open that should close.",
+            "Revoking an SSH certificate again makes up for a write that failed, and until it succeeds the page shows the certificate as valid.",
+            "When two people save the email settings at once, the panel uses the ones it stored.",
+            "After changing the listen address, it can be kept only from the new address. Switching back without a trial no longer restarts the panel."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "security",
+          "items": [
+            "Rights are checked again once a request has arrived in full, so what was taken in the meantime counts at once. When you change your own password, an upload under way ends, and so it does at the moment a sign-in is 12 hours old; sign in again and repeat it.",
+            "When too many sign-ins fail, the operation history no longer lists every one, so they do not push the rest out. The service log still has them all.",
+            "What a mail server sends for one message is limited; more ends the connection."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
       "tag": "v0.21.0",
       "date": "2026-12-25",
       "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.21.0",
@@ -237,39 +275,6 @@
           "kind": "fixed",
           "items": [
             "Nodes: running virtual machines have a green dot, as everywhere else, and an unreachable node an orange one."
-          ],
-          "more": 0
-        }
-      ]
-    },
-    {
-      "tag": "v0.19.0",
-      "date": "2026-12-25",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.19.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Arrange the overview yourself. After \"Edit view\", click a card to pick it up and click where it should go, or drag it there: two cards swap places, and at an edge the card goes in between. Cards come in three widths, removing one asks first, and the default can be brought back. Nothing is saved until \"Done\". The layout belongs to your account, so another browser shows it too.",
-            "Five cards that do something from the overview: virtual machines (power on, shut down, resume, console), port forwards, Wake-on-LAN, services and lights. \"Add a card\" shows them by group and finds them by name; what your account may not use or this host does not have is left out. Confirmations and passwords are the same as on their own pages.",
-            "The Wake-on-LAN card keeps a list of devices for your account.",
-            "Five more cards show the state of other pages: alerts, coming scheduled tasks, recent operations, WireGuard and nodes. Each links to its page."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "changed",
-          "items": [
-            "Scrollbars are slim and rounded, without arrows or a groove, and darken under the pointer. The sidebar's shows only while you use the sidebar and fades about a second later. Touch screens keep the system's own.",
-            "With the sidebar collapsed, the expand button stays at the bottom while the icons scroll, so a low window no longer hides it."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "fixed",
-          "items": [
-            "Glass: the logo and the top bar no longer move away from the sidebar when the page bounces at its top or bottom.",
-            "With the sidebar collapsed, a click near the edge of the expand button is no longer lost now and then. Classic had the same fault."
           ],
           "more": 0
         }
