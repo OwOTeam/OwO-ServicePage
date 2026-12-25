@@ -173,6 +173,74 @@
   ],
   "host": [
     {
+      "tag": "v0.19.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.19.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "Arrange the overview yourself. After \"Edit view\", click a card to pick it up and click where it should go, or drag it there: two cards swap places, and at an edge the card goes in between. Cards come in three widths, removing one asks first, and the default can be brought back. Nothing is saved until \"Done\". The layout belongs to your account, so another browser shows it too.",
+            "Five cards that do something from the overview: virtual machines (power on, shut down, resume, console), port forwards, Wake-on-LAN, services and lights. \"Add a card\" shows them by group and finds them by name; what your account may not use or this host does not have is left out. Confirmations and passwords are the same as on their own pages.",
+            "The Wake-on-LAN card keeps a list of devices for your account.",
+            "Five more cards show the state of other pages: alerts, coming scheduled tasks, recent operations, WireGuard and nodes. Each links to its page."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "Scrollbars are slim and rounded, without arrows or a groove, and darken under the pointer. The sidebar's shows only while you use the sidebar and fades about a second later. Touch screens keep the system's own.",
+            "With the sidebar collapsed, the expand button stays at the bottom while the icons scroll, so a low window no longer hides it."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "Glass: the logo and the top bar no longer move away from the sidebar when the page bounces at its top or bottom.",
+            "With the sidebar collapsed, a click near the edge of the expand button is no longer lost now and then. Classic had the same fault."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v0.18.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.18.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "A second interface style, Glass: the sidebar and the top bar float above the page. Switch between Classic and Glass in the user menu; the browser remembers it. Classic stays the default. Glass turns solid when the system asks for less transparency or scrolling is slow.",
+            "The sidebar's groups can be folded, and stay folded.",
+            "After the update every account sees once what the new design changed and can try both interface styles right there. The new-user guide now starts with the language, the appearance and the interface style."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "Overview: the host comes first, then the virtual machines. The five figures fit one row on wide screens, the charts and the network card sit side by side, and storage shows the share in use.",
+            "Overview: the network figure shows received and sent on a line each, with an arrow and a colour of their own; the charts below use the same colours.",
+            "Overview: a physical network card is chosen first, instead of whichever adapter sorts first (often Docker's). The list separates physical adapters from the others.",
+            "Settings has five parts: Panel, Notifications, Virtual machines, Components and Danger zone. Each has its own address; what you typed stays when you change parts.",
+            "Sidebar: Overview and Alerts at the top, then Host, Virtualization, Network, Accounts and security, and System.",
+            "Quieter colours: selected items are grey instead of blue, normal states are not green, alerts are orange. The dark appearance is lighter, and scrollbars follow it."
+          ],
+          "more": 1
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "Overview: the chosen network adapter stays chosen after you open another page or reload, so the network figure at the top keeps showing it instead of jumping back to the first adapter. The choice is remembered in the browser."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
       "tag": "v0.17.0",
       "date": "2026-12-23",
       "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.17.0",
@@ -224,59 +292,6 @@
             "Pairing no longer writes the other panel's sign-in entry into the operation history."
           ],
           "more": 13
-        }
-      ]
-    },
-    {
-      "tag": "v0.16.0",
-      "date": "2026-12-22",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.16.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Console: a \"Resolution\" list changes the guest's own resolution, to the size of the window, a common size or your own. Following the window also works in full screen, and the choice is remembered per VM. The guest needs VMware Tools.",
-            "Install Windows 11 from the panel, no desktop needed: choose an ISO, an edition and a user name, and the panel creates the VM, skips the TPM check and installs the system. The wizard first lists what is affected without a TPM, such as feature updates and BitLocker, and goes on only after you accept it."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "changed",
-          "items": [
-            "New Windows 11 VMs use an NVMe disk and UEFI only."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "fixed",
-          "items": [
-            "\"Install VMware Tools\" says within seconds that the disc is in the drive and what to do next. It used to run until someone had finished the installation in the guest, kept the VM busy meanwhile, and after ten minutes reported a failure although the disc was there.",
-            "Reloading a VM's console page, or opening it from a bookmark, no longer answers \"404 page not found\".",
-            "On a Linux host where Workstation's window was never opened, new VMs could not be created: its list of VMs did not exist yet. The panel now makes an empty one.",
-            "Windows 11 often hung at its logo in VMs made by the panel on a host that runs Hyper-V (14 of 40 starts in a test, none of 40 after the fix): new VMs lacked the HPET timer that Workstation gives its own. For an existing VM, power it off and add `hpet0.present = \"TRUE\"` to its `.vmx`."
-          ],
-          "more": 0
-        }
-      ]
-    },
-    {
-      "tag": "v0.15.0",
-      "date": "2026-12-22",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.15.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Internal DNS: sort names into groups. Make a group from existing names, or type a group when adding, changing or importing them. A group can be folded, searched for, renamed, turned on or off as a whole, and dissolved without losing its names."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "changed",
-          "items": [
-            "Internal DNS: changing only notes or groups no longer restarts the DNS service."
-          ],
-          "more": 0
         }
       ]
     }

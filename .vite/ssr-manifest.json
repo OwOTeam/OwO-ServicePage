@@ -30,57 +30,57 @@
   "node_modules/vue-router/dist/vue-router.mjs": [],
   "src/App.vue?vue&type=script&setup=true&lang.ts": [],
   "src/components/diagram/FlowDiagram.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/components/diagram/SynergyDiagram.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/sections/HeroSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/sections/PrinciplesSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/sections/ProductMatrix.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/sections/ReleaseNotes.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/components/sections/RoadmapSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/sections/ScenariosSection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/sections/SynergySection.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/components/ui/CodeBlock.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/components/ui/InlineText.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/components/ui/LangSwitch.vue?vue&type=script&setup=true&lang.ts": [],
   "src/components/ui/OpennessBadge.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-D8Nar7YK.js"
+    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-Bdz348US.js"
   ],
   "src/components/ui/ProductMark.vue?vue&type=script&setup=true&lang.ts": [],
   "src/components/ui/StatusBadge.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-D8Nar7YK.js"
+    "/assets/OpennessBadge.vue_vue_type_script_setup_true_lang-Bdz348US.js"
   ],
   "src/components/ui/ThemeToggle.vue?vue&type=script&setup=true&lang.ts": [],
   "src/composables/useLocale.ts": [],
   "src/composables/useSeo.ts": [
-    "/assets/useSeo-B20_qV-i.js"
+    "/assets/useSeo-B8zlfBEI.js"
   ],
   "src/composables/useTheme.ts": [],
   "src/data/flows.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/data/inline.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/data/products.ts": [],
   "src/data/releases.json": [],
@@ -92,34 +92,34 @@
   "src/layouts/SiteHeader.vue?vue&type=script&setup=true&lang.ts": [],
   "src/main.ts": [],
   "src/pages/AboutPage.vue": [
-    "/assets/AboutPage-COhnVo3h.js"
+    "/assets/AboutPage-CGkZbkgt.js"
   ],
   "src/pages/AboutPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/AboutPage-COhnVo3h.js"
+    "/assets/AboutPage-CGkZbkgt.js"
   ],
   "src/pages/HomePage.vue": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/pages/HomePage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/HomePage-DJr_QkXF.js"
+    "/assets/HomePage-DLcFD3SY.js"
   ],
   "src/pages/LegalPage.vue": [
-    "/assets/LegalPage-D5vgBC7b.js"
+    "/assets/LegalPage-BioCLIpP.js"
   ],
   "src/pages/LegalPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/LegalPage-D5vgBC7b.js"
+    "/assets/LegalPage-BioCLIpP.js"
   ],
   "src/pages/NotFoundPage.vue": [
-    "/assets/NotFoundPage-BeV0uuYA.js"
+    "/assets/NotFoundPage-C01GHIOB.js"
   ],
   "src/pages/NotFoundPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/NotFoundPage.vue_vue_type_script_setup_true_lang-BiJ9RZZm.js"
+    "/assets/NotFoundPage.vue_vue_type_script_setup_true_lang-BlbB2wyV.js"
   ],
   "src/pages/ProductPage.vue": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/pages/ProductPage.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ProductPage-DMkVeTGT.js"
+    "/assets/ProductPage-Ds0LZjsc.js"
   ],
   "src/routes.ts": [],
   "src/styles/main.css": []
