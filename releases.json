@@ -173,6 +173,76 @@
   ],
   "host": [
     {
+      "tag": "v0.21.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.21.0",
+      "sections": [
+        {
+          "kind": "changed",
+          "items": [
+            "Arranging the overview: put a card straight into a gap, between two cards of a row or between two rows. A line shows where it will go, so there is no need to swap first and sort afterwards.",
+            "Arranging the overview: a right-click lets go of the card in your hand. A new card is dropped, one from the page returns to its place, as with Esc.",
+            "Pairing with another panel takes two steps: it first shows the full fingerprint of the other panel's certificate, to compare with that panel's \"Nodes\" page, and asks for the pairing code once all of it is the same. The code goes only to the certificate you compared. Panels of earlier versions can still be paired in either direction, and existing pairings stay. Scripts that call `POST /api/v1/peers` now have to send the compared `fingerprint` too; `POST /api/v1/peers/check` returns it.",
+            "A panel picked from the list that shows another certificate than it announced is not paired, and the page says what to do. The list takes only panels on the LAN.",
+            "Only super administrators can change the VM folders; other accounts can see them.",
+            "On Linux, an existing VM can be registered only if its `.vmx` file belongs to the user the panel runs as, and its folder to that user or root."
+          ],
+          "more": 7
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "\"Add a card\" no longer lets you choose a card that is already on the overview, and marks it as such. Choosing one used to move it, which looked like adding it twice.",
+            "Bringing back an overview replaced by syncing also brings back the devices to wake.",
+            "Overviews are no longer synced when the clocks of the two hosts are more than 10 minutes apart, and the panel says to set the time. A wrong time saved earlier corrects itself.",
+            "Port forwarding, TCP: a connection that one side has left ends after two minutes without data, so forwards no longer run out of places. One client address gets at most 256 of a forward's 512 connections.",
+            "Port forwarding, UDP: a question with its answer, such as a DNS lookup, gives its place back after 15 seconds, and a new client always gets one.",
+            "Terminal: closing the page ends the terminal at once, also when its program does not read what was typed or left something running in the background."
+          ],
+          "more": 1
+        },
+        {
+          "kind": "security",
+          "items": [
+            "Signing in: a refused password is answered after at least one second, whether or not the account exists. After five wrong passwords for an account, each further wrong one takes two seconds. The account is not locked, and other accounts are not held up.",
+            "The installation creates Workstation's list of virtual machines as the panel's user, and `owohostctl entry` replaces the sign-in entry through a new file; neither follows links.",
+            "The panel talks to vmrest over its Unix socket only when the panel's own user or root runs it. Otherwise it shows vmrest as offline and the log names the user."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v0.20.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.20.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "Keep the overview the same on two paired panels. \"Edit view\" → \"Sync\" lists the paired panels: switch on automatic syncing at one end, or copy the layout once in either direction. It works between administrators of the same name; if the other host has none, nothing is transferred and the panel says why. When the two differ, it asks first which one to keep, and the layout that was replaced can be brought back.",
+            "Appearance can be synced along (light or dark, Classic or Glass, language, chosen network adapter), and so can the list of devices to wake. Each has a switch of its own; appearance is on and the devices are off at first.",
+            "When a synced layout has cards this host cannot show, the overview lists them with what is missing, such as VMware Workstation or WireGuard. Their places are kept."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "\"Live\", \"Connected\", \"Online\" and other normal states have a green dot on every page; the green is brighter than before."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "Nodes: running virtual machines have a green dot, as everywhere else, and an unreachable node an orange one."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
       "tag": "v0.19.0",
       "date": "2026-12-25",
       "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.19.0",
@@ -202,96 +272,6 @@
             "With the sidebar collapsed, a click near the edge of the expand button is no longer lost now and then. Classic had the same fault."
           ],
           "more": 0
-        }
-      ]
-    },
-    {
-      "tag": "v0.18.0",
-      "date": "2026-12-25",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.18.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "A second interface style, Glass: the sidebar and the top bar float above the page. Switch between Classic and Glass in the user menu; the browser remembers it. Classic stays the default. Glass turns solid when the system asks for less transparency or scrolling is slow.",
-            "The sidebar's groups can be folded, and stay folded.",
-            "After the update every account sees once what the new design changed and can try both interface styles right there. The new-user guide now starts with the language, the appearance and the interface style."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "changed",
-          "items": [
-            "Overview: the host comes first, then the virtual machines. The five figures fit one row on wide screens, the charts and the network card sit side by side, and storage shows the share in use.",
-            "Overview: the network figure shows received and sent on a line each, with an arrow and a colour of their own; the charts below use the same colours.",
-            "Overview: a physical network card is chosen first, instead of whichever adapter sorts first (often Docker's). The list separates physical adapters from the others.",
-            "Settings has five parts: Panel, Notifications, Virtual machines, Components and Danger zone. Each has its own address; what you typed stays when you change parts.",
-            "Sidebar: Overview and Alerts at the top, then Host, Virtualization, Network, Accounts and security, and System.",
-            "Quieter colours: selected items are grey instead of blue, normal states are not green, alerts are orange. The dark appearance is lighter, and scrollbars follow it."
-          ],
-          "more": 1
-        },
-        {
-          "kind": "fixed",
-          "items": [
-            "Overview: the chosen network adapter stays chosen after you open another page or reload, so the network figure at the top keeps showing it instead of jumping back to the first adapter. The choice is remembered in the browser."
-          ],
-          "more": 0
-        }
-      ]
-    },
-    {
-      "tag": "v0.17.0",
-      "date": "2026-12-23",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.17.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Nodes: when a paired panel shows a certificate with another key, its card says \"Certificate changed\" and lets you accept the new certificate or unpair. Accepting shows the old and new fingerprints and asks for your password every time; until then the new certificate is not trusted. A separate alert reports it.",
-            "**Settings** name a chosen listen address that cannot be opened yet; the panel keeps trying and moves there by itself.",
-            "A WireGuard interface whose file was changed outside the panel can be taken over again on the WireGuard page. Users who are still in the file keep their private keys, so their configurations can still be downloaded.",
-            "The firewall page says when another program removed the panel's rules and how to load them again, and on Windows when the firewall is turned off for a network.",
-            "Compacting, defragmenting and growing disks now run in the background without a time limit. The VM page shows that they are running, and you can leave it.",
-            "A VM folder on a network share or mapped drive is now offered as a place for new VMs, instead of being ignored."
-          ],
-          "more": 3
-        },
-        {
-          "kind": "changed",
-          "items": [
-            "Nodes: an unreachable node can be unpaired, and pairing again replaces the old record of the same address.",
-            "Nodes: \"This panel\" shows the whole certificate fingerprint, so it can be compared in full.",
-            "`-listen auto` follows the LAN address when it changes, about a minute after the change and without a restart, and prefers a network card to VMware's, Docker's and VPN networks.",
-            "A listen address that is missing at start, for example because the network is not up yet, is tried again until it works instead of being given up.",
-            "A session works only from the address that signed in. After your computer's address changes, sign in again.",
-            "A removed or locked account is signed out within 15 seconds instead of a minute."
-          ],
-          "more": 22
-        },
-        {
-          "kind": "fixed",
-          "items": [
-            "Adding a domain name with `config host add`, or another listen address, no longer makes paired panels show each other as unreachable. The new self-signed certificate keeps its key, and nodes recognise each other by the key. A pairing that is already broken needs the new certificate accepted once on each side.",
-            "Nodes left one connection open on both panels with every status check, every 30 seconds.",
-            "Stopping the panel while a request was still open was reported as a failure.",
-            "The Nodes page went blank when a paired panel sent an incomplete status.",
-            "Pairing accepts the address copied from the browser or from `owohostctl url`.",
-            "After a restart, the operation history missed what came after a very long entry, and everything from before the file was rotated."
-          ],
-          "more": 56
-        },
-        {
-          "kind": "security",
-          "items": [
-            "A VM's web page published on the host's address could use the panel's session cookie from elsewhere; the cookie is now useless there.",
-            "Open terminals, consoles and live pages end within seconds when their user signs out or loses the permission.",
-            "Failed logins can no longer be reset by signing in to another account in between, and a flood of refused logins no longer pushes other entries out of the operation history.",
-            "The panel cannot be framed by other pages, and its pages run only its own scripts.",
-            "Calls to paired panels no longer follow redirects, so a paired panel cannot choose what this host contacts.",
-            "Pairing no longer writes the other panel's sign-in entry into the operation history."
-          ],
-          "more": 13
         }
       ]
     }
