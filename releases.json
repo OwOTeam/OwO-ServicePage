@@ -173,6 +173,40 @@
   ],
   "host": [
     {
+      "tag": "v0.22.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.22.0",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "The console has \"Send keys\" (Win, Alt+Tab and other combinations the computer or browser keeps) and \"Paste text\" (typed into the VM key by key, without VMware Tools). In Chrome and Edge, full screen lets you press those keys directly."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "While VMware Tools is not running in a guest, the panel no longer shuts it down or restarts it; the page says why and offers the console, installing the Tools or a force off, and a scheduled task is recorded as failed. Before, a shutdown cut the power and reported success.",
+            "At host shutdown, VMs without VMware Tools running are suspended. On an existing install, run `sudo owohostctl install` again to get the new script.",
+            "Turning on \"Web console\" also sets up the mouse the console needs, adding a USB 2.0 controller if the VM has none.",
+            "A VM whose console was set up earlier says that it lacks these settings; while it is off, \"Add mouse settings\" on its console or details page adds them.",
+            "The console shows a dot where the guest gives no pointer shape, so the pointer no longer vanishes over the picture."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "Powering off or suspending a VM without VMware Tools that has run for over 10 minutes no longer hangs. The details page of a VM that is already stuck says so and can release it.",
+            "The mouse now works in the web console. Update the panel and give existing VMs the mouse settings; the keyboard was not affected.",
+            "On Linux, VMware's `vmrest` service no longer crashes every few minutes while a VM is running, which showed as vmrest being offline. The list now reads a running VM from its own files instead of asking vmrest, one unanswered read no longer counts as offline, and the service restarts after 1 second instead of 5. On an existing install, `sudo owohostctl install` brings the new service file."
+          ],
+          "more": 0
+        }
+      ]
+    },
+    {
       "tag": "v0.21.1",
       "date": "2026-12-25",
       "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.21.1",
@@ -245,36 +279,6 @@
             "Signing in: a refused password is answered after at least one second, whether or not the account exists. After five wrong passwords for an account, each further wrong one takes two seconds. The account is not locked, and other accounts are not held up.",
             "The installation creates Workstation's list of virtual machines as the panel's user, and `owohostctl entry` replaces the sign-in entry through a new file; neither follows links.",
             "The panel talks to vmrest over its Unix socket only when the panel's own user or root runs it. Otherwise it shows vmrest as offline and the log names the user."
-          ],
-          "more": 0
-        }
-      ]
-    },
-    {
-      "tag": "v0.20.0",
-      "date": "2026-12-25",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.20.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Keep the overview the same on two paired panels. \"Edit view\" → \"Sync\" lists the paired panels: switch on automatic syncing at one end, or copy the layout once in either direction. It works between administrators of the same name; if the other host has none, nothing is transferred and the panel says why. When the two differ, it asks first which one to keep, and the layout that was replaced can be brought back.",
-            "Appearance can be synced along (light or dark, Classic or Glass, language, chosen network adapter), and so can the list of devices to wake. Each has a switch of its own; appearance is on and the devices are off at first.",
-            "When a synced layout has cards this host cannot show, the overview lists them with what is missing, such as VMware Workstation or WireGuard. Their places are kept."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "changed",
-          "items": [
-            "\"Live\", \"Connected\", \"Online\" and other normal states have a green dot on every page; the green is brighter than before."
-          ],
-          "more": 0
-        },
-        {
-          "kind": "fixed",
-          "items": [
-            "Nodes: running virtual machines have a green dot, as everywhere else, and an unreachable node an orange one."
           ],
           "more": 0
         }
