@@ -1,6 +1,38 @@
 {
   "deployer": [
     {
+      "tag": "v1.11.0",
+      "date": "2026-12-27",
+      "url": "https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.11.0",
+      "summary": "**请尽快升级。** v1.0.0 到 v1.8.0 卸载软件时，可能删掉不属于它的文件：选“同时删除配置”会删掉配置所在的整个文件夹。例如卸载 Git，它的配置就放在用户文件夹里。升级前，卸载时请不要选删除配置，也不要清理残留。  这一版还带来断点续传、触屏、更多远程桌面、应用自己的备份和全新的宠物养成。它接在 v1.8.0 之后，v1.8.1 到 v1.10.0 没有单独发布。",
+      "sections": [
+        {
+          "kind": "added",
+          "items": [
+            "**环境变量可以撤销**：保存前列出新增、修改、删除，确认后先存一份原值；“撤销上次保存”能一键还原，重启应用后也可以。PATH 可以逐行编辑，不存在和重复的会标出来；像密码、密钥的变量默认遮住。",
+            "**启动项可以撤销删除**：启动文件夹里的文件进回收站，注册表条目先存一份。",
+            "**系统修复先检查再修复**：SFC、DISM 和 chkdsk 可以只检查；修复前说明做什么、要多久、要不要重启。",
+            "**完整的退出提醒**：退出前列出会中断的安装、传输、服务和终端，以及没保存的修改。",
+            "**备份和恢复应用自己的数据**（#5）：设置、宠物（含日记）、连接可以分别选；默认不带密码和密钥。恢复在重启后生效，可以撤销；这台电脑已有宠物时先问保留哪一份。",
+            "**宠物存档每天自动备份**，保留最近 7 份；存档读不出来时用最近的一份，并在宠物小窝里说明。"
+          ],
+          "more": 21
+        },
+        {
+          "kind": "changed",
+          "items": [
+            "**卸载只删这个软件自己的文件**：“卸载并删除配置”只删清单里写明的配置文件，并先列出要删什么。用户文件夹、桌面、文档、下载、AppData、盘符根目录和工具根目录一律不删。能进回收站的进回收站，残留要自己逐项勾选（#29、#72）。",
+            "装到已有文件的文件夹里时，卸载和取消安装都只删自己放进去的。",
+            "**保存环境变量只写改过的那几个**：以前会改写所有变量，把 `%SystemRoot%` 这类写法换成固定路径。安装软件时加 PATH 也一样。",
+            "**删除、覆盖、结束进程和卸载这类操作，回车不再等于“是”**：默认是“取消”，确认按钮写明要做什么。",
+            "**设置或存档坏了一处，不再全部清零，应用也打得开**：坏一项只丢一项，原文件另存一份。",
+            "系统修复失败时不再写“完成”，改为写明失败和错误代码。会让系统崩溃的进程不提供结束。"
+          ],
+          "more": 28
+        }
+      ]
+    },
+    {
       "tag": "v1.8.0",
       "date": "2026-12-24",
       "url": "https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.8.0",
@@ -68,25 +100,6 @@
             "**启动项和系统调优**：改用开关显示当前状态。"
           ],
           "more": 8
-        }
-      ]
-    },
-    {
-      "tag": "v1.6.3",
-      "date": "2026-12-23",
-      "url": "https://github.com/Tommy131/OwO-WinDeployer/releases/tag/v1.6.3",
-      "summary": "修复自己配置 .pfx 证书时 FTP 服务端无法启动的问题；多显示器缩放不同时，界面不再发糊。",
-      "sections": [
-        {
-          "kind": "changed",
-          "items": [
-            "**多显示器缩放**：几块屏幕的缩放比例不同时，每个窗口都按所在屏幕的缩放清晰显示，不再被 Windows 拉伸发糊。桌宠、快速启动和音频波形组件的位置改为按屏幕像素保存，旧位置会自动换算；原来所在的屏幕不在了，就回到默认位置。",
-            "**FTP 服务端证书**：修复使用自己的 `.pfx` / `.p12` 证书时，服务端无法启动的问题；修复自动生成的证书每次启动都会更换、客户端反复提示“证书已变更”的问题。更新后第一次连接可能还会提示一次，之后不再变化。",
-            "**使用场景**：修复切换界面语言后，设置页的使用场景名称仍显示原来语言的问题。",
-            "**软件目录**：Apache HTTP Server 更新到 2.4.72，旧版本的下载地址已失效。",
-            "**README**：换上当前界面的截图，中英文各用对应语言，并加入演示视频链接。"
-          ],
-          "more": 0
         }
       ]
     }
@@ -173,108 +186,112 @@
   ],
   "host": [
     {
-      "tag": "v0.17.0",
-      "date": "2026-12-23",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.17.0",
+      "tag": "v0.22.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.22.0",
       "sections": [
         {
           "kind": "added",
           "items": [
-            "Nodes: when a paired panel shows a certificate with another key, its card says \"Certificate changed\" and lets you accept the new certificate or unpair. Accepting shows the old and new fingerprints and asks for your password every time; until then the new certificate is not trusted. A separate alert reports it.",
-            "**Settings** name a chosen listen address that cannot be opened yet; the panel keeps trying and moves there by itself.",
-            "A WireGuard interface whose file was changed outside the panel can be taken over again on the WireGuard page. Users who are still in the file keep their private keys, so their configurations can still be downloaded.",
-            "The firewall page says when another program removed the panel's rules and how to load them again, and on Windows when the firewall is turned off for a network.",
-            "Compacting, defragmenting and growing disks now run in the background without a time limit. The VM page shows that they are running, and you can leave it.",
-            "A VM folder on a network share or mapped drive is now offered as a place for new VMs, instead of being ignored."
+            "The console has \"Send keys\" (Win, Alt+Tab and other combinations the computer or browser keeps) and \"Paste text\" (typed into the VM key by key, without VMware Tools). In Chrome and Edge, full screen lets you press those keys directly."
           ],
-          "more": 3
+          "more": 0
         },
         {
           "kind": "changed",
           "items": [
-            "Nodes: an unreachable node can be unpaired, and pairing again replaces the old record of the same address.",
-            "Nodes: \"This panel\" shows the whole certificate fingerprint, so it can be compared in full.",
-            "`-listen auto` follows the LAN address when it changes, about a minute after the change and without a restart, and prefers a network card to VMware's, Docker's and VPN networks.",
-            "A listen address that is missing at start, for example because the network is not up yet, is tried again until it works instead of being given up.",
-            "A session works only from the address that signed in. After your computer's address changes, sign in again.",
-            "A removed or locked account is signed out within 15 seconds instead of a minute."
+            "While VMware Tools is not running in a guest, the panel no longer shuts it down or restarts it; the page says why and offers the console, installing the Tools or a force off, and a scheduled task is recorded as failed. Before, a shutdown cut the power and reported success.",
+            "At host shutdown, VMs without VMware Tools running are suspended. On an existing install, run `sudo owohostctl install` again to get the new script.",
+            "Turning on \"Web console\" also sets up the mouse the console needs, adding a USB 2.0 controller if the VM has none.",
+            "A VM whose console was set up earlier says that it lacks these settings; while it is off, \"Add mouse settings\" on its console or details page adds them.",
+            "The console shows a dot where the guest gives no pointer shape, so the pointer no longer vanishes over the picture."
           ],
-          "more": 22
+          "more": 0
         },
         {
           "kind": "fixed",
           "items": [
-            "Adding a domain name with `config host add`, or another listen address, no longer makes paired panels show each other as unreachable. The new self-signed certificate keeps its key, and nodes recognise each other by the key. A pairing that is already broken needs the new certificate accepted once on each side.",
-            "Nodes left one connection open on both panels with every status check, every 30 seconds.",
-            "Stopping the panel while a request was still open was reported as a failure.",
-            "The Nodes page went blank when a paired panel sent an incomplete status.",
-            "Pairing accepts the address copied from the browser or from `owohostctl url`.",
-            "After a restart, the operation history missed what came after a very long entry, and everything from before the file was rotated."
+            "Powering off or suspending a VM without VMware Tools that has run for over 10 minutes no longer hangs. The details page of a VM that is already stuck says so and can release it.",
+            "The mouse now works in the web console. Update the panel and give existing VMs the mouse settings; the keyboard was not affected.",
+            "On Linux, VMware's `vmrest` service no longer crashes every few minutes while a VM is running, which showed as vmrest being offline. The list now reads a running VM from its own files instead of asking vmrest, one unanswered read no longer counts as offline, and the service restarts after 1 second instead of 5. On an existing install, `sudo owohostctl install` brings the new service file."
           ],
-          "more": 56
+          "more": 0
+        }
+      ]
+    },
+    {
+      "tag": "v0.21.1",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.21.1",
+      "sections": [
+        {
+          "kind": "changed",
+          "items": [
+            "Permission groups, firewall rules and an account's public keys: if someone else changed them while you had the page open, you are asked to make your change again, and theirs stays.",
+            "Creating a user asks first when a home folder of that name is still on the host: old public keys in it could let the earlier person sign in.",
+            "The SSH certificates page marks certificates to check: the account can become root now, through sudo or a group such as docker, and could not when the certificate was issued, or that was not recorded. Every certificate issued for such an account before this update is marked; revoke those you do not recognise.",
+            "The operation history names the server and port that email settings were changed to.",
+            "Port forwarding checks the target before every connection: when the host itself has got that address since, it stops forwarding and says why."
+          ],
+          "more": 0
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            "When the panel's connections are all taken, newcomers can still open it: of the connections nobody has signed in on, the address with the most gives one up. People who are signed in are not affected.",
+            "An SSH terminal that no longer responds does not keep others open that should close.",
+            "Revoking an SSH certificate again makes up for a write that failed, and until it succeeds the page shows the certificate as valid.",
+            "When two people save the email settings at once, the panel uses the ones it stored.",
+            "After changing the listen address, it can be kept only from the new address. Switching back without a trial no longer restarts the panel."
+          ],
+          "more": 0
         },
         {
           "kind": "security",
           "items": [
-            "A VM's web page published on the host's address could use the panel's session cookie from elsewhere; the cookie is now useless there.",
-            "Open terminals, consoles and live pages end within seconds when their user signs out or loses the permission.",
-            "Failed logins can no longer be reset by signing in to another account in between, and a flood of refused logins no longer pushes other entries out of the operation history.",
-            "The panel cannot be framed by other pages, and its pages run only its own scripts.",
-            "Calls to paired panels no longer follow redirects, so a paired panel cannot choose what this host contacts.",
-            "Pairing no longer writes the other panel's sign-in entry into the operation history."
+            "Rights are checked again once a request has arrived in full, so what was taken in the meantime counts at once. When you change your own password, an upload under way ends, and so it does at the moment a sign-in is 12 hours old; sign in again and repeat it.",
+            "When too many sign-ins fail, the operation history no longer lists every one, so they do not push the rest out. The service log still has them all.",
+            "What a mail server sends for one message is limited; more ends the connection."
           ],
-          "more": 13
+          "more": 0
         }
       ]
     },
     {
-      "tag": "v0.16.0",
-      "date": "2026-12-22",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.16.0",
+      "tag": "v0.21.0",
+      "date": "2026-12-25",
+      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.21.0",
       "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Console: a \"Resolution\" list changes the guest's own resolution, to the size of the window, a common size or your own. Following the window also works in full screen, and the choice is remembered per VM. The guest needs VMware Tools.",
-            "Install Windows 11 from the panel, no desktop needed: choose an ISO, an edition and a user name, and the panel creates the VM, skips the TPM check and installs the system. The wizard first lists what is affected without a TPM, such as feature updates and BitLocker, and goes on only after you accept it."
-          ],
-          "more": 0
-        },
         {
           "kind": "changed",
           "items": [
-            "New Windows 11 VMs use an NVMe disk and UEFI only."
+            "Arranging the overview: put a card straight into a gap, between two cards of a row or between two rows. A line shows where it will go, so there is no need to swap first and sort afterwards.",
+            "Arranging the overview: a right-click lets go of the card in your hand. A new card is dropped, one from the page returns to its place, as with Esc.",
+            "Pairing with another panel takes two steps: it first shows the full fingerprint of the other panel's certificate, to compare with that panel's \"Nodes\" page, and asks for the pairing code once all of it is the same. The code goes only to the certificate you compared. Panels of earlier versions can still be paired in either direction, and existing pairings stay. Scripts that call `POST /api/v1/peers` now have to send the compared `fingerprint` too; `POST /api/v1/peers/check` returns it.",
+            "A panel picked from the list that shows another certificate than it announced is not paired, and the page says what to do. The list takes only panels on the LAN.",
+            "Only super administrators can change the VM folders; other accounts can see them.",
+            "On Linux, an existing VM can be registered only if its `.vmx` file belongs to the user the panel runs as, and its folder to that user or root."
           ],
-          "more": 0
+          "more": 7
         },
         {
           "kind": "fixed",
           "items": [
-            "\"Install VMware Tools\" says within seconds that the disc is in the drive and what to do next. It used to run until someone had finished the installation in the guest, kept the VM busy meanwhile, and after ten minutes reported a failure although the disc was there.",
-            "Reloading a VM's console page, or opening it from a bookmark, no longer answers \"404 page not found\".",
-            "On a Linux host where Workstation's window was never opened, new VMs could not be created: its list of VMs did not exist yet. The panel now makes an empty one.",
-            "Windows 11 often hung at its logo in VMs made by the panel on a host that runs Hyper-V (14 of 40 starts in a test, none of 40 after the fix): new VMs lacked the HPET timer that Workstation gives its own. For an existing VM, power it off and add `hpet0.present = \"TRUE\"` to its `.vmx`."
+            "\"Add a card\" no longer lets you choose a card that is already on the overview, and marks it as such. Choosing one used to move it, which looked like adding it twice.",
+            "Bringing back an overview replaced by syncing also brings back the devices to wake.",
+            "Overviews are no longer synced when the clocks of the two hosts are more than 10 minutes apart, and the panel says to set the time. A wrong time saved earlier corrects itself.",
+            "Port forwarding, TCP: a connection that one side has left ends after two minutes without data, so forwards no longer run out of places. One client address gets at most 256 of a forward's 512 connections.",
+            "Port forwarding, UDP: a question with its answer, such as a DNS lookup, gives its place back after 15 seconds, and a new client always gets one.",
+            "Terminal: closing the page ends the terminal at once, also when its program does not read what was typed or left something running in the background."
           ],
-          "more": 0
-        }
-      ]
-    },
-    {
-      "tag": "v0.15.0",
-      "date": "2026-12-22",
-      "url": "https://github.com/OwOTeam/OwO-Host/releases/tag/v0.15.0",
-      "sections": [
-        {
-          "kind": "added",
-          "items": [
-            "Internal DNS: sort names into groups. Make a group from existing names, or type a group when adding, changing or importing them. A group can be folded, searched for, renamed, turned on or off as a whole, and dissolved without losing its names."
-          ],
-          "more": 0
+          "more": 1
         },
         {
-          "kind": "changed",
+          "kind": "security",
           "items": [
-            "Internal DNS: changing only notes or groups no longer restarts the DNS service."
+            "Signing in: a refused password is answered after at least one second, whether or not the account exists. After five wrong passwords for an account, each further wrong one takes two seconds. The account is not locked, and other accounts are not held up.",
+            "The installation creates Workstation's list of virtual machines as the panel's user, and `owohostctl entry` replaces the sign-in entry through a new file; neither follows links.",
+            "The panel talks to vmrest over its Unix socket only when the panel's own user or root runs it. Otherwise it shows vmrest as offline and the log names the user."
           ],
           "more": 0
         }

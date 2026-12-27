@@ -442,7 +442,7 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
     platform: { zh: 'Windows · .NET 10 · WPF + CLI', en: 'Windows · .NET 10 · WPF + CLI' },
     scenario: { zh: '我要重装电脑', en: 'Setting up a new PC' },
     stats: [
-      { value: '357', label: { zh: '应用 / 15 个分类', en: 'Apps / 15 categories' } },
+      { value: '358', label: { zh: '应用 / 15 个分类', en: 'Apps / 15 categories' } },
       { value: '16', label: { zh: 'CLI 命令', en: 'CLI commands' } },
       { value: '3', label: { zh: '界面语言', en: 'UI languages' } },
     ],
@@ -450,15 +450,15 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '软件安装中心', en: 'Software Install Center' },
         desc: {
-          zh: '357 个软件、15 个分类，支持 winget、便携包、git、conda、VS Code 扩展、GitHub Release 等安装方式；幂等，可 dry-run，实时显示速度与剩余时间。',
-          en: '357 packages in 15 categories across winget, portable, git, conda, VS Code extensions and GitHub releases; idempotent, with dry-run and live speed / ETA.',
+          zh: '358 个软件、15 个分类，支持 winget、便携包、git、conda、VS Code 扩展、GitHub Release 等安装方式；失败的可以单独重试，中断后可以接着装。卸载只删这个软件自己的文件，要删的配置先列给你看。',
+          en: '358 packages in 15 categories across winget, portable, git, conda, VS Code extensions and GitHub releases. Retry a single failed item, or continue after an interruption. Uninstalling deletes only that program’s own files and lists the settings it would remove first.',
         },
       },
       {
         title: { zh: '备份与恢复', en: 'Backup and restore' },
         desc: {
-          zh: '三步把编辑器、终端、开发环境和 AI 编程工具的设置打包，在另一台电脑上先看清改动再还原；默认不带密钥，覆盖前保存原文件，可以撤销。',
-          en: 'Pack the settings of your editors, terminals, dev tools and AI coding agents in three steps, then preview every change before restoring on another PC; secrets are left out by default, and overwritten files are kept so you can undo.',
+          zh: '三步把编辑器、终端、开发环境和 AI 编程工具的设置打包，在另一台电脑上先看清改动再还原；默认不带密钥，覆盖前保存原文件，可以撤销。应用自己的设置、连接和宠物也能一起备份。',
+          en: 'Pack the settings of your editors, terminals, dev tools and AI coding agents in three steps, then preview every change before restoring on another PC; secrets are left out by default, and overwritten files are kept so you can undo. The app’s own settings, connections and pets can be backed up too.',
         },
       },
       {
@@ -471,22 +471,29 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: 'ConPTY 终端', en: 'ConPTY terminal' },
         desc: {
-          zh: '带 VT100 / ANSI 模拟、真彩色与多标签会话；附带 Hacker-FX 荧光字符雨效果。',
-          en: 'VT100 / ANSI emulation, true colour and multi-tab sessions, with an optional Hacker-FX phosphor effect.',
+          zh: '带 VT100 / ANSI 模拟、真彩色与多标签会话，可以选中和复制，粘贴多行前会确认；附带 Hacker-FX 荧光字符雨效果。',
+          en: 'VT100 / ANSI emulation, true colour and multi-tab sessions. Select and copy text, and confirm before pasting several lines; an optional Hacker-FX phosphor effect is included.',
         },
       },
       {
         title: { zh: 'SFTP / FTP 传输与局域网剪贴板', en: 'SFTP / FTP transfers and LAN clipboard' },
         desc: {
-          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆；内置 FTP / FTPS 服务端；剪贴板同步用 6 位 PIN 配对（J-PAKE），内容以 AES-256-GCM 加密。',
-          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS, with grouped and cloneable connections, plus a built-in FTP / FTPS server; clipboard sync pairs with a 6-digit PIN (J-PAKE) and encrypts with AES-256-GCM.',
+          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆；大文件断点续传，同名文件可以逐个比较。内置 FTP / FTPS 服务端，每个用户可以挂载多个文件夹；剪贴板同步用 6 位 PIN 配对（J-PAKE），内容以 AES-256-GCM 加密。',
+          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS, with grouped and cloneable connections. Large files resume where they stopped, and files that already exist can be compared one by one. The built-in FTP / FTPS server can share several folders per user; clipboard sync pairs with a 6-digit PIN (J-PAKE) and encrypts with AES-256-GCM.',
         },
       },
       {
         title: { zh: '系统概览与维护', en: 'System overview and maintenance' },
         desc: {
-          zh: '进程树、服务与启动项管理，NVMe / SATA / USB 的 SMART 健康度，SFC / DISM / chkdsk 与事件日志摘要。',
-          en: 'Process tree, service and startup managers, SMART health for NVMe / SATA / USB drives, and SFC / DISM / chkdsk with an event-log digest.',
+          zh: '进程树、服务与启动项管理，NVMe / SATA / USB 的 SMART 健康度，SFC / DISM / chkdsk 可以先检查再修复，另有事件日志摘要。改环境变量和启动项都可以撤销。',
+          en: 'Process tree, service and startup managers, SMART health for NVMe / SATA / USB drives, and SFC / DISM / chkdsk that can check before they repair, with an event-log digest. Changes to environment variables and startup items can be undone.',
+        },
+      },
+      {
+        title: { zh: '远程桌面', en: 'Remote desktop' },
+        desc: {
+          zh: '保存 Windows、Ubuntu GNOME、xrdp / KDE 和 VNC（macOS、Linux）的连接，点一下就连上；RDP 连接可以共享本机硬盘。',
+          en: 'Save connections to Windows, Ubuntu GNOME, xrdp / KDE and VNC (macOS, Linux) and open them with one click; RDP connections can share your local drives.',
         },
       },
       {
@@ -513,15 +520,15 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '两套界面', en: 'Two looks' },
         desc: {
-          zh: '经典界面和全新的清透界面（玻璃侧栏、大圆角、胶囊按钮）功能完全相同，在设置里点一下就能切换；都支持浅色与深色。',
-          en: 'The classic look and the new Clear look (glass sidebar, round corners, pill buttons) do exactly the same things; switch in Settings with one click. Both come in light and dark.',
+          zh: '经典界面和全新的清透界面（玻璃侧栏、大圆角、胶囊按钮）功能完全相同，在设置里点一下就能切换；都支持浅色与深色，也能在触屏上用手指操作。',
+          en: 'The classic look and the new Clear look (glass sidebar, round corners, pill buttons) do exactly the same things; switch in Settings with one click. Both come in light and dark and work with touch.',
         },
       },
       {
         title: { zh: '会过日子的桌宠', en: 'Pets with a life of their own' },
         desc: {
-          zh: '五只内置桌宠，可以拎起来、喂食和抚摸，各有口味、状态、亲密度和日记；会跟着音乐跳舞、到点睡觉（跟随音乐默认关闭），也可以自己制作和分享。',
-          en: 'Five built-in pets you can pick up, feed and stroke, each with its own tastes, mood, friendship and diary. They go to bed on time and can dance to music (off by default), and you can make and share your own.',
+          zh: '五只内置桌宠，可以拎起来、喂食和抚摸，各有口味、心情和日记，亲密度有 20 级；会做梦、出门带回食物，每天有小任务。跟随音乐跳舞和熬夜提醒默认关闭，也可以自己制作和分享桌宠。',
+          en: 'Five built-in pets you can pick up, feed and stroke, each with its own tastes, mood and diary, and 20 levels of friendship. They dream, bring food home from trips and have small daily tasks. Dancing to music and the late-night reminder are off by default, and you can make and share your own.',
         },
       },
       {
@@ -587,6 +594,10 @@ owodeploy apply      # 执行安装与配置`,
       uploaded: '2026-12-24',
     },
     notes: [
+      {
+        zh: 'v1.8.0 及更早版本卸载软件时，选“同时删除配置”可能删掉不相关的文件。请升级到 v1.11.0；升级前不要选删除配置，也不要清理残留。',
+        en: 'In v1.8.0 and earlier, uninstalling a program and deleting its settings too could remove unrelated files. Please update to v1.11.0; until then, do not choose to delete settings or clean up leftovers.',
+      },
       {
         zh: '批量部署是实验性功能，还没有在多台设备上做过集群测试，请先在不重要的电脑上试用。',
         en: 'Fleet deploy is experimental and has not been tested on a fleet of real machines yet; try it on computers that do not matter first.',
