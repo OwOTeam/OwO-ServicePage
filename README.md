@@ -1,6 +1,6 @@
 # OwO! 产品矩阵门户（service-page）
 
-OwO Team 的产品门户站，集中展示六个产品：
+OwO Team 的产品门户站，集中展示七个产品：
 
 | 产品 | 说明 |
 |---|---|
@@ -10,6 +10,7 @@ OwO Team 的产品门户站，集中展示六个产品：
 | OwO! Win Deployer | 一条命令复刻 Windows 开发环境 |
 | OwO! FlightAssistant | MSFS / X-Plane 飞行数据中间件 |
 | OwO! Host | 宿主机与 VMware Workstation 虚拟机管理面板 |
+| OwO! Git Agent | 先演练再动手的 Git 客户端，也看得见 AI 智能体在做什么 |
 
 站点支持中文 / 英文、浅色 / 深色 / 跟随系统，每个路由在构建时预渲染为静态 HTML。
 
@@ -39,7 +40,7 @@ npm run preview    # 预览构建结果
 更新某个产品时：
 
 1. 开源与部分开源的产品：版本号、日期和更新日志自动来自 GitHub Release，不用手改（见下方“版本自动更新”）。闭源产品仍在 `products.ts` 中手动修改 `version`、`released`。`status` 和功能描述都在 `products.ts` 中修改。
-2. 每个产品的 `openness`（开源 / 闭源）由作者确认：目前 Win Deployer 与 Host（AGPL-3.0）开源；FlightAssistant 为部分开源（中间件闭源，内置 Web 前端开源）；Identity、TravelAI、Recorder 闭源。授权细节只写已确认的事实，不要编造许可证；闭源项目不放 GitHub 仓库链接。
+2. 每个产品的 `openness`（开源 / 闭源）由作者确认：目前 Win Deployer、Host 与 Git Agent（AGPL-3.0）开源；FlightAssistant 为部分开源（中间件闭源，内置 Web 前端开源）；Identity、TravelAI、Recorder 闭源。授权细节只写已确认的事实，不要编造许可证；闭源项目不放 GitHub 仓库链接。
 3. 没有真实截图的产品用 [`src/data/flows.ts`](src/data/flows.ts) 的示意图，不要伪造界面截图。
 
 ## 版本自动更新
@@ -66,6 +67,7 @@ src/
   composables/  useTheme、useLocale
   styles/       main.css（Tailwind 主题令牌与全局样式）
 public/img/     各产品截图与图标
+public/video/   演示视频、封面与字幕
 ```
 
 ## 部署

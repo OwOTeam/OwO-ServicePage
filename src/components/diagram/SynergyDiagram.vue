@@ -6,7 +6,7 @@ const { t } = useI18n()
 
 <template>
   <svg
-    viewBox="-20 0 660 310"
+    viewBox="-20 0 660 407"
     class="h-auto w-full"
     role="img"
     :aria-label="t('synergy.title')"
@@ -61,6 +61,13 @@ const { t } = useI18n()
       <rect x="-10" y="214" width="180" height="76" rx="18" fill="var(--surface)" stroke="#0d9488" stroke-width="2" />
       <text x="80" y="247" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">OwO! Host</text>
       <text x="80" y="269" text-anchor="middle" font-size="12" fill="var(--muted)">{{ t('synergy.captionHost') }}</text>
+    </g>
+
+    <!-- Git Agent（独立） -->
+    <g>
+      <rect x="-10" y="311" width="180" height="76" rx="18" fill="var(--surface)" stroke="#e4572e" stroke-width="2" />
+      <text x="80" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">OwO! Git Agent</text>
+      <text x="80" y="366" text-anchor="middle" font-size="12" fill="var(--muted)">{{ t('synergy.captionAgent') }}</text>
     </g>
   </svg>
 </template>

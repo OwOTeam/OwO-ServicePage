@@ -19,7 +19,7 @@ const en: typeof zh = {
     eyebrow: 'Built by OwO Team',
     title: 'Put the essentials back in your own hands.',
     subtitle:
-      'Identity, offline travel, lecture recording, dev environments, flight data and host management: six focused products that share one approach, self-hosted and local-first.',
+      'Identity, offline travel, lecture recording, dev environments, flight data, host management and Git for people who work with AI agents: seven focused products that share one approach, self-hosted and local-first.',
     ctaProducts: 'Browse products',
     ctaBlog: 'Author blog',
   },
@@ -52,8 +52,9 @@ const en: typeof zh = {
     caption2: 'Restore a setup in one command',
     caption3: 'REST · WebSocket',
     captionHost: 'Host · virtual machines',
+    captionAgent: 'Git · agents',
     captionRecorder: 'OIDC sign-in · lectures',
-    note: 'TravelAI and Recorder accounts are both built on OwO! Identity; Win Deployer, FlightAssistant and Host work on their own.',
+    note: 'TravelAI and Recorder accounts are both built on OwO! Identity; Win Deployer, FlightAssistant, Host and Git Agent work on their own.',
   },
   scenarios: {
     title: 'Start from your situation',

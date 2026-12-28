@@ -18,11 +18,17 @@ import NotFoundPage from './NotFoundPage.vue'
 
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
-const { tr } = useLocale()
+const { tr, locale } = useLocale()
 
 const product = computed(() => getProduct(props.id))
 const flow = computed(() => (product.value ? flows[product.value.id] : undefined))
 const others = computed(() => products.filter((p) => p.id !== props.id))
+
+// 画面里已有中文字幕；英文访客播放时自动打开英文字幕
+function showCaptions(event: Event) {
+  const track = (event.target as HTMLVideoElement).textTracks[0]
+  if (track && locale.value === 'en') track.mode = 'showing'
+}
 
 useHead({ title: () => product.value?.name ?? '404' })
 const meta = {
@@ -32,6 +38,7 @@ const meta = {
   deployer: { os: 'Windows', cat: 'DeveloperApplication', img: '/og.png' },
   flight: { os: 'Windows', cat: 'UtilitiesApplication', img: '/og.png' },
   host: { os: 'Linux, Windows', cat: 'UtilitiesApplication', img: '/og.png' },
+  agent: { os: 'Linux, Windows', cat: 'DeveloperApplication', img: '/video/agent-zh.jpg' },
 } as const
 
 useSeo({
@@ -147,8 +154,10 @@ useSeo({
           preload="none"
           :poster="tr(product.video.poster)"
           :aria-label="tr(product.video.title)"
+          @loadedmetadata="showCaptions"
         >
           <source :src="tr(product.video.src)" type="video/mp4" />
+          <track v-if="product.video.captions" kind="subtitles" srclang="en" label="English" :src="product.video.captions" />
           <a :href="tr(product.video.src)">{{ tr(product.video.title) }}</a>
         </video>
       </div>

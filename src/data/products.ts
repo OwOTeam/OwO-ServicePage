@@ -15,7 +15,7 @@ export interface Feature {
 }
 
 export interface Product {
-  id: 'identity' | 'travelai' | 'recorder' | 'deployer' | 'flight' | 'host'
+  id: 'identity' | 'travelai' | 'recorder' | 'deployer' | 'flight' | 'host' | 'agent'
   name: string
   short: string
   /** 源码是否公开：由作者确认 */
@@ -36,8 +36,8 @@ export interface Product {
   quickstart?: { title: L; lang: string; code: string }
   /** src 可按语言给两张图（界面本身支持多语言时） */
   gallery: { src: string | L; alt: L; phone?: boolean }[]
-  /** 演示视频：每种语言一个文件，界面与配音都是对应语言 */
-  video?: { src: L; poster: L; title: L; desc: L; duration: L; uploaded: string }
+  /** 演示视频：每种语言一个文件，界面与配音都是对应语言。只有中文配音时两边填同一个文件，并给出英文字幕 captions */
+  video?: { src: L; poster: L; captions?: string; title: L; desc: L; duration: L; uploaded: string }
   notes: L[]
   license: L
   links: { label: L; href: string; primary?: boolean }[]
@@ -908,6 +908,126 @@ sudo owohostctl url`,
     links: [
       { label: { zh: 'GitHub 仓库', en: 'GitHub repository' }, href: 'https://github.com/OwOTeam/OwO-Host', primary: true },
       { label: { zh: '下载发布版', en: 'Download releases' }, href: 'https://github.com/OwOTeam/OwO-Host/releases' },
+    ],
+  },
+  {
+    id: 'agent',
+    name: 'OwO! Git Agent',
+    short: 'Git Agent',
+    openness: 'open',
+    accent: '#e4572e',
+    logo: asset('img/agent/logo.svg'),
+    tagline: {
+      zh: '智能体在干什么，一眼看见；Git 要改什么，先演练再动手',
+      en: 'See what your coding agents are doing, and what Git will change before it does',
+    },
+    summary: {
+      zh: '在你自己电脑上运行的 Git 客户端。提交、合并、变基和推送先在副本里走一遍，你看过结果、点了同意才执行；Claude Code 和 Codex 在做什么、是不是在等你，都摆在“工位”上。',
+      en: 'A Git client that runs on your own computer. Commits, merges, rebases and pushes are rehearsed in a copy first and only run once you have seen the result and agreed. The desks show what Claude Code and Codex are doing and whether they are waiting for you.',
+    },
+    status: { label: { zh: '正式版 · 社区版', en: 'Stable · Community edition' }, tone: 'stable' },
+    platform: { zh: 'Windows / Linux x64 · macOS 可从源码构建', en: 'Windows / Linux x64 · macOS can be built from source' },
+    scenario: { zh: '我让 AI 写代码，想管住它的 Git', en: 'Letting AI write code, and keeping Git under control' },
+    stats: [
+      { value: 'AGPL-3.0', label: { zh: '免费、开源', en: 'Free and open source' } },
+      { value: '3', label: { zh: '界面语言：中文、英文、德文', en: 'Languages: Chinese, English, German' } },
+      { value: '2', label: { zh: '两套界面：玻璃和经典', en: 'Interfaces: glass and classic' } },
+    ],
+    features: [
+      {
+        title: { zh: '先演练，再动手', en: 'Rehearse first' },
+        desc: {
+          zh: '在副本里走一遍，给你看前后的样子、会不会冲突、会丢掉什么。你同意才执行，动手之前先留备份。',
+          en: 'Runs the operation in a copy and shows before and after, any conflicts and what would be lost. It only goes ahead when you agree, and keeps a backup first.',
+        },
+      },
+      {
+        title: { zh: '智能体用 Git 之前先问你', en: 'Agents ask before they use Git' },
+        desc: {
+          zh: '打开“用 Git 之前先问我”以后，终端里的 Claude Code 和 Codex 改动 Git 之前也先等你。这是提醒，不是保险：脚本里夹带的命令拦不住，程序没开着时命令会直接运行。',
+          en: 'Once you turn on “Ask me before Git”, Claude Code and Codex in your terminal wait for you before they change anything in Git. It is a reminder, not a guarantee: commands hidden in scripts are not caught, and commands run directly while the program is closed.',
+        },
+      },
+      {
+        title: { zh: '工位', en: 'Desks' },
+        desc: {
+          zh: '谁在做什么、做到哪一步、谁在等你回答，一眼看见。可以回放今天的任意一段，也能看各家订阅还剩多少额度。',
+          en: 'See who is doing what, how far they are and who is waiting for an answer. Replay any part of today, and check how much of each subscription is left.',
+        },
+      },
+      {
+        title: { zh: '看得懂的冲突', en: 'Conflicts in plain words' },
+        desc: {
+          zh: '合并和变基并排比较，写明各要解决几次冲突。两边按实际来源标明，不用猜哪边是 ours。',
+          en: 'Compares merging and rebasing side by side, with how many conflicts each one means. Both sides are labelled by where they come from, so there is no guessing which one is “ours”.',
+        },
+      },
+      {
+        title: { zh: '自动的看板和派任务', en: 'A board that fills itself, and tasks' },
+        desc: {
+          zh: '对话、TODO.md 和计划文件自动变成卡片。也可以写一句要求派出去，看过改动再采用或撤回。',
+          en: 'Conversations, TODO.md and plan files become cards on their own. You can also hand out a task in one sentence, look at the changes, then accept or undo them.',
+        },
+      },
+      {
+        title: { zh: '拦下密钥', en: 'Stops secrets' },
+        desc: {
+          zh: '提交和推送之前，看起来像密钥的内容会拦下来。检查只在你的电脑上做，能找到常见的，不保证找全。',
+          en: 'Holds back anything that looks like a secret before you commit or push. The check runs only on your computer; it finds the common kinds, not every one.',
+        },
+      },
+    ],
+    stack: ['Rust', 'React', 'TypeScript', 'Electron', 'Git'],
+    quickstart: {
+      title: {
+        zh: '在 Linux 上安装（先装好 Git 2.45 或更新版本，再从发布页下载并解压；Windows 见仓库 README）',
+        en: 'Install on Linux (needs Git 2.45 or newer; download and unpack the release first; for Windows see the README)',
+      },
+      lang: 'bash',
+      code: `./owo-git-agent install --shell window`,
+    },
+    gallery: [
+      { src: asset('img/agent/ask.webp'), alt: { zh: '智能体想重置：先看之前和之后，再决定（演示数据）', en: 'An agent wants to reset: see before and after, then decide (demo data)' } },
+      { src: asset('img/agent/desks.webp'), alt: { zh: '立体工位：举手的那一位在等你回答（演示数据）', en: 'The desks in 3D: the one with a raised hand is waiting for you (demo data)' } },
+      { src: asset('img/agent/merge.webp'), alt: { zh: '合并和变基并排比较（演示数据）', en: 'Merging and rebasing compared side by side (demo data)' } },
+      { src: asset('img/agent/conflict.webp'), alt: { zh: '解决冲突：两边写明来自哪里（演示数据）', en: 'Solving a conflict: both sides say where they come from (demo data)' } },
+      { src: asset('img/agent/board.webp'), alt: { zh: '看板：对话和待办自动变成卡片（演示数据）', en: 'The board: conversations and to-dos become cards (demo data)' } },
+      { src: asset('img/agent/task.webp'), alt: { zh: '派任务：看过改动再采用（演示数据）', en: 'Tasks: look at the changes before you accept them (demo data)' } },
+    ],
+    video: {
+      src: { zh: asset('video/agent-zh.mp4'), en: asset('video/agent-zh.mp4') },
+      poster: { zh: asset('video/agent-zh.jpg'), en: asset('video/agent-zh.jpg') },
+      captions: asset('video/agent-en.vtt'),
+      title: { zh: '72 秒看完 OwO! Git Agent', en: 'OwO! Git Agent in 72 seconds' },
+      desc: {
+        zh: 'AI 要执行 git reset --hard，先拦下来，看清会丢什么再决定。画面是 v1.0.0 的真实界面，项目和对话是演示数据。',
+        en: 'An agent is about to run git reset --hard. It is held back until you have seen what would be lost. Shows the real v1.0.0 interface with demo data, with Chinese voice-over and English subtitles.',
+      },
+      duration: { zh: 'PT1M12S', en: 'PT1M12S' },
+      uploaded: '2026-12-28',
+    },
+    notes: [
+      {
+        zh: 'Windows 第一次打开时会提醒来源不明，因为程序还没有买系统认可的签名，点“更多信息 → 仍要运行”。',
+        en: 'Windows warns about an unknown publisher the first time, because the program has no paid certificate yet. Choose “More info → Run anyway”.',
+      },
+      {
+        zh: 'AI 是可选的：不接任何模型，演练、备份和看板照样能用。',
+        en: 'AI is optional: rehearsals, backups and the board work without any model.',
+      },
+      {
+        zh: '截图和视频来自 v1.0.0 的真实界面，项目、名字和对话都是编的。',
+        en: 'The screenshots and the video show the real v1.0.0 interface; the projects, names and conversations are made up.',
+      },
+    ],
+    license: {
+      zh: '社区版免费、开源，采用 GNU AGPL-3.0 加附加条款，可以商用。分发改过的版本或放到网上给人用时，须按同一许可公开源代码并保留出处；不想公开源代码的，可联系 support@owoblog.com 取得商业授权。',
+      en: 'The Community edition is free and open source under the GNU AGPL-3.0 with additional terms, commercial use included. If you distribute a modified version or offer it over a network, you must publish its source under the same licence and keep the attribution; for closed-source use, ask support@owoblog.com for a commercial licence.',
+    },
+    links: [
+      { label: { zh: '下载', en: 'Download' }, href: 'https://github.com/OwOTeam/OwO-Git-Agent/releases/latest', primary: true },
+      { label: { zh: 'GitHub 仓库', en: 'GitHub repository' }, href: 'https://github.com/OwOTeam/OwO-Git-Agent' },
+      { label: { zh: '使用指南', en: 'User guide' }, href: 'https://github.com/OwOTeam/OwO-Git-Agent/wiki' },
     ],
   },
 ]

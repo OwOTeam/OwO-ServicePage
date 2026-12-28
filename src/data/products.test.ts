@@ -28,8 +28,8 @@ function keys(o: unknown, prefix = ''): string[] {
 }
 
 describe('products data', () => {
-  it('has six products with unique ids', () => {
-    expect(products.map((p) => p.id).sort()).toEqual(['deployer', 'flight', 'host', 'identity', 'recorder', 'travelai'])
+  it('has seven products with unique ids', () => {
+    expect(products.map((p) => p.id).sort()).toEqual(['agent', 'deployer', 'flight', 'host', 'identity', 'recorder', 'travelai'])
   })
 
   it('every localized string has non-empty zh and en', () => {
@@ -60,6 +60,7 @@ describe('products data', () => {
       deployer: 'open',
       flight: 'partial',
       host: 'open',
+      agent: 'open',
     })
   })
 
@@ -69,7 +70,9 @@ describe('products data', () => {
       for (const path of [p.video.src.zh, p.video.src.en, p.video.poster.zh, p.video.poster.en]) {
         expect(existsSync(`public${path}`), path).toBe(true)
       }
-      expect(p.video.src.zh, p.id).not.toBe(p.video.src.en)
+      // 只有一种配音时，必须有另一种语言的字幕
+      if (p.video.captions) expect(existsSync(`public${p.video.captions}`), p.id).toBe(true)
+      else expect(p.video.src.zh, p.id).not.toBe(p.video.src.en)
       for (const d of [p.video.duration.zh, p.video.duration.en]) expect(d, p.id).toMatch(/^PT(\d+M)?(\d+S)?$/)
     }
   })
