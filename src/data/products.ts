@@ -432,8 +432,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       en: 'Replicate your Windows dev environment with one command',
     },
     summary: {
-      zh: '在新机器上还原全部应用与配置，并内置终端、FTP / SFTP、Cloudflare DDNS、局域网剪贴板、磁盘清理与系统监控等工具，还有可以喂食和抚摸的桌宠。经典与清透两套界面随时切换。',
-      en: 'Restore all apps and dotfiles on a new machine, with a terminal, FTP / SFTP, Cloudflare DDNS, LAN clipboard sync, disk cleanup and monitoring built in, plus desktop pets you can feed and stroke. Switch between two looks, Classic and Clear, at any time.',
+      zh: '在新电脑上还原应用和配置。两台电脑配对后，可以共享剪贴板、文件、键盘和鼠标，桌宠也会跟着你走。还有终端、FTP / SFTP、Cloudflare DDNS、磁盘清理和系统监控。经典与清透两套界面随时切换。',
+      en: 'Restore your apps and settings on a new PC. Pair two PCs to share the clipboard, files, one keyboard and mouse, and a desktop pet that follows you. There’s also a terminal, FTP / SFTP, Cloudflare DDNS, disk cleanup and system monitoring. Switch between the Classic and Clear looks at any time.',
     },
     status: {
       label: { zh: '稳定 · 免费社区版', en: 'Stable · free Community edition' },
@@ -462,6 +462,13 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
         },
       },
       {
+        title: { zh: '我的设备', en: 'My devices' },
+        desc: {
+          zh: '在同一局域网内用六位码配对一次，之后自动重连。鼠标推过屏幕边缘就能操作另一台，键盘跟着走；剪贴板、文件和文件夹在两台之间直接传，断线后接着传。桌宠跟着你走，也能抓着它拖过去。一台放歌，另一台的桌宠跟着跳舞。你还可以让另一台实时显示你打的字，这项默认关闭，两边都同意才生效。每项单独开关，连接经过加密。社区版最多连接两台电脑（含本机）。',
+          en: 'Pair once on the same local network with a six-digit code, and your PCs reconnect on their own. Push the pointer past the edge of the screen to use the other PC, keyboard included. Copied text, images, files and folders go straight from one to the other, and an interrupted transfer picks up where it stopped. Your pet follows you, or you can drag it across. Play music on one PC and the pet on the other dances along. You can also show what you type on the other PC as you type it; this is off by default and needs a yes on both. Every feature has its own switch, and the connection is encrypted. The Community edition supports two PCs, including this one.',
+        },
+      },
+      {
         title: { zh: '多机同步', en: 'Multi-machine sync' },
         desc: {
           zh: 'lock.json 锁定版本、按主机名映射 profile、迁移包 ZIP，并通过 git 执行 sync / save。',
@@ -471,15 +478,15 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: 'ConPTY 终端', en: 'ConPTY terminal' },
         desc: {
-          zh: '带 VT100 / ANSI 模拟、真彩色与多标签会话，可以选中和复制，粘贴多行前会确认；附带 Hacker-FX 荧光字符雨效果。',
-          en: 'VT100 / ANSI emulation, true colour and multi-tab sessions. Select and copy text, and confirm before pasting several lines; an optional Hacker-FX phosphor effect is included.',
+          zh: '带 VT100 / ANSI 模拟、真彩色与多标签会话，可以选中和复制，粘贴多行前会确认。浅色主题下，黄色、浅灰色和白色的字会自动加深，看得清楚。',
+          en: 'VT100 / ANSI emulation, true colour and multi-tab sessions. Select and copy text, and confirm before pasting several lines. On a light theme, yellow, light grey and white text is darkened so you can read it.',
         },
       },
       {
-        title: { zh: 'SFTP / FTP 传输与局域网剪贴板', en: 'SFTP / FTP transfers and LAN clipboard' },
+        title: { zh: 'SFTP / FTP 传输', en: 'SFTP / FTP transfers' },
         desc: {
-          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆；大文件断点续传，同名文件可以逐个比较。内置 FTP / FTPS 服务端，每个用户可以挂载多个文件夹；剪贴板同步用 6 位 PIN 配对（J-PAKE），内容以 AES-256-GCM 加密。',
-          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS, with grouped and cloneable connections. Large files resume where they stopped, and files that already exist can be compared one by one. The built-in FTP / FTPS server can share several folders per user; clipboard sync pairs with a 6-digit PIN (J-PAKE) and encrypts with AES-256-GCM.',
+          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆。大文件支持断点续传，同名文件可以逐个比较。内置 FTP / FTPS 服务端，每个用户可以挂载多个文件夹。',
+          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS. Group or clone saved connections. Resume large transfers and compare files with the same name one by one. The built-in FTP / FTPS server can share several folders per user.',
         },
       },
       {
@@ -527,15 +534,15 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '会过日子的桌宠', en: 'Pets with a life of their own' },
         desc: {
-          zh: '五只内置桌宠，可以拎起来、喂食和抚摸，各有口味、心情和日记，亲密度有 20 级；会做梦、出门带回食物，每天有小任务。跟随音乐跳舞和熬夜提醒默认关闭，也可以自己制作和分享桌宠。',
-          en: 'Five built-in pets you can pick up, feed and stroke, each with its own tastes, mood and diary, and 20 levels of friendship. They dream, bring food home from trips and have small daily tasks. Dancing to music and the late-night reminder are off by default, and you can make and share your own.',
+          zh: '五只内置桌宠，可以拎起来、喂食和抚摸，亲密度有 20 级。每只都有自己的家：鹦鹉住大鸟笼，猫住窗边的爬架。家从空的开始，装饰随着陪伴、习惯、出门和朋友的礼物慢慢搬进来。你能给它起名字，把喜欢的歌加进它的歌单，翻看它的日记。跟随音乐跳舞和熬夜提醒默认关闭，也可以自己制作和分享桌宠。',
+          en: 'Five built-in pets you can pick up, feed and stroke, with 20 levels of friendship. Each has a home of its own, such as a big cage for the budgie or a cat tree by the window. Homes start empty and slowly fill with decorations from days together, habits, trips and presents from other pets. Name your pet, add songs it loves and leaf through its diary. Dancing to music and the late-night reminder are off by default, and you can make and share your own.',
         },
       },
       {
         title: { zh: 'AI 额度', en: 'AI quotas' },
         desc: {
-          zh: '集中查看 Claude Code、Codex、DeepSeek、Kimi、OpenRouter 的剩余额度；快用完时可以让桌宠提醒你（默认关闭）。不读取 Claude Code 和 Codex 的登录凭据。',
-          en: 'See what is left for Claude Code, Codex, DeepSeek, Kimi and OpenRouter in one place; a pet can warn you when it runs low (off by default). Claude Code and Codex sign-in credentials are never read.',
+          zh: '集中查看 Claude Code、Codex、DeepSeek、Kimi、OpenRouter 和 Antigravity 的剩余额度。安装官方命令行工具 agy 并登录后，就能查看 Antigravity 的套餐，以及 Gemini 和 Claude/GPT 两组模型各自的 5 小时和每周剩余额度。快用完时可以让桌宠提醒你（默认关闭）。查询时不读取 Antigravity、Claude Code 或 Codex 的登录凭据，也不改动 agy 的设置。',
+          en: 'Check remaining quotas for Claude Code, Codex, DeepSeek, Kimi, OpenRouter and Antigravity in one place. Install the official agy command-line tool and sign in to see your Antigravity plan and the remaining five-hour and weekly quotas for Gemini and Claude/GPT. Your pet can warn you when you’re running low (off by default). Quota checks leave agy settings alone and never read Antigravity, Claude Code or Codex sign-in credentials.',
         },
       },
     ],
@@ -563,7 +570,11 @@ owodeploy apply      # 执行安装与配置`,
       },
       {
         src: { zh: asset('img/deployer/pet-house-zh.webp'), en: asset('img/deployer/pet-house-en.webp') },
-        alt: { zh: '宠物小窝：挑选桌宠，查看状态和日记（演示数据）', en: 'Pet House: pick a pet, see how it feels and read its diary (demo data)' },
+        alt: { zh: '宠物小窝：每只宠物都有自己的家，装饰慢慢变多（演示数据）', en: 'Pet House: every pet has a home that slowly fills with decorations (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/my-devices-zh.webp'), en: asset('img/deployer/my-devices-en.webp') },
+        alt: { zh: '我的设备：两台电脑共享剪贴板、文件和桌宠（演示数据）', en: 'My devices: share the clipboard, files and your pet between two PCs (demo data)' },
       },
       {
         src: { zh: asset('img/deployer/sftp-zh.webp'), en: asset('img/deployer/sftp-en.webp') },
@@ -595,8 +606,8 @@ owodeploy apply      # 执行安装与配置`,
     },
     notes: [
       {
-        zh: 'v1.8.0 及更早版本卸载软件时，选“同时删除配置”可能删掉不相关的文件。请升级到 v1.11.0；升级前不要选删除配置，也不要清理残留。',
-        en: 'In v1.8.0 and earlier, uninstalling a program and deleting its settings too could remove unrelated files. Please update to v1.11.0; until then, do not choose to delete settings or clean up leftovers.',
+        zh: 'v1.8.0 及更早版本卸载软件时，选“同时删除配置”可能删掉不相关的文件。请升级到 v2.0.0。升级前不要选删除配置，也不要清理残留。',
+        en: 'In v1.8.0 and earlier, uninstalling a program and deleting its settings too could remove unrelated files. Please update to v2.0.0. Until then, avoid deleting settings or cleaning up leftovers.',
       },
       {
         zh: '批量部署是实验性功能，还没有在多台设备上做过集群测试，请先在不重要的电脑上试用。',
@@ -607,8 +618,8 @@ owodeploy apply      # 执行安装与配置`,
         en: 'There is only the free Community edition for now. It includes every feature, and there is no separate paid version.',
       },
       {
-        zh: '局域网剪贴板最多支持 2 台设备。v1.8.0 修复了配对的安全问题，与 v1.7.0 及更早版本不能互相配对，两台都需要升级。',
-        en: 'LAN clipboard sync is capped at 2 devices. v1.8.0 fixes a security issue in pairing and cannot pair with v1.7.0 or earlier, so update both.',
+        zh: '从 v1.12.0 或更早版本升级、并且用过剪贴板同步的，请把两台电脑都升到 v2.0.0，在「我的设备」重新配对一次，再在两边开启剪贴板共享。',
+        en: 'Used clipboard sync in v1.12.0 or earlier? Update both PCs to v2.0.0, pair them again in My devices, then turn on clipboard sharing on both.',
       },
     ],
     license: {
