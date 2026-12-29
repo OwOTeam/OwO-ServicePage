@@ -453,8 +453,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       en: 'Replicate your Windows dev environment with one command',
     },
     summary: {
-      zh: '在新电脑上还原应用和配置。两台电脑配对后，可以共享剪贴板、文件、键盘和鼠标，桌宠也会跟着你走。还有终端、FTP / SFTP、Cloudflare DDNS、磁盘清理和系统监控。经典与清透两套界面在 v2.1.0 都换了新样子，随时切换。',
-      en: 'Restore your apps and settings on a new PC. Pair two PCs to share the clipboard, files, one keyboard and mouse, and a desktop pet that follows you. There’s also a terminal, FTP / SFTP, Cloudflare DDNS, disk cleanup and system monitoring. The Classic and Clear looks are both redesigned in v2.1.0, and you can switch at any time.',
+      zh: '在新电脑上还原应用和配置。两台电脑配对后，可以共享剪贴板、文件、键盘和鼠标，桌宠也会跟着你走。还有终端、FTP / SFTP、Cloudflare DDNS、磁盘清理和系统监控。v2.2.0 起，在一台电脑上复制的文件，到另一台直接粘贴。',
+      en: 'Restore your apps and settings on a new PC. Pair two PCs to share the clipboard, files, one keyboard and mouse, and a desktop pet that follows you. There’s also a terminal, FTP / SFTP, Cloudflare DDNS, disk cleanup and system monitoring. Since v2.2.0, files copied on one PC can be pasted on the other.',
     },
     status: {
       label: { zh: '稳定 · 免费社区版', en: 'Stable · free Community edition' },
@@ -485,8 +485,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '我的设备', en: 'My devices' },
         desc: {
-          zh: '在同一局域网内用六位码配对一次，之后自动重连。把屏幕拖成桌上的样子，鼠标推过屏幕边缘就能操作另一台，键盘跟着走；剪贴板、文件和文件夹在两台之间直接传，断线后接着传。桌宠跟着你走，也能抓着它拖过去。一台放歌，另一台的桌宠跟着跳舞。你还可以让另一台实时显示你打的字，这项默认关闭，两边都同意才生效。每项单独开关，连接经过加密。社区版最多连接两台电脑（含本机）。',
-          en: 'Pair once on the same local network with a six-digit code, and your PCs reconnect on their own. Drag the screens to match your desk, then push the pointer past the edge to use the other PC, keyboard included. Copied text, images, files and folders go straight from one to the other, and an interrupted transfer picks up where it stopped. Your pet follows you, or you can drag it across. Play music on one PC and the pet on the other dances along. You can also show what you type on the other PC as you type it; this is off by default and needs a yes on both. Every feature has its own switch, and the connection is encrypted. The Community edition supports two PCs, including this one.',
+          zh: '在同一局域网内用六位码配对一次，之后自动重连。把屏幕拖成桌上的样子，鼠标推过屏幕边缘就能操作另一台，键盘跟着走；复制的文字和图片两台共用；打开文件共享后，复制文件或文件夹，到另一台按 Ctrl+V 就能粘贴。文件也可以直接发送，断线后接着传。头像和昵称可以两台同步。桌宠跟着你走，也能抓着它拖过去。一台放歌，另一台的桌宠跟着跳舞。你还可以让另一台实时显示你打的字，这项默认关闭，两边都同意才生效。每项单独开关，连接经过加密。社区版最多连接两台电脑（含本机）。',
+          en: 'Pair once on the same local network with a six-digit code, and your PCs reconnect on their own. Drag the screens to match your desk, then push the pointer past the edge to use the other PC, keyboard included. Copied text and images are shared, and with file sharing on you can copy files or folders on one PC and press Ctrl+V on the other. You can also send files directly, and an interrupted send picks up where it stopped. Your picture and nickname can sync too. Your pet follows you, or you can drag it across. Play music on one PC and the pet on the other dances along. You can also show what you type on the other PC as you type it; this is off by default and needs a yes on both. Every feature has its own switch, and the connection is encrypted. The Community edition supports two PCs, including this one.',
         },
       },
       {
@@ -541,8 +541,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '按用途显示功能', en: 'Shows what you need' },
         desc: {
-          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；侧栏按用途分组，顶部是你的头像和昵称（只存在本机）。按 Ctrl+K 搜页面、软件和设置，“C 盘满了”这样的说法也懂。',
-          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. The sidebar is grouped by task, with your picture and nickname on top (kept on this PC only). Press Ctrl+K to find pages, apps and settings, in everyday words too.',
+          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；侧栏按用途分组，顶部是你的头像和昵称。按 Ctrl+K 搜页面、软件和设置，“C 盘满了”这样的说法也懂。',
+          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. The sidebar is grouped by task, with your picture and nickname on top. Press Ctrl+K to find pages, apps and settings, in everyday words too.',
         },
       },
       {
