@@ -777,8 +777,8 @@ http://127.0.0.1:18080/api/v1  REST API
       {
         title: { zh: '宿主机监控', en: 'Host monitoring' },
         desc: {
-          zh: 'CPU、内存、独立显卡、每块硬盘和网卡的实时数字与 5 分钟趋势；硬盘健康、SMART、系统日志、进程与服务，以及 USB 和 PCI 设备。没有 VMware 也能独立使用。',
-          en: 'Live figures and 5-minute trends for CPU, memory, a discrete GPU, every disk and network adapter, plus drive health, SMART, system logs, processes, services, and USB and PCI devices. Works on its own without VMware.',
+          zh: 'CPU、内存、独立显卡、每块硬盘和网卡的实时数字与 5 分钟趋势；硬盘健康、SMART、系统日志、进程与服务，以及 USB 和 PCI 设备。概览里的卡片可以自己安排。没有 VMware 也能独立使用。',
+          en: 'Live figures and 5-minute trends for CPU, memory, a discrete GPU, every disk and network adapter, plus drive health, SMART, system logs, processes, services, and USB and PCI devices. You arrange the overview cards yourself. Works on its own without VMware.',
         },
       },
       {
@@ -791,8 +791,8 @@ http://127.0.0.1:18080/api/v1  REST API
       {
         title: { zh: '浏览器里的控制台与终端', en: 'Console and terminal in the browser' },
         desc: {
-          zh: '直接查看并操作运行中的虚拟机画面；终端和 SSH 连接默认关闭，只有超级管理员能用。',
-          en: 'See and control a running VM’s screen. The terminal and SSH connections are off by default and for super administrators only.',
+          zh: '直接查看并操作运行中的虚拟机画面，Win、Alt+Tab 这类被电脑占用的按键也能发过去，还能把文字打进虚拟机，不需要 VMware Tools。终端和 SSH 连接默认关闭，只有超级管理员能用。',
+          en: 'See and control a running VM’s screen, send keys your computer keeps for itself such as Win or Alt+Tab, and type text into the VM without VMware Tools. The terminal and SSH connections are off by default and for super administrators only.',
         },
       },
       {
@@ -826,8 +826,8 @@ http://127.0.0.1:18080/api/v1  REST API
       {
         title: { zh: '告警、记录与多面板', en: 'Alerts, history and nodes' },
         desc: {
-          zh: '主机和虚拟机异常时通过邮件等渠道通知；操作记录写明哪个账户在什么时候做了什么；局域网里的多个面板可以配对，互看状态。',
-          en: 'Alerts for the host and VMs by email and other channels. The history shows which account did what and when, and several panels on the LAN can be paired to see each other’s status.',
+          zh: '主机和虚拟机异常时通过邮件等渠道通知；操作记录写明哪个账户在什么时候做了什么；局域网里的多个面板可以配对，互看状态，也能共用同一份概览布局。',
+          en: 'Alerts for the host and VMs by email and other channels. The history shows which account did what and when, and several panels on the LAN can be paired to see each other’s status and share one overview layout.',
         },
       },
       {
@@ -879,6 +879,18 @@ sudo owohostctl url`,
         alt: { zh: '深色外观（示例数据）', en: 'Dark appearance (sample data)' },
       },
     ],
+    video: {
+      src: { zh: asset('video/host-zh.mp4'), en: asset('video/host-zh.mp4') },
+      poster: { zh: asset('video/host-zh.jpg'), en: asset('video/host-zh.jpg') },
+      captions: asset('video/host-en.vtt'),
+      title: { zh: '85 秒看完 OwO! Host', en: 'OwO! Host in 85 seconds' },
+      desc: {
+        zh: '人都躺下了，虚拟机没开？手机上点一下就行。画面是 v0.22.0 的真实界面，数据是示例。虚拟机功能需要 VMware Workstation。',
+        en: 'Already in bed and the VM is off? One tap on your phone. Shows the real v0.22.0 interface with sample data, with Chinese voice-over and English subtitles. VM features need VMware Workstation.',
+      },
+      duration: { zh: 'PT1M25S', en: 'PT1M25S' },
+      uploaded: '2026-12-29',
+    },
     notes: [
       {
         zh: '只在局域网里使用。面板不会监听公网地址，在局域网上强制使用 HTTPS（自签证书）；登录前要先打开带随机入口的地址。',
