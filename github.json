@@ -1,7 +1,7 @@
 {
   "deployer": {
     "stars": 68,
-    "downloads": 836
+    "downloads": 837
   },
   "flight": {
     "stars": 24
@@ -10,6 +10,6 @@
     "stars": 0
   },
   "agent": {
-    "stars": 2
+    "stars": 4
   }
 }
