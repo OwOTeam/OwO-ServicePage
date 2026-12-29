@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import { getProduct, products } from '@/data/products'
+import { getProduct, products, type Video } from '@/data/products'
 import { flows } from '@/data/flows'
 import { SITE_URL } from '@/data/site'
 import { useSeo } from '@/composables/useSeo'
@@ -11,6 +11,7 @@ import { useLocale } from '@/composables/useLocale'
 import ProductMark from '@/components/ui/ProductMark.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
 import OpennessBadge from '@/components/ui/OpennessBadge.vue'
+import StarBadge from '@/components/ui/StarBadge.vue'
 import CodeBlock from '@/components/ui/CodeBlock.vue'
 import FlowDiagram from '@/components/diagram/FlowDiagram.vue'
 import ReleaseNotes from '@/components/sections/ReleaseNotes.vue'
@@ -24,10 +25,23 @@ const product = computed(() => getProduct(props.id))
 const flow = computed(() => (product.value ? flows[product.value.id] : undefined))
 const others = computed(() => products.filter((p) => p.id !== props.id))
 
-// 画面里已有中文字幕；英文访客播放时自动打开英文字幕
-function showCaptions(event: Event) {
-  const track = (event.target as HTMLVideoElement).textTracks[0]
-  if (track && locale.value === 'en') track.mode = 'showing'
+const captionLabels = { zh: '中文', en: 'English' } as const
+const oneVoice = (v: Video) => v.src.zh === v.src.en
+
+// 每种语言各有配音时，只给当前语言的字幕；两种语言共用一个文件时，有的字幕都给
+function captionsOf(v: Video) {
+  const langs = oneVoice(v) ? (['zh', 'en'] as const) : [locale.value]
+  return langs.flatMap((lang) => {
+    const src = v.captions?.[lang]
+    return src ? [{ lang, src }] : []
+  })
+}
+
+// 只有中文配音的视频，画面里已有中文字幕；英文访客播放时自动打开英文字幕
+function showCaptions(event: Event, v: Video) {
+  if (!oneVoice(v) || locale.value !== 'en') return
+  const track = Array.from((event.target as HTMLVideoElement).textTracks).find((t) => t.language === 'en')
+  if (track) track.mode = 'showing'
 }
 
 useHead({ title: () => product.value?.name ?? '404' })
@@ -64,19 +78,15 @@ useSeo({
         inLanguage: ['zh-CN', 'en'],
         author: { '@type': 'Organization', name: 'OwO Team', url: `${SITE_URL}/` },
       },
-      ...(p.video
-        ? [
-            {
-              '@type': 'VideoObject',
-              name: tr(p.video.title),
-              description: tr(p.video.desc),
-              thumbnailUrl: `${SITE_URL}${tr(p.video.poster)}`,
-              contentUrl: `${SITE_URL}${tr(p.video.src)}`,
-              uploadDate: p.video.uploaded,
-              duration: tr(p.video.duration),
-            },
-          ]
-        : []),
+      ...(p.videos ?? []).map((v) => ({
+        '@type': 'VideoObject',
+        name: tr(v.title),
+        description: tr(v.desc),
+        thumbnailUrl: `${SITE_URL}${tr(v.poster)}`,
+        contentUrl: `${SITE_URL}${tr(v.src)}`,
+        uploadDate: v.uploaded,
+        duration: tr(v.duration),
+      })),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -110,6 +120,7 @@ useSeo({
             <div class="flex flex-wrap gap-2">
               <StatusBadge :product="product" />
               <OpennessBadge :product="product" />
+              <StarBadge :product="product" />
             </div>
             <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">{{ product.name }}</h1>
           </div>
@@ -129,7 +140,11 @@ useSeo({
             {{ tr(l.label) }}
           </a>
         </div>
-        <dl class="mt-10 grid gap-4 sm:grid-cols-3">
+        <dl class="mt-10 grid gap-4" :class="product.downloads ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'">
+          <div v-if="product.downloads" class="card p-5">
+            <dt class="font-mono text-2xl font-semibold" :style="{ color: `color-mix(in srgb, ${product.accent} 60%, var(--ink))` }">{{ product.downloads.toLocaleString('en-US') }}</dt>
+            <dd class="mt-1 text-sm text-muted">{{ t('product.downloads') }}</dd>
+          </div>
           <div v-for="s in product.stats" :key="s.value" class="card p-5">
             <dt class="font-mono text-2xl font-semibold" :style="{ color: `color-mix(in srgb, ${product.accent} 60%, var(--ink))` }">{{ s.value }}</dt>
             <dd class="mt-1 text-sm text-muted">{{ tr(s.label) }}</dd>
@@ -141,25 +156,28 @@ useSeo({
       </div>
     </section>
 
-    <!-- 演示视频：点击后才加载；切换语言时用 key 重建播放器，换成对应语言的文件 -->
-    <section v-if="product.video" class="container-x py-12">
+    <!-- 演示视频：点击后才加载；切换语言时用 key 重建播放器，换成对应语言的文件。新的在前，旧的小一号并写明版本 -->
+    <section v-if="product.videos?.length" class="container-x py-12">
       <h2 class="h-section">{{ t('product.video') }}</h2>
-      <p class="mt-2 max-w-3xl text-sm text-muted">{{ tr(product.video.desc) }}</p>
-      <div class="card mt-6 overflow-hidden">
-        <video
-          :key="tr(product.video.src)"
-          class="block aspect-video w-full bg-black"
-          controls
-          playsinline
-          preload="none"
-          :poster="tr(product.video.poster)"
-          :aria-label="tr(product.video.title)"
-          @loadedmetadata="showCaptions"
-        >
-          <source :src="tr(product.video.src)" type="video/mp4" />
-          <track v-if="product.video.captions" kind="subtitles" srclang="en" label="English" :src="product.video.captions" />
-          <a :href="tr(product.video.src)">{{ tr(product.video.title) }}</a>
-        </video>
+      <div v-for="(v, i) in product.videos" :key="v.src.zh" :class="{ 'mt-12 max-w-3xl': i > 0 }">
+        <h3 v-if="v.heading" class="text-lg font-semibold">{{ tr(v.heading) }}</h3>
+        <p class="mt-2 max-w-3xl text-sm text-muted">{{ tr(v.desc) }}</p>
+        <div class="card mt-6 overflow-hidden">
+          <video
+            :key="tr(v.src)"
+            class="block aspect-video w-full bg-black"
+            controls
+            playsinline
+            preload="none"
+            :poster="tr(v.poster)"
+            :aria-label="tr(v.title)"
+            @loadedmetadata="showCaptions($event, v)"
+          >
+            <source :src="tr(v.src)" type="video/mp4" />
+            <track v-for="c in captionsOf(v)" :key="c.src" kind="subtitles" :srclang="c.lang" :label="captionLabels[c.lang]" :src="c.src" />
+            <a :href="tr(v.src)">{{ tr(v.title) }}</a>
+          </video>
+        </div>
       </div>
     </section>
 

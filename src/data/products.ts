@@ -1,3 +1,4 @@
+import githubData from './github.json'
 import releaseData from './releases.json'
 import repos from './repos.json'
 
@@ -12,6 +13,20 @@ export type Openness = 'open' | 'partial' | 'closed'
 export interface Feature {
   title: L
   desc: L
+}
+
+export interface Video {
+  /** 每种语言一个文件，界面与配音都是对应语言。只有中文配音时两边填同一个文件，并给出英文字幕 */
+  src: L
+  poster: L
+  /** 各语言的字幕文件 */
+  captions?: Partial<L>
+  /** 旧视频的小标题：写明是哪个版本之前的 */
+  heading?: L
+  title: L
+  desc: L
+  duration: L
+  uploaded: string
 }
 
 export interface Product {
@@ -36,14 +51,18 @@ export interface Product {
   quickstart?: { title: L; lang: string; code: string }
   /** src 可按语言给两张图（界面本身支持多语言时） */
   gallery: { src: string | L; alt: L; phone?: boolean }[]
-  /** 演示视频：每种语言一个文件，界面与配音都是对应语言。只有中文配音时两边填同一个文件，并给出英文字幕 captions */
-  video?: { src: L; poster: L; captions?: string; title: L; desc: L; duration: L; uploaded: string }
+  /** 演示视频，新的在前 */
+  videos?: Video[]
   notes: L[]
   license: L
   links: { label: L; href: string; primary?: boolean }[]
   /** 公开仓库与最近的 release，由 scripts/sync-releases.mjs 生成 */
   repo?: string
   releases?: Release[]
+  /** 公开仓库的 star 数，来源同上 */
+  stars?: number
+  /** 所有版本从 GitHub Release 下载的次数之和，由 scripts/sync-releases.mjs 生成 */
+  downloads?: number
 }
 
 export interface ReleaseSection {
@@ -432,8 +451,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       en: 'Replicate your Windows dev environment with one command',
     },
     summary: {
-      zh: '在新电脑上还原应用和配置。两台电脑配对后，可以共享剪贴板、文件、键盘和鼠标，桌宠也会跟着你走。还有终端、FTP / SFTP、Cloudflare DDNS、磁盘清理和系统监控。经典与清透两套界面随时切换。',
-      en: 'Restore your apps and settings on a new PC. Pair two PCs to share the clipboard, files, one keyboard and mouse, and a desktop pet that follows you. There’s also a terminal, FTP / SFTP, Cloudflare DDNS, disk cleanup and system monitoring. Switch between the Classic and Clear looks at any time.',
+      zh: '在新电脑上还原应用和配置。两台电脑配对后，可以共享剪贴板、文件、键盘和鼠标，桌宠也会跟着你走。还有终端、FTP / SFTP、Cloudflare DDNS、磁盘清理和系统监控。经典与清透两套界面在 v2.1.0 都换了新样子，随时切换。',
+      en: 'Restore your apps and settings on a new PC. Pair two PCs to share the clipboard, files, one keyboard and mouse, and a desktop pet that follows you. There’s also a terminal, FTP / SFTP, Cloudflare DDNS, disk cleanup and system monitoring. The Classic and Clear looks are both redesigned in v2.1.0, and you can switch at any time.',
     },
     status: {
       label: { zh: '稳定 · 免费社区版', en: 'Stable · free Community edition' },
@@ -450,8 +469,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '软件安装中心', en: 'Software Install Center' },
         desc: {
-          zh: '358 个软件、15 个分类，支持 winget、便携包、git、conda、VS Code 扩展、GitHub Release 等安装方式；失败的可以单独重试，中断后可以接着装。卸载只删这个软件自己的文件，要删的配置先列给你看。',
-          en: '358 packages in 15 categories across winget, portable, git, conda, VS Code extensions and GitHub releases. Retry a single failed item, or continue after an interruption. Uninstalling deletes only that program’s own files and lists the settings it would remove first.',
+          zh: '358 个软件、15 个分类，支持 winget、便携包、git、conda、VS Code 扩展、GitHub Release 等安装方式；搜“剪视频”这样的日常说法也能找到软件，勾选可更新的软件会一起更新。失败的可以单独重试，中断后可以接着装。卸载只删这个软件自己的文件，要删的配置先列给你看。',
+          en: '358 packages in 15 categories across winget, portable, git, conda, VS Code extensions and GitHub releases. Search in everyday words such as “edit video”, and tick programs with an update to update them in the same run. Retry a single failed item, or continue after an interruption. Uninstalling deletes only that program’s own files and lists the settings it would remove first.',
         },
       },
       {
@@ -464,8 +483,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '我的设备', en: 'My devices' },
         desc: {
-          zh: '在同一局域网内用六位码配对一次，之后自动重连。鼠标推过屏幕边缘就能操作另一台，键盘跟着走；剪贴板、文件和文件夹在两台之间直接传，断线后接着传。桌宠跟着你走，也能抓着它拖过去。一台放歌，另一台的桌宠跟着跳舞。你还可以让另一台实时显示你打的字，这项默认关闭，两边都同意才生效。每项单独开关，连接经过加密。社区版最多连接两台电脑（含本机）。',
-          en: 'Pair once on the same local network with a six-digit code, and your PCs reconnect on their own. Push the pointer past the edge of the screen to use the other PC, keyboard included. Copied text, images, files and folders go straight from one to the other, and an interrupted transfer picks up where it stopped. Your pet follows you, or you can drag it across. Play music on one PC and the pet on the other dances along. You can also show what you type on the other PC as you type it; this is off by default and needs a yes on both. Every feature has its own switch, and the connection is encrypted. The Community edition supports two PCs, including this one.',
+          zh: '在同一局域网内用六位码配对一次，之后自动重连。把屏幕拖成桌上的样子，鼠标推过屏幕边缘就能操作另一台，键盘跟着走；剪贴板、文件和文件夹在两台之间直接传，断线后接着传。桌宠跟着你走，也能抓着它拖过去。一台放歌，另一台的桌宠跟着跳舞。你还可以让另一台实时显示你打的字，这项默认关闭，两边都同意才生效。每项单独开关，连接经过加密。社区版最多连接两台电脑（含本机）。',
+          en: 'Pair once on the same local network with a six-digit code, and your PCs reconnect on their own. Drag the screens to match your desk, then push the pointer past the edge to use the other PC, keyboard included. Copied text, images, files and folders go straight from one to the other, and an interrupted transfer picks up where it stopped. Your pet follows you, or you can drag it across. Play music on one PC and the pet on the other dances along. You can also show what you type on the other PC as you type it; this is off by default and needs a yes on both. Every feature has its own switch, and the connection is encrypted. The Community edition supports two PCs, including this one.',
         },
       },
       {
@@ -485,15 +504,15 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: 'SFTP / FTP 传输', en: 'SFTP / FTP transfers' },
         desc: {
-          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆。大文件支持断点续传，同名文件可以逐个比较。内置 FTP / FTPS 服务端，每个用户可以挂载多个文件夹。',
-          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS. Group or clone saved connections. Resume large transfers and compare files with the same name one by one. The built-in FTP / FTPS server can share several folders per user.',
+          zh: '双栏客户端支持 SFTP（密码或私钥，首次连接确认主机密钥）和 FTP / FTPS，已保存的连接可分组、克隆。大文件支持断点续传，同名文件可以逐个比较。内置 FTP / FTPS 服务端，每个用户可以挂载多个文件夹，配置改完就保存，填错的地方当场提示。',
+          en: 'A dual-pane client for SFTP (password or private key, with host-key confirmation) and FTP / FTPS. Group or clone saved connections. Resume large transfers and compare files with the same name one by one. The built-in FTP / FTPS server can share several folders per user; its settings save as you change them, and mistakes are pointed out right away.',
         },
       },
       {
         title: { zh: '系统概览与维护', en: 'System overview and maintenance' },
         desc: {
-          zh: '进程树、服务与启动项管理，NVMe / SATA / USB 的 SMART 健康度，SFC / DISM / chkdsk 可以先检查再修复，另有事件日志摘要。改环境变量和启动项都可以撤销。',
-          en: 'Process tree, service and startup managers, SMART health for NVMe / SATA / USB drives, and SFC / DISM / chkdsk that can check before they repair, with an event-log digest. Changes to environment variables and startup items can be undone.',
+          zh: '处理器、显卡、内存、功耗和每个磁盘都能点开看型号、温度和占用最高的程序。另有进程树、服务与启动项管理，NVMe / SATA / USB 的 SMART 健康度，SFC / DISM / chkdsk 可以先检查再修复，另有事件日志摘要。改环境变量和启动项都可以撤销。',
+          en: 'Open the processor, graphics, memory, power or any disk to see its model, temperature and the programs using it most. There’s also a process tree, service and startup managers, SMART health for NVMe / SATA / USB drives, and SFC / DISM / chkdsk that can check before they repair, with an event-log digest. Changes to environment variables and startup items can be undone.',
         },
       },
       {
@@ -506,8 +525,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '开发与批量部署', en: 'Development and rollouts' },
         desc: {
-          zh: '批量部署（实验性）：把勾选的 winget 软件装到同一网络里的多台电脑。另有 WSL 管理、可回滚的注册表调整、Hosts 映射、Cloudflare DDNS、离线部署包和 winget configure DSC 导出。',
-          en: 'Fleet deploy (experimental): install the winget software you ticked on several computers in your network. Plus a WSL manager, reversible registry tweaks, hosts mapping, Cloudflare DDNS, offline packages and winget configure DSC export.',
+          zh: '批量部署（实验性）：把勾选的 winget 软件装到同一网络里的多台电脑。另有 WSL 管理（也能卸载 WSL）、可回滚的注册表调整、Hosts 映射、Cloudflare DDNS、离线部署包和 winget configure DSC 导出。',
+          en: 'Fleet deploy (experimental): install the winget software you ticked on several computers in your network. Plus a WSL manager that can also uninstall WSL, reversible registry tweaks, hosts mapping, Cloudflare DDNS, offline packages and winget configure DSC export.',
         },
       },
       {
@@ -520,15 +539,15 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: '按用途显示功能', en: 'Shows what you need' },
         desc: {
-          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；另有打字测速、快速启动和 Ctrl+K 全局搜索等日常工具。',
-          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. A typing test, quick launch and Ctrl+K search are there for every day.',
+          zh: '日常使用、系统维护、开发与运维三个级别，只显示用得上的页面；侧栏按用途分组，顶部是你的头像和昵称（只存在本机）。按 Ctrl+K 搜页面、软件和设置，“C 盘满了”这样的说法也懂。',
+          en: 'Three usage levels show only the pages you need: everyday use, system maintenance, development and operations. The sidebar is grouped by task, with your picture and nickname on top (kept on this PC only). Press Ctrl+K to find pages, apps and settings, in everyday words too.',
         },
       },
       {
         title: { zh: '两套界面', en: 'Two looks' },
         desc: {
-          zh: '经典界面和全新的清透界面（玻璃侧栏、大圆角、胶囊按钮）功能完全相同，在设置里点一下就能切换；都支持浅色与深色，也能在触屏上用手指操作。',
-          en: 'The classic look and the new Clear look (glass sidebar, round corners, pill buttons) do exactly the same things; switch in Settings with one click. Both come in light and dark and work with touch.',
+          zh: '经典参考 Windows 11 的“设置”，清透参考苹果的 macOS，v2.1.0 把两套都重新做了一遍：话更少，按钮更少。功能完全相同，在设置里点一下就能切换；都支持浅色与深色，也能在触屏上用手指操作。',
+          en: 'Classic follows the Windows 11 Settings app, Clear follows macOS. Both were redone in v2.1.0 with fewer words and fewer buttons. They do exactly the same things; switch in Settings with one click. Both come in light and dark and work with touch.',
         },
       },
       {
@@ -541,8 +560,8 @@ curl https://sso.owoserver.com/tenants/<slug>/.well-known/openid-configuration`,
       {
         title: { zh: 'AI 额度', en: 'AI quotas' },
         desc: {
-          zh: '集中查看 Claude Code、Codex、DeepSeek、Kimi、OpenRouter 和 Antigravity 的剩余额度。安装官方命令行工具 agy 并登录后，就能查看 Antigravity 的套餐，以及 Gemini 和 Claude/GPT 两组模型各自的 5 小时和每周剩余额度。快用完时可以让桌宠提醒你（默认关闭）。查询时不读取 Antigravity、Claude Code 或 Codex 的登录凭据，也不改动 agy 的设置。',
-          en: 'Check remaining quotas for Claude Code, Codex, DeepSeek, Kimi, OpenRouter and Antigravity in one place. Install the official agy command-line tool and sign in to see your Antigravity plan and the remaining five-hour and weekly quotas for Gemini and Claude/GPT. Your pet can warn you when you’re running low (off by default). Quota checks leave agy settings alone and never read Antigravity, Claude Code or Codex sign-in credentials.',
+          zh: '集中查看 Claude Code、Codex、DeepSeek、Kimi、OpenRouter 和 Antigravity 的剩余额度，账号按服务分组，可以搜索。安装官方命令行工具 agy 并登录后，就能查看 Antigravity 的套餐，以及 Gemini 和 Claude/GPT 两组模型各自的 5 小时和每周剩余额度。快用完时可以让桌宠提醒你（默认关闭）。查询时不读取 Antigravity、Claude Code 或 Codex 的登录凭据，也不改动 agy 的设置。',
+          en: 'Check remaining quotas for Claude Code, Codex, DeepSeek, Kimi, OpenRouter and Antigravity in one place, grouped by service and searchable. Install the official agy command-line tool and sign in to see your Antigravity plan and the remaining five-hour and weekly quotas for Gemini and Claude/GPT. Your pet can warn you when you’re running low (off by default). Quota checks leave agy settings alone and never read Antigravity, Claude Code or Codex sign-in credentials.',
         },
       },
     ],
@@ -556,58 +575,78 @@ owodeploy plan       # 预览将要执行的变更
 owodeploy apply      # 执行安装与配置`,
     },
     gallery: [
+      // 与软件仓库 assets/images 里的截图相同：清透界面，演示数据
       {
         src: { zh: asset('img/deployer/install-center-zh.webp'), en: asset('img/deployer/install-center-en.webp') },
-        alt: { zh: '软件安装中心（清透界面，演示数据）', en: 'Install Center (Clear look, demo data)' },
+        alt: { zh: '软件安装中心：勾好软件，右上角写着要装几项（演示数据）', en: 'Install Center: tick your apps, and the button shows how many (demo data)' },
       },
       {
         src: { zh: asset('img/deployer/backup-zh.webp'), en: asset('img/deployer/backup-en.webp') },
-        alt: { zh: '备份与恢复：勾选要带走的设置（演示数据）', en: 'Backup and restore: tick what to take along (demo data)' },
-      },
-      {
-        src: { zh: asset('img/deployer/fleet-zh.webp'), en: asset('img/deployer/fleet-en.webp') },
-        alt: { zh: '批量部署（实验性）：从一台电脑给多台装软件（演示数据）', en: 'Fleet deploy (experimental): install on several PCs from one (demo data)' },
-      },
-      {
-        src: { zh: asset('img/deployer/pet-house-zh.webp'), en: asset('img/deployer/pet-house-en.webp') },
-        alt: { zh: '宠物小窝：每只宠物都有自己的家，装饰慢慢变多（演示数据）', en: 'Pet House: every pet has a home that slowly fills with decorations (demo data)' },
+        alt: { zh: '备份与恢复：选好要带走的设置（演示数据）', en: 'Backup and restore: choose the settings to take along (demo data)' },
       },
       {
         src: { zh: asset('img/deployer/my-devices-zh.webp'), en: asset('img/deployer/my-devices-en.webp') },
-        alt: { zh: '我的设备：两台电脑共享剪贴板、文件和桌宠（演示数据）', en: 'My devices: share the clipboard, files and your pet between two PCs (demo data)' },
+        alt: { zh: '我的设备：两台电脑已连接，屏幕摆成桌上的样子（演示数据）', en: 'My devices: two PCs connected, screens arranged like on the desk (demo data)' },
       },
       {
-        src: { zh: asset('img/deployer/sftp-zh.webp'), en: asset('img/deployer/sftp-en.webp') },
-        alt: { zh: '连接服务器：SFTP 与分组管理（演示数据）', en: 'Connecting: SFTP and grouped connections (demo data)' },
-      },
-      {
-        src: { zh: asset('img/deployer/appearance-dark-zh.webp'), en: asset('img/deployer/appearance-dark-en.webp') },
-        alt: { zh: '两套界面随时切换，图为清透界面的深色外观', en: 'Switch between the two looks; shown here: Clear, dark' },
+        src: { zh: asset('img/deployer/pet-house-zh.webp'), en: asset('img/deployer/pet-house-en.webp') },
+        alt: { zh: '宠物小窝：虎皮鹦鹉和它的大鸟笼（演示数据）', en: 'Pet House: the budgie and its big cage (demo data)' },
       },
       {
         src: { zh: asset('img/deployer/ftp-zh.webp'), en: asset('img/deployer/ftp-en.webp') },
-        alt: { zh: '左右两栏传文件，下面是传输队列', en: 'Two panes for sending files, with the transfer queue below' },
+        alt: { zh: 'FTP 传输：左右两栏传文件，下面是传输队列（演示数据）', en: 'FTP transfer: two panes, with the transfer queue below (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/sftp-zh.webp'), en: asset('img/deployer/sftp-en.webp') },
+        alt: { zh: '连接服务器：SFTP 与分组管理（演示数据）', en: 'Connecting to a server: SFTP and grouped connections (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/terminal-zh.webp'), en: asset('img/deployer/terminal-en.webp') },
+        alt: { zh: '终端：多标签，支持 PowerShell、cmd、WSL 和 ssh（演示数据）', en: 'Terminal: several tabs with PowerShell, cmd, WSL and ssh (demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/desktop-pet-zh.webp'), en: asset('img/deployer/desktop-pet-en.webp') },
+        alt: { zh: '打字测速，桌宠跟着你敲键盘（演示数据）', en: 'Typing test, with the pet tapping along (demo data)' },
       },
       {
         src: { zh: asset('img/deployer/disk-cleanup-zh.webp'), en: asset('img/deployer/disk-cleanup-en.webp') },
-        alt: { zh: '磁盘清理：项目构建产物（深色）', en: 'Disk cleanup: project build output (dark)' },
+        alt: { zh: '磁盘清理：项目构建产物（深色，演示数据）', en: 'Disk cleanup: project build output (dark, demo data)' },
+      },
+      {
+        src: { zh: asset('img/deployer/network-tools-zh.webp'), en: asset('img/deployer/network-tools-en.webp') },
+        alt: { zh: '网络工具：Ping 测试（深色，演示数据）', en: 'Network tools: ping test (dark, demo data)' },
       },
     ],
-    video: {
-      src: { zh: asset('video/deployer-zh.mp4'), en: asset('video/deployer-en.mp4') },
-      poster: { zh: asset('video/deployer-zh.jpg'), en: asset('video/deployer-en.jpg') },
-      title: { zh: '我，做了个装机神器：OwO! Win Deployer v1.8.0 功能演示', en: 'I built an app that installs 357 apps for you: OwO! Win Deployer v1.8.0' },
-      desc: {
-        zh: '先用半分钟看它解决什么问题，再从普通用户、部署人员和运维人员三个角度看完整功能。画面是 v1.8.0 的清透界面，使用演示数据。',
-        en: 'Half a minute on the problem it solves, then the full walkthrough for everyday users, deployment engineers and ops people. Shows the Clear look of v1.8.0 with demo data.',
+    videos: [
+      {
+        src: { zh: asset('video/deployer-v2-zh.mp4'), en: asset('video/deployer-v2-en.mp4') },
+        poster: { zh: asset('video/deployer-v2-zh.jpg'), en: asset('video/deployer-v2-en.jpg') },
+        captions: { zh: asset('video/deployer-v2-zh.vtt'), en: asset('video/deployer-v2-en.vtt') },
+        title: { zh: '换了新电脑，还是你那台：OwO! Win Deployer v2.1.0', en: 'New PC. Still yours. OwO! Win Deployer v2.1.0' },
+        desc: {
+          zh: '89 秒看完 v2.1.0：装软件、搬设置、两台电脑一起用。安装过程在虚拟机里实录，经过快放和剪辑；键鼠共享和桌宠那一段是动画演示。',
+          en: 'v2.1.0 in 89 seconds: install your apps, bring your settings, use two PCs as one. The installation was recorded in a virtual machine, sped up and cut; the part with the shared mouse and the pet is an animation.',
+        },
+        duration: { zh: 'PT1M29S', en: 'PT1M29S' },
+        uploaded: '2026-12-29',
       },
-      duration: { zh: 'PT6M48S', en: 'PT5M51S' },
-      uploaded: '2026-12-24',
-    },
+      {
+        src: { zh: asset('video/deployer-zh.mp4'), en: asset('video/deployer-en.mp4') },
+        poster: { zh: asset('video/deployer-zh.jpg'), en: asset('video/deployer-en.jpg') },
+        heading: { zh: 'v2.1.0 之前的介绍（画面为 v1.8.0）', en: 'Before v2.1.0 (shows v1.8.0)' },
+        title: { zh: '我，做了个装机神器：OwO! Win Deployer v1.8.0 功能演示', en: 'I built an app that installs 357 apps for you: OwO! Win Deployer v1.8.0' },
+        desc: {
+          zh: '先用半分钟看它解决什么问题，再从普通用户、部署人员和运维人员三个角度看完整功能。画面是 v1.8.0 的清透界面，使用演示数据。',
+          en: 'Half a minute on the problem it solves, then the full walkthrough for everyday users, deployment engineers and ops people. Shows the Clear look of v1.8.0 with demo data.',
+        },
+        duration: { zh: 'PT6M48S', en: 'PT5M51S' },
+        uploaded: '2026-12-24',
+      },
+    ],
     notes: [
       {
-        zh: 'v1.8.0 及更早版本卸载软件时，选“同时删除配置”可能删掉不相关的文件。请升级到 v2.0.0。升级前不要选删除配置，也不要清理残留。',
-        en: 'In v1.8.0 and earlier, uninstalling a program and deleting its settings too could remove unrelated files. Please update to v2.0.0. Until then, avoid deleting settings or cleaning up leftovers.',
+        zh: 'v1.8.0 及更早版本卸载软件时，选“同时删除配置”可能删掉不相关的文件。请升级到最新版。升级前不要选删除配置，也不要清理残留。',
+        en: 'In v1.8.0 and earlier, uninstalling a program and deleting its settings too could remove unrelated files. Please update to the latest version. Until then, avoid deleting settings or cleaning up leftovers.',
       },
       {
         zh: '批量部署是实验性功能，还没有在多台设备上做过集群测试，请先在不重要的电脑上试用。',
@@ -618,8 +657,8 @@ owodeploy apply      # 执行安装与配置`,
         en: 'There is only the free Community edition for now. It includes every feature, and there is no separate paid version.',
       },
       {
-        zh: '从 v1.12.0 或更早版本升级、并且用过剪贴板同步的，请把两台电脑都升到 v2.0.0，在「我的设备」重新配对一次，再在两边开启剪贴板共享。',
-        en: 'Used clipboard sync in v1.12.0 or earlier? Update both PCs to v2.0.0, pair them again in My devices, then turn on clipboard sharing on both.',
+        zh: '从 v1.12.0 或更早版本升级、并且用过剪贴板同步的，请把两台电脑都升到最新版，在「我的设备」重新配对一次，再在两边开启剪贴板共享。',
+        en: 'Used clipboard sync in v1.12.0 or earlier? Update both PCs to the latest version, pair them again in My devices, then turn on clipboard sharing on both.',
       },
     ],
     license: {
@@ -879,18 +918,20 @@ sudo owohostctl url`,
         alt: { zh: '深色外观（示例数据）', en: 'Dark appearance (sample data)' },
       },
     ],
-    video: {
-      src: { zh: asset('video/host-zh.mp4'), en: asset('video/host-zh.mp4') },
-      poster: { zh: asset('video/host-zh.jpg'), en: asset('video/host-zh.jpg') },
-      captions: asset('video/host-en.vtt'),
-      title: { zh: '85 秒看完 OwO! Host', en: 'OwO! Host in 85 seconds' },
-      desc: {
-        zh: '人都躺下了，虚拟机没开？手机上点一下就行。画面是 v0.22.0 的真实界面，数据是示例。虚拟机功能需要 VMware Workstation。',
-        en: 'Already in bed and the VM is off? One tap on your phone. Shows the real v0.22.0 interface with sample data, with Chinese voice-over and English subtitles. VM features need VMware Workstation.',
+    videos: [
+      {
+        src: { zh: asset('video/host-zh.mp4'), en: asset('video/host-zh.mp4') },
+        poster: { zh: asset('video/host-zh.jpg'), en: asset('video/host-zh.jpg') },
+        captions: { en: asset('video/host-en.vtt') },
+        title: { zh: '85 秒看完 OwO! Host', en: 'OwO! Host in 85 seconds' },
+        desc: {
+          zh: '人都躺下了，虚拟机没开？手机上点一下就行。画面是 v0.22.0 的真实界面，数据是示例。虚拟机功能需要 VMware Workstation。',
+          en: 'Already in bed and the VM is off? One tap on your phone. Shows the real v0.22.0 interface with sample data, with Chinese voice-over and English subtitles. VM features need VMware Workstation.',
+        },
+        duration: { zh: 'PT1M25S', en: 'PT1M25S' },
+        uploaded: '2026-12-29',
       },
-      duration: { zh: 'PT1M25S', en: 'PT1M25S' },
-      uploaded: '2026-12-29',
-    },
+    ],
     notes: [
       {
         zh: '只在局域网里使用。面板不会监听公网地址，在局域网上强制使用 HTTPS（自签证书）；登录前要先打开带随机入口的地址。',
@@ -1006,17 +1047,19 @@ sudo owohostctl url`,
       { src: asset('img/agent/board.webp'), alt: { zh: '看板：对话和待办自动变成卡片（演示数据）', en: 'The board: conversations and to-dos become cards (demo data)' } },
       { src: asset('img/agent/task.webp'), alt: { zh: '派任务：看过改动再采用（演示数据）', en: 'Tasks: look at the changes before you accept them (demo data)' } },
     ],
-    video: {
-      src: { zh: asset('video/agent-zh.mp4'), en: asset('video/agent-en.mp4') },
-      poster: { zh: asset('video/agent-zh.jpg'), en: asset('video/agent-en.jpg') },
-      title: { zh: '72 秒看完 OwO! Git Agent', en: 'OwO! Git Agent in 72 seconds' },
-      desc: {
-        zh: 'AI 要执行 git reset --hard，先拦下来，看清会丢什么再决定。画面是 v1.0.0 的真实界面，项目和对话是演示数据。',
-        en: 'An agent is about to run git reset --hard. It is held back until you have seen what would be lost. Shows the real v1.0.0 interface with demo data.',
+    videos: [
+      {
+        src: { zh: asset('video/agent-zh.mp4'), en: asset('video/agent-en.mp4') },
+        poster: { zh: asset('video/agent-zh.jpg'), en: asset('video/agent-en.jpg') },
+        title: { zh: '72 秒看完 OwO! Git Agent', en: 'OwO! Git Agent in 72 seconds' },
+        desc: {
+          zh: 'AI 要执行 git reset --hard，先拦下来，看清会丢什么再决定。画面是 v1.0.0 的真实界面，项目和对话是演示数据。',
+          en: 'An agent is about to run git reset --hard. It is held back until you have seen what would be lost. Shows the real v1.0.0 interface with demo data.',
+        },
+        duration: { zh: 'PT1M12S', en: 'PT1M12S' },
+        uploaded: '2026-12-28',
       },
-      duration: { zh: 'PT1M12S', en: 'PT1M12S' },
-      uploaded: '2026-12-28',
-    },
+    ],
     notes: [
       {
         zh: 'Windows 第一次打开时会提醒来源不明，因为程序还没有买系统认可的签名，点“更多信息 → 仍要运行”。',
@@ -1053,7 +1096,8 @@ export const products: Product[] = catalog.map((p) => {
   const releases = (releaseData as Partial<Record<Product['id'], Release[]>>)[p.id]
   if (!releases?.length) return p
   const quickstart = p.quickstart && { ...p.quickstart, code: p.quickstart.code.replace(/\{tag\}/g, releases[0].tag) }
-  return { ...p, quickstart, repo: (repos as Partial<Record<Product['id'], string>>)[p.id], releases, version: releases[0].tag, released: releases[0].date }
+  const counts = (githubData as Partial<Record<Product['id'], { stars: number; downloads?: number }>>)[p.id]
+  return { ...p, quickstart, ...counts, repo: (repos as Partial<Record<Product['id'], string>>)[p.id], releases, version: releases[0].tag, released: releases[0].date }
 })
 
 export const getProduct = (id: string) => products.find((p) => p.id === id)

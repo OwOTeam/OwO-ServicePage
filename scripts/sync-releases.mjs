@@ -1,4 +1,5 @@
-// 从 GitHub Release 获取公开仓库的版本与更新日志，写入 src/data/releases.json。
+// 从 GitHub Release 获取公开仓库的版本与更新日志，写入 src/data/releases.json；
+// 各仓库的 star 数，以及要显示的累计下载次数，写入 src/data/github.json。
 // 仓库清单在 src/data/repos.json；闭源产品不在其中。
 // 某个仓库获取失败时沿用已有数据并给出警告，不让构建失败：先用线上正在展示的，再用仓库里的快照。
 // 快照可能比线上旧，直接用它会让官网退回旧版本。
@@ -10,6 +11,10 @@ const path = (p) => fileURLToPath(new URL(`../src/data/${p}`, import.meta.url))
 /** 每个产品保留的版本数、每个分类保留的条目数（其余只给出数量，完整内容在 GitHub） */
 const KEEP_RELEASES = 3
 const KEEP_ITEMS = 6
+/** 页面上显示累计下载量的产品 */
+const COUNT_DOWNLOADS = ['deployer']
+/** 只数安装包，不数校验和之类的附件 */
+const PACKAGE = /\.(zip|exe|msi)$/i
 /** 作者按本地日期写更新日志，按 UTC 会差一天 */
 const TIME_ZONE = 'Europe/Berlin'
 
@@ -92,19 +97,39 @@ export function pickReleases(list) {
     .map((r) => ({ tag: r.tag_name, date: day(r.published_at), url: r.html_url, ...parseNotes(r.body) }))
 }
 
-async function fetchReleases(repo) {
+/** 所有已发布版本（含预览版）的安装包下载次数之和 */
+export function countDownloads(list) {
+  return list
+    .filter((r) => !r.draft)
+    .flatMap((r) => r.assets ?? [])
+    .filter((a) => PACKAGE.test(a.name))
+    .reduce((sum, a) => sum + a.download_count, 0)
+}
+
+async function github(url) {
   const token = process.env.GITHUB_TOKEN
-  const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, {
+  const res = await fetch(`https://api.github.com/repos/${url}`, {
     headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     signal: AbortSignal.timeout(20_000),
   })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const releases = pickReleases(await res.json())
-  if (!releases.length) throw new Error('no published release')
-  return releases
+  return res.json()
 }
 
-const LIVE = 'https://service.owoserver.com/releases.json'
+/** 全部版本，每页 100 个 */
+async function fetchReleases(repo) {
+  const list = []
+  for (let page = 1; ; page++) {
+    const batch = await github(`${repo}/releases?per_page=100&page=${page}`)
+    list.push(...batch)
+    if (batch.length < 100) break
+  }
+  const releases = pickReleases(list)
+  if (!releases.length) throw new Error('no published release')
+  return { releases, downloads: countDownloads(list), stars: (await github(repo)).stargazers_count }
+}
+
+const LIVE = 'https://service.owoserver.com'
 
 /** 线上与快照中较新的一份 */
 export function newerOf(live, snapshot) {
@@ -113,9 +138,9 @@ export function newerOf(live, snapshot) {
   return compareTags(live[0].tag, snapshot[0].tag) >= 0 ? live : snapshot
 }
 
-async function fetchLive() {
+async function fetchLive(file) {
   try {
-    const res = await fetch(LIVE, { signal: AbortSignal.timeout(20_000) })
+    const res = await fetch(`${LIVE}/${file}`, { signal: AbortSignal.timeout(20_000) })
     return res.ok ? await res.json() : {}
   } catch {
     return {}
@@ -123,27 +148,39 @@ async function fetchLive() {
 }
 
 export async function sync() {
-  const repos = JSON.parse(readFileSync(path('repos.json'), 'utf8'))
-  let previous = {}
-  try {
-    previous = JSON.parse(readFileSync(path('releases.json'), 'utf8'))
-  } catch {
-    /* 首次运行还没有快照 */
+  const read = (file) => {
+    try {
+      return JSON.parse(readFileSync(path(file), 'utf8'))
+    } catch {
+      return {} // 首次运行还没有快照
+    }
   }
+  const repos = JSON.parse(readFileSync(path('repos.json'), 'utf8'))
+  const previous = read('releases.json')
+  const previousCounts = read('github.json')
   const next = {}
+  const counts = {}
   let live
+  let liveCounts
   for (const [id, repo] of Object.entries(repos)) {
     try {
-      next[id] = await fetchReleases(repo)
+      const found = await fetchReleases(repo)
+      next[id] = found.releases
+      counts[id] = { stars: found.stars, ...(COUNT_DOWNLOADS.includes(id) ? { downloads: found.downloads } : {}) }
       console.log(`${id}: ${next[id][0].tag} (${next[id][0].date})`)
     } catch (e) {
-      live ??= await fetchLive()
+      live ??= await fetchLive('releases.json')
       next[id] = newerOf(live[id], previous[id])
       if (!next[id]) throw new Error(`${id}: ${e.message}, and there is no earlier data to fall back on`)
+      // 线上的每小时更新，比快照新
+      liveCounts ??= await fetchLive('github.json')
+      const known = liveCounts[id] ?? previousCounts[id]
+      if (known) counts[id] = known
       console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'warning: '}${id}: ${e.message}; keeping ${next[id][0].tag}`)
     }
   }
   writeFileSync(path('releases.json'), JSON.stringify(next, null, 2) + '\n')
+  writeFileSync(path('github.json'), JSON.stringify(counts, null, 2) + '\n')
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await sync()

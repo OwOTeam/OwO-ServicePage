@@ -88,6 +88,8 @@ const en: typeof zh = {
     license: 'Licence',
     others: 'More products',
     platform: 'Platform',
+    stars: '{n} GitHub stars',
+    downloads: 'Total downloads · all versions on GitHub',
     version: 'Version',
     copy: 'Copy',
     copied: 'Copied',

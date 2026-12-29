@@ -42,6 +42,7 @@ npm run preview    # 预览构建结果
 1. 开源与部分开源的产品：版本号、日期和更新日志自动来自 GitHub Release，不用手改（见下方“版本自动更新”）。闭源产品仍在 `products.ts` 中手动修改 `version`、`released`。`status` 和功能描述都在 `products.ts` 中修改。
 2. 每个产品的 `openness`（开源 / 闭源）由作者确认：目前 Win Deployer、Host 与 Git Agent（AGPL-3.0）开源；FlightAssistant 为部分开源（中间件闭源，内置 Web 前端开源）；Identity、TravelAI、Recorder 闭源。授权细节只写已确认的事实，不要编造许可证；闭源项目不放 GitHub 仓库链接。
 3. 没有真实截图的产品用 [`src/data/flows.ts`](src/data/flows.ts) 的示意图，不要伪造界面截图。
+4. 演示视频写在 `videos` 里，新的在前。留着旧视频时，用 `heading` 写明它是哪个版本之前的（测试会检查）。
 
 ## 版本自动更新
 
@@ -49,9 +50,11 @@ npm run preview    # 预览构建结果
 
 - 草稿一律忽略；有正式版时只看正式版，没有才用预览版。
 - 只取 Release 说明中第一条分隔线（`---`）之前的分类列表（新增 / 调整 / 修复 / 删除，或 Added / Changed / Fixed / Removed），写着“无”的分类不显示。每类最多显示 6 条，其余链接到 GitHub。
+- 每个公开仓库的 star 数写入 `src/data/github.json`，显示在首页卡片和产品页的标签里。
+- Win Deployer 另外把所有版本（含预览版）的安装包下载次数加起来，写入同一个文件，显示在产品页顶部。要给别的产品也显示，把 id 加进脚本里的 `COUNT_DOWNLOADS`。
 - 获取失败时沿用线上或快照中较新的数据，不影响构建。
 
-安装命令里的 `{tag}` 会换成最新 release 的标签。部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release 有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 只是快照，本地可用 `npm run releases` 刷新。
+安装命令里的 `{tag}` 会换成最新 release 的标签。部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release、star 数或下载量有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 和 `github.json` 只是快照，本地可用 `npm run releases` 刷新。
 
 > 公开仓库连续 60 天没有提交时，GitHub 会停用定时任务，需要到 Actions 页面重新启用。
 
@@ -59,7 +62,7 @@ npm run preview    # 预览构建结果
 
 ```
 src/
-  data/         products.ts（内容）、releases.json（自动生成）、flows.ts（示意图数据）
+  data/         products.ts（内容）、releases.json 和 github.json（自动生成）、flows.ts（示意图数据）
   i18n/         zh.ts、en.ts
   pages/        Home、Product、About、Legal、NotFound
   layouts/      SiteHeader、SiteFooter

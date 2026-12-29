@@ -6,6 +6,7 @@ import { useLocale } from '@/composables/useLocale'
 import ProductMark from '@/components/ui/ProductMark.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
 import OpennessBadge from '@/components/ui/OpennessBadge.vue'
+import StarBadge from '@/components/ui/StarBadge.vue'
 
 const { t } = useI18n()
 const { tr } = useLocale()
@@ -35,6 +36,7 @@ const { tr } = useLocale()
           <div class="flex flex-wrap justify-end gap-2">
             <StatusBadge :product="p" />
             <OpennessBadge :product="p" />
+            <StarBadge :product="p" />
           </div>
         </div>
         <h3 class="relative mt-5 text-xl font-bold tracking-tight">{{ p.name }}</h3>

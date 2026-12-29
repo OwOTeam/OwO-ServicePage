@@ -5,7 +5,7 @@ import { products, timeline, type L } from './products'
 import { flows } from './flows'
 import repos from './repos.json'
 import { parseInline } from './inline'
-import { newerOf, parseNotes, pickReleases } from '../../scripts/sync-releases.mjs'
+import { countDownloads, newerOf, parseNotes, pickReleases } from '../../scripts/sync-releases.mjs'
 import zh from '../i18n/zh'
 import en from '../i18n/en'
 
@@ -66,14 +66,23 @@ describe('products data', () => {
 
   it('every demo video ships its file and poster in both languages', () => {
     for (const p of products) {
-      if (!p.video) continue
-      for (const path of [p.video.src.zh, p.video.src.en, p.video.poster.zh, p.video.poster.en]) {
-        expect(existsSync(`public${path}`), path).toBe(true)
+      for (const v of p.videos ?? []) {
+        const captions = Object.values(v.captions ?? {})
+        for (const path of [v.src.zh, v.src.en, v.poster.zh, v.poster.en, ...captions]) {
+          expect(existsSync(`public${path}`), path).toBe(true)
+        }
+        // 只有一种配音时，必须有英文字幕
+        if (v.src.zh === v.src.en) expect(v.captions?.en, p.id).toBeTruthy()
+        for (const d of [v.duration.zh, v.duration.en]) expect(d, p.id).toMatch(/^PT(\d+M)?(\d+S)?$/)
       }
-      // 只有一种配音时，必须有另一种语言的字幕
-      if (p.video.captions) expect(existsSync(`public${p.video.captions}`), p.id).toBe(true)
-      else expect(p.video.src.zh, p.id).not.toBe(p.video.src.en)
-      for (const d of [p.video.duration.zh, p.video.duration.en]) expect(d, p.id).toMatch(/^PT(\d+M)?(\d+S)?$/)
+    }
+  })
+
+  it('videos are listed newest first, and older ones say which version they show', () => {
+    for (const p of products) {
+      const dates = (p.videos ?? []).map((v) => v.uploaded)
+      expect(dates, p.id).toEqual([...dates].sort().reverse())
+      for (const v of (p.videos ?? []).slice(1)) expect(v.heading?.zh, p.id).toMatch(/v\d/)
     }
   })
 
@@ -140,6 +149,29 @@ describe('releases', () => {
     expect(newerOf(recent, old)).toBe(recent)
     expect(newerOf(old, recent)).toBe(recent)
     expect(newerOf(undefined, old)).toBe(old)
+  })
+
+  it('adds up the packages of every published version, and nothing else', () => {
+    const zip = (n: number) => ({ name: 'app.zip', download_count: n })
+    const list = [
+      release('v2.0.0', { assets: [zip(3), { name: 'app.exe', download_count: 2 }, { name: 'SHA256SUMS.txt', download_count: 50 }] }),
+      release('v1.0.0-rc.1', { prerelease: true, assets: [zip(4)] }),
+      release('v3.0.0', { draft: true, assets: [zip(100)] }),
+      release('v0.9.0'),
+    ]
+    expect(countDownloads(list)).toBe(9)
+  })
+
+  it('every product with a public repository shows its stars', () => {
+    for (const p of products) {
+      if (p.openness === 'closed') expect(p.stars, p.id).toBeUndefined()
+      else expect(Number.isInteger(p.stars), p.id).toBe(true)
+    }
+  })
+
+  it('shows the total downloads of Win Deployer only', () => {
+    expect(products.filter((p) => p.downloads !== undefined).map((p) => p.id)).toEqual(['deployer'])
+    expect(products.find((p) => p.id === 'deployer')!.downloads).toBeGreaterThan(0)
   })
 
   it('reads the change list and leaves out empty sections and download notes', () => {

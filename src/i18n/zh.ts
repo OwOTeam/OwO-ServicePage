@@ -86,6 +86,8 @@ export default {
     license: '许可与授权',
     others: '其他产品',
     platform: '平台',
+    stars: '{n} 个 GitHub star',
+    downloads: '累计下载次数 · GitHub 全部版本',
     version: '版本',
     copy: '复制',
     copied: '已复制',
