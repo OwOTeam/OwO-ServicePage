@@ -69,6 +69,7 @@ export default {
     quickstart: '快速开始',
     gallery: '界面预览',
     video: '演示视频',
+    films: { label: '新版演示，可以左右滑动', prev: '上一部', next: '下一部' },
     changelog: {
       title: '更新日志',
       source: '自动同步自 GitHub Release，按发布时的原文显示。',

@@ -71,6 +71,7 @@ const en: typeof zh = {
     quickstart: 'Quick start',
     gallery: 'Screenshots',
     video: 'Demo video',
+    films: { label: 'Films of the current version, swipe left or right', prev: 'Previous film', next: 'Next film' },
     changelog: {
       title: 'Release notes',
       source: 'Synced from GitHub Releases and shown in the language they were written in.',

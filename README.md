@@ -42,7 +42,7 @@ npm run preview    # 预览构建结果
 1. 开源与部分开源的产品：版本号、日期和更新日志自动来自 GitHub Release，不用手改（见下方“版本自动更新”）。闭源产品仍在 `products.ts` 中手动修改 `version`、`released`。`status` 和功能描述都在 `products.ts` 中修改。
 2. 每个产品的 `openness`（开源 / 闭源）由作者确认：目前 Win Deployer、Host 与 Git Agent（AGPL-3.0）开源；FlightAssistant 为部分开源（中间件闭源，内置 Web 前端开源）；Identity、TravelAI、Recorder 闭源。授权细节只写已确认的事实，不要编造许可证；闭源项目不放 GitHub 仓库链接。
 3. 没有真实截图的产品用 [`src/data/flows.ts`](src/data/flows.ts) 的示意图，不要伪造界面截图。
-4. 演示视频写在 `videos` 里，新的在前。留着旧视频时，用 `heading` 写明它是哪个版本之前的（测试会检查）。
+4. 演示视频写在 `videos` 里，新的在前。介绍当前版本的可以有几部，页面上左右滑动切换，每部用 `label` 写切换按钮上的几个字。留着旧视频时，用 `heading` 写明它是哪个版本之前的，它会排在新片下面（测试会检查）。
 
 ## 版本自动更新
 

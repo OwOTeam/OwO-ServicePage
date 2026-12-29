@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
-import { getProduct, products, type Video } from '@/data/products'
+import { getProduct, products } from '@/data/products'
 import { flows } from '@/data/flows'
 import { SITE_URL } from '@/data/site'
 import { useSeo } from '@/composables/useSeo'
@@ -14,37 +14,24 @@ import StatusBadge from '@/components/ui/StatusBadge.vue'
 import OpennessBadge from '@/components/ui/OpennessBadge.vue'
 import StarBadge from '@/components/ui/StarBadge.vue'
 import CodeBlock from '@/components/ui/CodeBlock.vue'
+import FilmCarousel from '@/components/ui/FilmCarousel.vue'
+import FilmPlayer from '@/components/ui/FilmPlayer.vue'
 import FlowDiagram from '@/components/diagram/FlowDiagram.vue'
 import ReleaseNotes from '@/components/sections/ReleaseNotes.vue'
 import NotFoundPage from './NotFoundPage.vue'
 
 const props = defineProps<{ id: string }>()
 const { t } = useI18n()
-const { tr, locale } = useLocale()
+const { tr } = useLocale()
 
 const product = computed(() => getProduct(props.id))
 const downloads = useDownloads(() => product.value)
 const flow = computed(() => (product.value ? flows[product.value.id] : undefined))
 const others = computed(() => products.filter((p) => p.id !== props.id))
 
-const captionLabels = { zh: '中文', en: 'English' } as const
-const oneVoice = (v: Video) => v.src.zh === v.src.en
-
-// 每种语言各有配音时，只给当前语言的字幕；两种语言共用一个文件时，有的字幕都给
-function captionsOf(v: Video) {
-  const langs = oneVoice(v) ? (['zh', 'en'] as const) : [locale.value]
-  return langs.flatMap((lang) => {
-    const src = v.captions?.[lang]
-    return src ? [{ lang, src }] : []
-  })
-}
-
-// 只有中文配音的视频，画面里已有中文字幕；英文访客播放时自动打开英文字幕
-function showCaptions(event: Event, v: Video) {
-  if (!oneVoice(v) || locale.value !== 'en') return
-  const track = Array.from((event.target as HTMLVideoElement).textTracks).find((t) => t.language === 'en')
-  if (track) track.mode = 'showing'
-}
+// 没有 heading 的是介绍当前版本的新片；有几部就左右滑动，旧的跟在下面
+const films = computed(() => product.value?.videos?.filter((v) => !v.heading) ?? [])
+const earlier = computed(() => product.value?.videos?.filter((v) => v.heading) ?? [])
 
 useHead({ title: () => product.value?.name ?? '404' })
 const meta = {
@@ -158,28 +145,18 @@ useSeo({
       </div>
     </section>
 
-    <!-- 演示视频：点击后才加载；切换语言时用 key 重建播放器，换成对应语言的文件。新的在前，旧的小一号并写明版本 -->
+    <!-- 演示视频：新片左右滑动，旧的在下面，小一号并写明版本 -->
     <section v-if="product.videos?.length" class="container-x py-12">
       <h2 class="h-section">{{ t('product.video') }}</h2>
-      <div v-for="(v, i) in product.videos" :key="v.src.zh" :class="{ 'mt-12 max-w-3xl': i > 0 }">
-        <h3 v-if="v.heading" class="text-lg font-semibold">{{ tr(v.heading) }}</h3>
+      <FilmCarousel v-if="films.length > 1" :videos="films" class="mt-6" />
+      <div v-for="v in films.length > 1 ? [] : films" :key="v.src.zh">
         <p class="mt-2 max-w-3xl text-sm text-muted">{{ tr(v.desc) }}</p>
-        <div class="card mt-6 overflow-hidden">
-          <video
-            :key="tr(v.src)"
-            class="block aspect-video w-full bg-black"
-            controls
-            playsinline
-            preload="none"
-            :poster="tr(v.poster)"
-            :aria-label="tr(v.title)"
-            @loadedmetadata="showCaptions($event, v)"
-          >
-            <source :src="tr(v.src)" type="video/mp4" />
-            <track v-for="c in captionsOf(v)" :key="c.src" kind="subtitles" :srclang="c.lang" :label="captionLabels[c.lang]" :src="c.src" />
-            <a :href="tr(v.src)">{{ tr(v.title) }}</a>
-          </video>
-        </div>
+        <div class="card mt-6 overflow-hidden"><FilmPlayer :video="v" /></div>
+      </div>
+      <div v-for="v in earlier" :key="v.src.zh" class="mt-16 max-w-3xl">
+        <h3 class="text-lg font-semibold">{{ tr(v.heading!) }}</h3>
+        <p class="mt-2 text-sm text-muted">{{ tr(v.desc) }}</p>
+        <div class="card mt-6 overflow-hidden"><FilmPlayer :video="v" /></div>
       </div>
     </section>
 

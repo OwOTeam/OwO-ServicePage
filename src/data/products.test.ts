@@ -79,11 +79,15 @@ describe('products data', () => {
     }
   })
 
-  it('videos are listed newest first, and older ones say which version they show', () => {
+  it('videos are listed newest first, several new ones have a short label, and older ones say which version they show', () => {
     for (const p of products) {
       const dates = (p.videos ?? []).map((v) => v.uploaded)
       expect(dates, p.id).toEqual([...dates].sort().reverse())
-      for (const v of (p.videos ?? []).slice(1)) expect(v.heading?.zh, p.id).toMatch(/v\d/)
+      const films = (p.videos ?? []).filter((v) => !v.heading)
+      // 新片在前，旧的都跟在后面
+      expect((p.videos ?? []).slice(0, films.length), p.id).toEqual(films)
+      for (const v of films.length > 1 ? films : []) expect(v.label?.zh, p.id).toBeTruthy()
+      for (const v of (p.videos ?? []).slice(films.length)) expect(v.heading?.zh, p.id).toMatch(/v\d/)
     }
   })
 

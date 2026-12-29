@@ -23,6 +23,8 @@ export interface Video {
   captions?: Partial<L>
   /** 旧视频的小标题：写明是哪个版本之前的 */
   heading?: L
+  /** 有几部新片左右滑动时，切换按钮上的几个字 */
+  label?: L
   title: L
   desc: L
   duration: L
@@ -51,7 +53,7 @@ export interface Product {
   quickstart?: { title: L; lang: string; code: string }
   /** src 可按语言给两张图（界面本身支持多语言时） */
   gallery: { src: string | L; alt: L; phone?: boolean }[]
-  /** 演示视频，新的在前 */
+  /** 演示视频，新的在前。没有 heading 的有几部时，页面上左右滑动 */
   videos?: Video[]
   notes: L[]
   license: L
@@ -622,12 +624,39 @@ owodeploy apply      # 执行安装与配置`,
         src: { zh: asset('video/deployer-v2-zh.mp4'), en: asset('video/deployer-v2-en.mp4') },
         poster: { zh: asset('video/deployer-v2-zh.jpg'), en: asset('video/deployer-v2-en.jpg') },
         captions: { zh: asset('video/deployer-v2-zh.vtt'), en: asset('video/deployer-v2-en.vtt') },
+        label: { zh: '搬进新电脑', en: 'New PC' },
         title: { zh: '换了新电脑，还是你那台：OwO! Win Deployer v2.1.0', en: 'New PC. Still yours. OwO! Win Deployer v2.1.0' },
         desc: {
           zh: '89 秒看完 v2.1.0：装软件、搬设置、两台电脑一起用。安装过程在虚拟机里实录，经过快放和剪辑；键鼠共享和桌宠那一段是动画演示。',
           en: 'v2.1.0 in 89 seconds: install your apps, bring your settings, use two PCs as one. The installation was recorded in a virtual machine, sped up and cut; the part with the shared mouse and the pet is an animation.',
         },
         duration: { zh: 'PT1M29S', en: 'PT1M29S' },
+        uploaded: '2026-12-29',
+      },
+      {
+        src: { zh: asset('video/deployer-link-zh.mp4'), en: asset('video/deployer-link-en.mp4') },
+        poster: { zh: asset('video/deployer-link-zh.jpg'), en: asset('video/deployer-link-en.jpg') },
+        captions: { zh: asset('video/deployer-link-zh.vtt'), en: asset('video/deployer-link-en.vtt') },
+        label: { zh: '一套键鼠', en: 'One mouse' },
+        title: { zh: '桌上两台电脑，一套键鼠就够', en: 'Two PCs. One set is enough.' },
+        desc: {
+          zh: '输一次六位码，把屏幕摆成桌上的样子，鼠标推过屏幕边就到另一台；复制粘贴和文件也能传过去。两台都要是 Windows，在同一个局域网里。双屏画面是动画演示。',
+          en: 'Type six digits once, arrange the screens like your desk, and push the pointer past the edge to reach the other PC. Clipboard and files go across too. Both must be Windows PCs on the same local network. The two screens are an animation.',
+        },
+        duration: { zh: 'PT1M3S', en: 'PT1M3S' },
+        uploaded: '2026-12-29',
+      },
+      {
+        src: { zh: asset('video/deployer-pet-zh.mp4'), en: asset('video/deployer-pet-en.mp4') },
+        poster: { zh: asset('video/deployer-pet-zh.jpg'), en: asset('video/deployer-pet-en.jpg') },
+        captions: { zh: asset('video/deployer-pet-zh.vtt'), en: asset('video/deployer-pet-en.vtt') },
+        label: { zh: '桌宠搬家', en: 'Your pet' },
+        title: { zh: '你换台电脑，桌宠自己跟过来', en: 'You switch PCs. Your pet follows.' },
+        desc: {
+          zh: '鹦鹉飞过去，仓鼠挖地道，小猫爬过屏幕边。它还有自己的家和日记。跟着走要两台 Windows 电脑，在同一个局域网里。双屏画面是动画演示。',
+          en: 'The bird flies, the hamster digs, the cat climbs over the edge. It has a home of its own and keeps a diary. Following needs two Windows PCs on the same local network. The two screens are an animation.',
+        },
+        duration: { zh: 'PT56S', en: 'PT56S' },
         uploaded: '2026-12-29',
       },
       {
