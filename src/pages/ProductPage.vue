@@ -8,6 +8,7 @@ import { flows } from '@/data/flows'
 import { SITE_URL } from '@/data/site'
 import { useSeo } from '@/composables/useSeo'
 import { useLocale } from '@/composables/useLocale'
+import { useDownloads } from '@/composables/useGithubCounts'
 import ProductMark from '@/components/ui/ProductMark.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
 import OpennessBadge from '@/components/ui/OpennessBadge.vue'
@@ -22,6 +23,7 @@ const { t } = useI18n()
 const { tr, locale } = useLocale()
 
 const product = computed(() => getProduct(props.id))
+const downloads = useDownloads(() => product.value)
 const flow = computed(() => (product.value ? flows[product.value.id] : undefined))
 const others = computed(() => products.filter((p) => p.id !== props.id))
 
@@ -140,9 +142,9 @@ useSeo({
             {{ tr(l.label) }}
           </a>
         </div>
-        <dl class="mt-10 grid gap-4" :class="product.downloads ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'">
-          <div v-if="product.downloads" class="card p-5">
-            <dt class="font-mono text-2xl font-semibold" :style="{ color: `color-mix(in srgb, ${product.accent} 60%, var(--ink))` }">{{ product.downloads.toLocaleString('en-US') }}</dt>
+        <dl class="mt-10 grid gap-4" :class="downloads ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'">
+          <div v-if="downloads" class="card p-5">
+            <dt class="font-mono text-2xl font-semibold" :style="{ color: `color-mix(in srgb, ${product.accent} 60%, var(--ink))` }">{{ downloads.toLocaleString('en-US') }}</dt>
             <dd class="mt-1 text-sm text-muted">{{ t('product.downloads') }}</dd>
           </div>
           <div v-for="s in product.stats" :key="s.value" class="card p-5">

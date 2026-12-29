@@ -59,7 +59,7 @@ export interface Product {
   /** 公开仓库与最近的 release，由 scripts/sync-releases.mjs 生成 */
   repo?: string
   releases?: Release[]
-  /** 公开仓库的 star 数，来源同上 */
+  /** 公开仓库的 star 数，来源同上。页面打开后会查最新的，这里是兜底，下载量也一样 */
   stars?: number
   /** 所有版本从 GitHub Release 下载的次数之和，由 scripts/sync-releases.mjs 生成 */
   downloads?: number

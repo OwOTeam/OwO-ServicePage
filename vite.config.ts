@@ -40,10 +40,11 @@ export default defineConfig({
         '',
       ].join('\n')
       writeFileSync('dist/sitemap.xml', xml)
-      // 定时任务用它判断线上是否已是最新：提交、release 数据、star 数与下载量都相同就不重新部署
+      // 定时任务用它判断线上是否已是最新：提交与 release 数据都相同就不重新部署。
+      // star 数与下载量由页面实时查询，变了不必部署
       copyFileSync('src/data/releases.json', 'dist/releases.json')
       copyFileSync('src/data/github.json', 'dist/github.json')
-      const releases = createHash('sha256').update(readFileSync('src/data/releases.json')).update(readFileSync('src/data/github.json')).digest('hex')
+      const releases = createHash('sha256').update(readFileSync('src/data/releases.json')).digest('hex')
       writeFileSync('dist/build.json', JSON.stringify({ commit: process.env.GITHUB_SHA ?? null, releases }) + '\n')
     },
   },

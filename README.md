@@ -51,10 +51,11 @@ npm run preview    # 预览构建结果
 - 草稿一律忽略；有正式版时只看正式版，没有才用预览版。
 - 只取 Release 说明中第一条分隔线（`---`）之前的分类列表（新增 / 调整 / 修复 / 删除，或 Added / Changed / Fixed / Removed），写着“无”的分类不显示。每类最多显示 6 条，其余链接到 GitHub。
 - 每个公开仓库的 star 数写入 `src/data/github.json`，显示在首页卡片和产品页的标签里。
+- star 数和下载量在页面打开后由浏览器直接向 GitHub 查最新的（[`useGithubCounts.ts`](src/composables/useGithubCounts.ts)），结果存一小时；查不到时显示 `github.json` 里的数字。所以它们变了不会触发部署。
 - Win Deployer 另外把所有版本（含预览版）的安装包下载次数加起来，写入同一个文件，显示在产品页顶部。要给别的产品也显示，把 id 加进脚本里的 `COUNT_DOWNLOADS`。
 - 获取失败时沿用线上或快照中较新的数据，不影响构建。
 
-安装命令里的 `{tag}` 会换成最新 release 的标签。部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release、star 数或下载量有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 和 `github.json` 只是快照，本地可用 `npm run releases` 刷新。
+安装命令里的 `{tag}` 会换成最新 release 的标签。部署工作流每次都会先同步；另外每小时的第 23 分检查一次，只有 Release 有变化才重新部署。想立即更新，在 Actions 里手动运行 **Deploy to GitHub Pages**。仓库里的 `releases.json` 和 `github.json` 只是快照，本地可用 `npm run releases` 刷新。
 
 > 公开仓库连续 60 天没有提交时，GitHub 会停用定时任务，需要到 Actions 页面重新启用。
 
@@ -67,7 +68,7 @@ src/
   pages/        Home、Product、About、Legal、NotFound
   layouts/      SiteHeader、SiteFooter
   components/   ui/、sections/、diagram/
-  composables/  useTheme、useLocale
+  composables/  useTheme、useLocale、useGithubCounts
   styles/       main.css（Tailwind 主题令牌与全局样式）
 public/img/     各产品截图与图标
 public/video/   演示视频、封面与字幕
